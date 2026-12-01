@@ -111,13 +111,15 @@ def conf_neutron(config):
     return True
 
 def finalize(config):
-
     print()
 
     if not is_debian() and is_ubuntu_release("26.04", exact=True) and ensure_os_release(config, "gazpacho"):
         os.makedirs(apache2_systemd_override_dir, exist_ok=True)
 
-        dest_conf_file = os.path.join(apache2_systemd_override_dir, "apache2-override.conf")
+        dest_conf_file = os.path.join(
+            apache2_systemd_override_dir,
+            "apache2-override.conf"
+        )
 
         try:
             shutil.copy2(APACHE2_OVERRIDE_CONF, dest_conf_file)
@@ -125,19 +127,29 @@ def finalize(config):
             print(f"{colors.RED}ERROR: Failed to copy Apache override: {e}{colors.RESET}")
             return False
 
-        if not run_command(["systemctl", "daemon-reload"], "Reloading systemd daemon..."): return False
+        if not run_command(["systemctl", "daemon-reload"], "Reloading systemd daemon..."):
+            return False
 
     if service_exists("nova-api.service"):
-        if not run_command(["systemctl", "restart", "nova-api"], "Restarting Nova API service...", False, None, 3, 5): return False
+        if not run_command(
+            ["systemctl", "restart", "nova-api"],
+            "Restarting Nova API service...",
+            False, None, 3, 5
+        ):
+            return False
 
     if service_exists("neutron-server.service"):
-        if not run_command(["systemctl", "restart", "neutron-server", "nova-compute"], "Restarting Neutron services...", False, None, 3, 5): return False
+        services = ["neutron-server", "nova-compute"]
     elif service_exists("neutron-api.service") and is_debian():
-        if not run_command(["systemctl", "restart", "neutron-api", "neutron-rpc-server",  "nova-compute"], "Restarting Neutron services...", False, None, 3, 5): return False
+        services = ["neutron-api", "neutron-rpc-server", "nova-compute"]
     else:
-        if not run_command(["systemctl", "restart", "neutron-periodic-workers", "apache2", "nova-compute"], "Restarting Neutron services...", False, None, 3, 5): return False
+        services = ["neutron-periodic-workers", "apache2", "nova-compute"]
 
-    return True
+    return run_command(
+        ["systemctl", "restart", *services],
+        "Restarting Neutron services...",
+        False, None, 3, 5
+    )
 
 def run_setup_controller_neutron(config, driver_fn, env):
     

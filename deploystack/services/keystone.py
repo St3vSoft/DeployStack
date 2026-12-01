@@ -24,7 +24,7 @@ def _get_endpoints(env=None):
     raw = run_command_output(["openstack", "endpoint", "list", "-f", "json"], env=env)
 
     if raw is False:
-            return False
+        return False
     
     return json.loads(raw or "[]")
 
@@ -42,7 +42,7 @@ def _get_services(env=None):
     raw = run_command_output(["openstack", "service", "list", "-f", "json"], env=env)
 
     if raw is False:
-            return False
+        return False
 
     return json.loads(raw or "[]")
 
@@ -156,12 +156,9 @@ def create_projects_and_demo_user(config, env):
 
     existing_assignments = {(a["User"], a["Project"], a["Role"]) for a in assignments}
 
-    create_service_project_cmd = [
-        "openstack", "project", "create",
-        "--domain", "default",
+    create_service_project_cmd = ["openstack", "project", "create", "--domain", "default",
         "--description", "Service Project",
-        "service", "--or-show"
-    ]
+        "service", "--or-show"]
 
     create_demo_user_cmds = [
         ["openstack", "project", "create", "--domain", "default", "--description", "Demo Project", "demo", "--or-show"],
@@ -189,8 +186,6 @@ def create_services_users(config, env):
     print()
 
     service_password = get(config, "passwords.SERVICE_PASSWORD")
-    if not service_password:
-        return False
 
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER"), False)
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA"), False)
@@ -202,6 +197,9 @@ def create_services_users(config, env):
         services_users.append("manila")
 
     assignments = _get_role_assignments(env)
+
+    if assignments is False: return False
+
     existing = {(a["User"], a["Project"], a["Role"]) for a in assignments}
 
     user_cmds = [["openstack", "user", "create", "--domain", "default", "--password", service_password, user, "--or-show"] for user in services_users]
@@ -215,10 +213,8 @@ def create_services_users(config, env):
 
         for role in roles:
             if (user, "service", role) not in existing:
-                role_cmds.append([
-                    "openstack", "role", "add",
-                    "--project", "service", "--user", user, role
-                ])
+                role_cmds.append(["openstack", "role", "add",
+                    "--project", "service", "--user", user, role])
 
     if not run_commands(user_cmds, "Creating services users...", env=env):
         return False
@@ -265,9 +261,9 @@ def create_services_entities(config, env):
             ]
         )
 
-    commands = [
-        ["openstack", "service", "create",
+    commands = [["openstack", "service", "create",
          "--name", name, "--description", description, type_]
+
         for name, description, type_ in entities
         if (name, type_) not in existing
     ]
@@ -312,12 +308,9 @@ def create_services_endpoints(config, env):
                 ("sharev2", f"http://{host}:8786/v2"),
             ])
 
-    commands = [
-        [
-            "openstack", "endpoint", "create",
-            "--region", region,
-            service, interface, url
-        ]
+    commands = [["openstack", "endpoint", "create", "--region", region,
+            service, interface, url]
+            
         for service, url in services
         for interface in ("public", "internal", "admin")
         if (service, interface, region, url) not in existing
