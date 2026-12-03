@@ -390,7 +390,7 @@ def run_setup_lvm_backend(config, env):
 
     if not conf_lvm(config): return False
 
-    if not is_debian() and is_ubuntu_release("26.04", True) or is_ubuntu_release("26.10", True):
+    if not is_debian() and is_ubuntu_release("26.04", True):
         if not run_setup_directio_patch(): return False
 
     if not conf_lvm_manila(config): return False
