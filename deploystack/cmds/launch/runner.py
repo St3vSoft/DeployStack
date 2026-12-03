@@ -637,11 +637,11 @@ def launch(
     )
 
     if password_enabled and password:
-        server_id = _create_server_with_password(name, image_id, flavor_id, network_id, keypair, os_type, os_admin_user, 
-                                                 password, public_key, boot_from_volume=boot_from_volume, volume_size_in_gb=volume_size, keep_volume=keep_volume_on_termination)
+        server_id = _create_server_with_password(name=name, image_id=image_id, flavor_id=flavor_id, network_id=network_id, keypair_name=keypair, os_type=os_type, username=os_admin_user, 
+                                                 password=password, public_key=public_key, boot_from_volume=boot_from_volume, volume_size_in_gb=volume_size, keep_volume=keep_volume_on_termination)
     else:
-        server_id = _create_server(name, image_id, flavor_id, network_id, 
-                                   keypair, boot_from_volume=boot_from_volume, volume_size_in_gb=volume_size, keep_volume=keep_volume_on_termination)
+        server_id = _create_server(name=name, image_id=image_id, flavor_id=flavor_id, network_id=network_id, 
+                                   keypair_name=keypair, boot_from_volume=boot_from_volume, volume_size_in_gb=volume_size, keep_volume=keep_volume_on_termination)
 
     _wait_for_active(server_id, timeout)
 
