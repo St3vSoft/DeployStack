@@ -182,11 +182,7 @@ def validate_provider_networks(config, provider_networks, defined_bridges):
     seen_names = set()
     seen_bridges = {}
 
-    public_bridge = (
-        get(config, "neutron.ovn.OVN_PUBLIC_BRIDGE")
-        or get(config, "neutron.ovs.PUBLIC_BRIDGE")
-        or ""
-    ).lower()
+    public_bridge = (get(config, "neutron.ovn.OVN_PUBLIC_BRIDGE") or get(config, "neutron.ovs.PUBLIC_BRIDGE") or "").lower()
 
     IGNORED_BRIDGES.append(public_bridge)
 
@@ -1628,7 +1624,7 @@ def validate_manila(config) -> bool:
 
         lvm_share_driver = get(config, "manila.backends.lvm.SHARE_DRIVER") or ""
         lvm_share_export_ip = get(config, "manila.backends.lvm.SHARE_EXPORT_IP") or ""
-        lvm_share_tenant_network_cidr = get(config, "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDR") or ""
+        lvm_share_tenant_network_cidrs = get(config, "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS") or ""
 
         tenant_network = get(config, "neutron.tenant_network", {})
 
@@ -1637,7 +1633,7 @@ def validate_manila(config) -> bool:
             "manila.backends.lvm.SHARE_DRIVER",
             "manila.backends.lvm.storage.SHARE_VOLUME_GROUP",
             "manila.backends.lvm.SHARE_EXPORT_IP",
-            "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDR"
+            "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS"
         ]
 
         for protocol in share_protocols:
@@ -2026,6 +2022,7 @@ def validate_manila(config) -> bool:
         ok = False
     else:
         share_names = set()
+        cidrs = None
 
         valid_access_levels = { "rw", "ro" }
 
@@ -2048,12 +2045,28 @@ def validate_manila(config) -> bool:
                 ok = False
 
             try:
-                tenant_network_cidr = ip_network(lvm_share_tenant_network_cidr, strict=False)
-            except ValueError:
-                print(f"{colors.RED}Error: 'manila.backends.lvm.SHARE_TENANT_NETWORK_CIDR' must be a valid IP address{colors.RESET}")
+                tenant_network_cidrs = []
+
+                if isinstance(lvm_share_tenant_network_cidrs, dict):
+                    cidrs = lvm_share_tenant_network_cidrs.values()
+                elif isinstance(lvm_share_tenant_network_cidrs, str):
+                    cidrs = [lvm_share_tenant_network_cidrs]
+                else:
+                    cidrs = lvm_share_tenant_network_cidrs
+
+                for cidr in cidrs:
+                    try:
+                        tenant_network_cidrs.append(ip_network(cidr, strict=False))
+                    except ValueError:
+                        print(f"{colors.RED}Error: Invalid tenant network CIDR: '{cidr}'{colors.RESET}")
+                        ok = False
+
+            except (TypeError, AttributeError):
+                print(f"{colors.RED}Error: 'manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS' must be a valid list, dictionary or IP network{colors.RESET}")
                 ok = False
 
             tenant_cidr_found = False
+            invalid_cidrs = []
 
             for net in tenant_network.get("networks", []):
                 if not isinstance(net, dict):
@@ -2068,10 +2081,10 @@ def validate_manila(config) -> bool:
                     tenant_cidr_found = True
                     break
                 except ValueError:
-                    continue
+                    invalid_cidrs.append(cidr)
 
             if not tenant_cidr_found:
-                print(f"{colors.RED}Error: 'manila.backends.lvm.SHARE_TENANT_NETWORK_CIDR' must be a CIDR IP address defined within a 'subnet_cidr' in a 'neutron.tenant_network.networks' network.{colors.RESET}")
+                print(f"{colors.RED}Error: No valid CIDR found in 'neutron.tenant_network.networks'. Invalid CIDRs: {invalid_cidrs}{colors.RESET}")
                 ok = False
 
             lvm_export_ip_found = False
@@ -2083,7 +2096,7 @@ def validate_manila(config) -> bool:
                 export_ip = None
 
             try:
-                tenant_network = ip_network(lvm_share_tenant_network_cidr, strict=True)
+                tenant_network = ip_network(lvm_share_tenant_network_cidrs, strict=True)
             except ValueError:
                 tenant_network = None
 
@@ -2093,10 +2106,7 @@ def validate_manila(config) -> bool:
                         continue
 
                     try:
-                        access_network = ip_network(
-                            rule.get("access", ""),
-                            strict=True
-                        )
+                        access_network = ip_network(rule.get("access", ""), strict=True)
                     except ValueError:
                         continue
 
@@ -2110,18 +2120,11 @@ def validate_manila(config) -> bool:
                     break
 
             if not lvm_export_ip_found:
-                print(
-                    f"{colors.RED}Error: at least one LVM share must contain "
-                    f"the export IP {lvm_share_export_ip} in access_rules{colors.RESET}"
-                )
+                print(f"{colors.RED}Error: at least one LVM share must contain the export IP {lvm_share_export_ip} in access_rules{colors.RESET}")
                 ok = False
 
             if not lvm_cidr_found:
-                print(
-                    f"{colors.RED}Error: at least one LVM share must contain "
-                    f"the tenant network CIDR {lvm_share_tenant_network_cidr} "
-                    f"in access_rules{colors.RESET}"
-                )
+                print(f"{colors.RED}Error: at least one LVM share must contain the tenant network CIDR {lvm_share_tenant_network_cidrs} in access_rules{colors.RESET}")
                 ok = False
 
         for share in shares:

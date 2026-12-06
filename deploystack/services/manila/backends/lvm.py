@@ -54,20 +54,31 @@ def conf_shares_bridge(config):
     share_export_ip = ipaddress.ip_interface(f"{share_export_ip}/24")
     share_export_gateway_ip = str(share_export_ip.network.network_address + 1)
 
-    tenant_network_cidr = get(config, "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDR")
+    tenant_network_cidrs = get(config, "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS")
 
     print()
 
     if not run_command(["ovs-vsctl", "--may-exist", "add-br", "br-shares"], "Adding shares bridge...") : return False
 
     shares_config = f"""
-auto br-shares
-iface br-shares inet static
-    address {share_export_ip.ip}
-    netmask 255.255.255.0
-    post-up ip route add {tenant_network_cidr} via {share_export_gateway_ip} dev br-shares
-    pre-down ip route del {tenant_network_cidr} via {share_export_gateway_ip} dev br-shares
-"""
+    auto br-shares
+    iface br-shares inet static
+        address {share_export_ip.ip}
+        netmask 255.255.255.0
+    """
+
+    if isinstance(tenant_network_cidrs, dict):
+        cidrs = tenant_network_cidrs.values()
+    elif isinstance(tenant_network_cidrs, str):
+        cidrs = [tenant_network_cidrs]
+    else:
+        cidrs = tenant_network_cidrs
+
+    for cidr in cidrs:
+        shares_config += f"""
+        post-up ip route add {cidr} via {share_export_gateway_ip} dev br-shares
+        pre-down ip route del {cidr} via {share_export_gateway_ip} dev br-shares
+        """
 
     with open(INTERFACES_FILE, "w") as f:
         f.write(shares_config)
