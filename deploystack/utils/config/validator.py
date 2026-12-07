@@ -2031,8 +2031,6 @@ def validate_manila(config) -> bool:
         if enabled_backend == "generic":
             service_network_names = { net.get("name").lower() for net in service_networks if isinstance(net, dict) and net.get("name") }
 
-        lvm_cidr_found = False
-
         if enabled_backend == "lvm":
             network = ip_network(f"{lvm_share_export_ip}/24", strict=False)
             tenant_network_cidr = None
@@ -2089,7 +2087,6 @@ def validate_manila(config) -> bool:
                 ok = False
 
             lvm_export_ip_found = False
-            found_tenant_networks = set()
 
             try:
                 export_ip = ip_address(lvm_share_export_ip)
@@ -2099,14 +2096,10 @@ def validate_manila(config) -> bool:
             tenant_networks = set(tenant_network_cidrs)
 
             for share in shares:
-
                 if not isinstance(share, dict):
                     continue
 
                 for rule in share.get("access_rules", []):
-
-                    print("DEBUG RULE:", rule)
-
                     if not isinstance(rule, dict):
                         continue
 
@@ -2114,49 +2107,30 @@ def validate_manila(config) -> bool:
                         continue
 
                     try:
-                        access_network = ip_network(
-                            rule.get("access", ""),
-                            strict=True
-                        )
+                        access_network = ip_network(rule.get("access", ""), strict=True)
                     except ValueError:
                         continue
-
-                    print("DEBUG ACCESS:", access_network)
-                    print("DEBUG MATCH:", access_network in tenant_networks)
 
                     if export_ip and export_ip in access_network:
                         lvm_export_ip_found = True
 
                     if access_network in tenant_networks:
-                        found_tenant_networks.add(access_network)
+                        lvm_cidr_found = True
 
-            print("DEBUG FOUND:", found_tenant_networks)
-            print("DEBUG EXPECTED:", tenant_networks)
-
-            missing_networks = tenant_networks - found_tenant_networks
+                if lvm_export_ip_found and lvm_cidr_found:
+                    break
 
             if not lvm_export_ip_found:
-                print(
-                    f"{colors.RED}Error: at least one LVM share must contain "
-                    f"the export IP {lvm_share_export_ip} in access_rules"
-                    f"{colors.RESET}"
-                )
+                print(f"{colors.RED}Error: at least one LVM share must contain the export IP {lvm_share_export_ip} in access_rules{colors.RESET}")
                 ok = False
+
+            missing_networks = tenant_networks - found_tenant_networks
 
             if missing_networks:
                 print(
                     f"{colors.RED}Error: the following tenant network CIDRs "
                     f"are missing from LVM share access_rules: "
                     f"{sorted(str(net) for net in missing_networks)}"
-                    f"{colors.RESET}"
-                )
-                ok = False
-
-            if not lvm_cidr_found:
-                print(
-                    f"{colors.RED}Error: at least one LVM share must contain "
-                    f"one of the tenant network CIDRs "
-                    f"{lvm_share_tenant_network_cidrs} in access_rules"
                     f"{colors.RESET}"
                 )
                 ok = False
