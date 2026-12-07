@@ -2098,6 +2098,9 @@ def validate_manila(config) -> bool:
 
             tenant_networks = set(tenant_network_cidrs)
 
+            print("DEBUG tenant_network_cidrs:", tenant_network_cidrs)
+            print("DEBUG tenant_networks:", tenant_networks)
+
             for share in shares:
                 if not isinstance(share, dict):
                     continue
