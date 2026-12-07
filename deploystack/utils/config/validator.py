@@ -2067,6 +2067,7 @@ def validate_manila(config) -> bool:
 
             tenant_cidr_found = False
             invalid_cidrs = []
+            found_tenant_networks = set()
 
             for net in tenant_network.get("networks", []):
                 if not isinstance(net, dict):
@@ -2095,13 +2096,16 @@ def validate_manila(config) -> bool:
             except ValueError:
                 export_ip = None
 
-            try:
-                tenant_network = ip_network(lvm_share_tenant_network_cidrs, strict=True)
-            except ValueError:
-                tenant_network = None
+            tenant_networks = set(tenant_network_cidrs)
 
             for share in shares:
+                if not isinstance(share, dict):
+                    continue
+
                 for rule in share.get("access_rules", []):
+                    if not isinstance(rule, dict):
+                        continue
+
                     if rule.get("type") != "ip":
                         continue
 
@@ -2113,7 +2117,7 @@ def validate_manila(config) -> bool:
                     if export_ip and export_ip in access_network:
                         lvm_export_ip_found = True
 
-                    if tenant_network and access_network == tenant_network:
+                    if access_network in tenant_networks:
                         lvm_cidr_found = True
 
                 if lvm_export_ip_found and lvm_cidr_found:
@@ -2123,8 +2127,24 @@ def validate_manila(config) -> bool:
                 print(f"{colors.RED}Error: at least one LVM share must contain the export IP {lvm_share_export_ip} in access_rules{colors.RESET}")
                 ok = False
 
+            missing_networks = tenant_networks - found_tenant_networks
+
+            if missing_networks:
+                print(
+                    f"{colors.RED}Error: the following tenant network CIDRs "
+                    f"are missing from LVM share access_rules: "
+                    f"{sorted(str(net) for net in missing_networks)}"
+                    f"{colors.RESET}"
+                )
+                ok = False
+
             if not lvm_cidr_found:
-                print(f"{colors.RED}Error: at least one LVM share must contain the tenant network CIDR {lvm_share_tenant_network_cidrs} in access_rules{colors.RESET}")
+                print(
+                    f"{colors.RED}Error: at least one LVM share must contain "
+                    f"one of the tenant network CIDRs "
+                    f"{lvm_share_tenant_network_cidrs} in access_rules"
+                    f"{colors.RESET}"
+                )
                 ok = False
 
         for share in shares:
