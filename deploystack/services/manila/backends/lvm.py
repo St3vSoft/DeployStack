@@ -318,8 +318,8 @@ def conf_lvm(config):
     using_loopback = not lvm_physical_volume
 
     if using_loopback:
-        if not write_loopback_lvm_service("manila", backend="lvm-loopback", description="Manila Loopback LVM", before_services="manila-share.service"): return False   
-        if not setup_loopback_service("manila", backend="lvm-loopback"): return False   
+        if not write_loopback_lvm_service("manila", backend="lvm", description="Manila Loopback LVM", before_services="manila-share.service"): return False   
+        if not setup_loopback_service("manila", backend="lvm"): return False   
 
     return True
 
