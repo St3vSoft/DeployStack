@@ -2033,7 +2033,6 @@ def validate_manila(config) -> bool:
 
         if enabled_backend == "lvm":
             network = ip_network(f"{lvm_share_export_ip}/24", strict=False)
-            tenant_network_cidr = None
                
             try:
                 export_ip = ip_address(lvm_share_export_ip)
@@ -2119,10 +2118,6 @@ def validate_manila(config) -> bool:
 
                 if lvm_export_ip_found and lvm_cidr_found:
                     break
-
-            if not lvm_export_ip_found:
-                print(f"{colors.RED}Error: at least one LVM share must contain the export IP {lvm_share_export_ip} in access_rules{colors.RESET}")
-                ok = False
 
             missing_networks = tenant_networks - found_tenant_networks
 
