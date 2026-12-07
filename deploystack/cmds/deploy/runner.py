@@ -33,7 +33,7 @@ def _deployment_failed(step=None):
     if step:
         message += f" during: {step}"
 
-    print(f"\n{colors.RED}*** {message}! ***{colors.RESET}\n")
+    print(f"{colors.RED}*** {message}! ***{colors.RESET}\n")
 
     print(
         f"The deployment could not be completed due to an unexpected error.\n\n"
