@@ -2126,6 +2126,8 @@ def validate_manila(config) -> bool:
 
             missing_networks = tenant_networks - found_tenant_networks
 
+            print(missing_networks)
+
             if missing_networks:
                 print(
                     f"{colors.RED}Error: the following tenant network CIDRs "
