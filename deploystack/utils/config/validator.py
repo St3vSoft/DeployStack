@@ -2102,6 +2102,9 @@ def validate_manila(config) -> bool:
             print("DEBUG tenant_networks:", tenant_networks)
 
             for share in shares:
+                print("DEBUG SHARE:", share)
+                print("DEBUG ACCESS RULES:", share.get("access_rules", []))
+
                 if not isinstance(share, dict):
                     continue
 
