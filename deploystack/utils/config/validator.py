@@ -2099,10 +2099,7 @@ def validate_manila(config) -> bool:
                     continue
 
                 for rule in share.get("access_rules", []):
-                    if not isinstance(rule, dict):
-                        continue
-
-                    if rule.get("type") != "ip":
+                    if not isinstance(rule, dict) or rule.get("type") != "ip":
                         continue
 
                     try:
@@ -2114,14 +2111,12 @@ def validate_manila(config) -> bool:
                         lvm_export_ip_found = True
 
                     if access_network in tenant_networks:
-                        lvm_cidr_found = True
+                        found_tenant_networks.add(access_network)
 
-                if lvm_export_ip_found and lvm_cidr_found:
+                if lvm_export_ip_found and found_tenant_networks == tenant_networks:
                     break
 
             missing_networks = tenant_networks - found_tenant_networks
-
-            print(missing_networks)
 
             if missing_networks:
                 print(
