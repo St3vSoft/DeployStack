@@ -4,6 +4,7 @@ import os
 from ..utils.core.commands import run_command
 from ..utils.apt.apt import apt_install
 from ..utils.config.parser import get
+from ..utils.config.helpers import parse_bool
 from ..utils.core.system_utils import nc_wait, service_exists
 from ..utils.core import colors
 from ..templates import MYSQL_CONFIG
@@ -69,8 +70,8 @@ def create_services_databases(config):
     db_password = get(config, "passwords.DATABASE_PASSWORD")
     ip_address = get(config, "network.HOST_IP")
 
-    install_cinder = get(config, "optional_services.INSTALL_CINDER", "no").lower() == "yes"
-    install_manila = get(config, "optional_services.INSTALL_MANILA", "no").lower() == "yes"
+    install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER", False))
+    install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA", False))
     
     mariadb_binary = shutil.which("mariadb") or shutil.which("mysql")
 
