@@ -90,4 +90,4 @@ git pull && pip install .
 > [!TIP]
 > The installed package will reflect updates after reinstalling with `pip install .`
 
-For usage instructions and additional documentation, see the Wiki at [DeployStack Wiki](https://github.com/Sorecchione07435/DeployStack/wiki).
+For usage instructions and additional documentation, see the [DeployStack documentation](https://st3vsoft.github.io/DeployStack/).
