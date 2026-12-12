@@ -18,8 +18,9 @@
   --md-code-hl-function-color: #d9b3ff;
   --md-code-hl-constant-color: #d9b3ff;
   --md-code-hl-special-color: #ff9eae;
+  --md-code-hl-variable-color: #eeeeee;
+  --md-code-hl-generic-color: #cccccc;
 }
-
 /* Barra bianca in alto */
 .md-header {
   background: #fff;
