@@ -60,14 +60,12 @@
 }
 
 /* Testo piccolo, riquadro ampio */
-.md-typeset pre {
-  padding: 0.4rem 0.5rem;
-}
-
-.md-typeset pre code {
+.md-typeset pre > code {
   font-family: "Consolas", "Courier New", monospace;
-  font-size: 0.7rem;
+  font-size: 0.7rem;       /* dimensione del testo: invariata */
   line-height: 1.55;
+  padding: 1.0rem 1.2rem;  /* altezza e spazio interno: verticale | orizzontale */
+  border-radius: 3px;
 }
 
 /* Barra bianca in alto */
