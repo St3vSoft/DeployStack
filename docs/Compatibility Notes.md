@@ -145,7 +145,7 @@ dpkg -l | grep -E 'python3-(openstackclient|cliff|osc-lib|openstacksdk)'
 
 ### Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility
 
- #### Problem
+#### Problem
 
  Ubuntu 24.04 (Noble) supports OpenStack 2025.2 (Flamingo) through the Ubuntu Cloud Archive. However, some Flamingo packages may contain Apache WSGI configurations that reference WSGI scripts which are no longer provided at the expected path.
 
@@ -168,7 +168,7 @@ WSGIScriptAlias / /usr/bin/keystone-wsgi-public
 >  the WSGI entry point and Apache configuration provided by the affected\
 >  package.
 
- #### Symptoms
+#### Symptoms
 
  The issue becomes visible when Apache attempts to start or load the Keystone\
  WSGI application.
@@ -184,7 +184,7 @@ WSGIScriptAlias / /usr/bin/keystone-wsgi-public
  The Apache error log may contain errors related to the WSGI script or access\
  to the Keystone WSGI module.
 
- #### Root Cause
+#### Root Cause
 
  The Flamingo Keystone package uses the Python module-based WSGI application:
 
@@ -210,7 +210,7 @@ WSGIScriptAlias / /usr/bin/keystone-wsgi-public
  Without this directory permission, Apache may report a `Permission denied`\
  error even when the correct WSGI application path is configured.
 
- #### DeployStack Fix
+#### DeployStack Fix
 
  DeployStack automatically checks and patches the Keystone Apache WSGI\
  configuration when the affected configuration is detected.
@@ -227,7 +227,7 @@ WSGIScriptAlias / /usr/lib/python3/dist-packages/keystone/wsgi/api.py
 
  The patch is **idempotent**:
 
- 1. If `WSGIScriptAlias` still points to `/usr/bin/keystone-wsgi-public`,\
+1. If `WSGIScriptAlias` still points to `/usr/bin/keystone-wsgi-public`,\
     it is replaced with the installed module-based WSGI application.
 2. If the required `<Directory>` configuration is missing, it is added.
 3. If the configuration is already correct, no changes are made.
@@ -235,7 +235,7 @@ WSGIScriptAlias / /usr/lib/python3/dist-packages/keystone/wsgi/api.py
  This allows DeployStack to work with both the affected package version and\
  future package versions where the configuration may already be corrected.
 
- #### Manual Action
+#### Manual Action
 
  No manual action is required when the deployment is performed through\
  DeployStack.
@@ -276,7 +276,7 @@ systemctl status apache2
 openstack endpoint list
 ```
 
- #### Compatibility Summary
+#### Compatibility Summary
 
  | Component | Ubuntu 24.04 / Noble | OpenStack 2025.2 / Flamingo | Result |
 | --- | --- | --- | --- |
