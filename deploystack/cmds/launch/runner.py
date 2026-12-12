@@ -244,35 +244,6 @@ def _get_default_network(preferred: str | None = None) -> str:
     logger.error("No suitable internal network found. Cannot use public network by default.")
     sys.exit(1)
 
-def _get_server_id(name: str) -> str:
-
-    out = _os("server", "list", "--name", f"^{name}$", "-f", "value", "-c", "ID", "-c", "Name")
-
-    matches = [line.split(None, 1) for line in out.stdout.splitlines() if line.strip()]
-
-    exact = [srv_id for srv_id, srv_name in matches if srv_name.strip() == name]
-
-    if not exact:
-        logger.error(f"No server found with name '{name}'")
-        sys.exit(1)
-    if len(exact) > 1:
-        logger.error(
-            f"Multiple servers found with name '{name}': {exact}\n"
-            f"Use a unique name or pass the server ID directly."
-        )
-        sys.exit(1)
-    return exact[0]
-
-def _get_floating_ip_id(fip_address: str) -> str:
-
-    out = _os("floating", "ip", "list", "--floating-ip-address", fip_address,  "-f", "value", "-c", "ID")
-
-    fip_id = out.stdout.strip().splitlines()[0] if out.stdout.strip() else ""
-    if not fip_id:
-        logger.error(f"Floating IP {fip_address} not found")
-        sys.exit(1)
-    return fip_id
-
 def _generate_user_config(ostype: str, default_user: str, password: str, public_key: str = None) -> str:
 
     if ostype == "linux":
