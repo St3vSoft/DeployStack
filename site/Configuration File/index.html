@@ -1,0 +1,3868 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenStack Deployment Documentation">
+      
+      
+      
+        <link rel="canonical" href="https://st3vsoft.github.io/DeployStack/Configuration%20File/">
+      
+      
+        <link rel="prev" href="../Instance-Launching-Guide/">
+      
+      
+        <link rel="next" href="../Compatibility%20Notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Configuration File - DeployStack</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration-file-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="DeployStack" class="md-header__button md-logo" aria-label="DeployStack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeployStack
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration File
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/St3vSoft/DeployStack" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    St3vSoft/DeployStack
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../OpenStack%20Deployment%20Guide/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Manila%20Generic%20Backend/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../deploystack-Client/" class="md-tabs__link">
+          
+  
+  
+  Client
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Comparison%20with%20Other%20OpenStack%20Deployment%20Tools/" class="md-tabs__link">
+          
+  
+  
+  Comparison
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DeployStack" class="md-nav__button md-logo" aria-label="DeployStack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeployStack
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/St3vSoft/DeployStack" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    St3vSoft/DeployStack
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OpenStack%20Deployment%20Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Instance-Launching-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration File
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passwords
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loopback-storage-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback Storage Persistence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neutron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neutronovs-ovs-specific-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.ovs — OVS-specific settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronovn-ovn-specific-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.ovn — OVN-specific settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutrontenant_network-tenant-network-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.tenant_network — Tenant network settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron.tenant_network — Tenant network settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vlan_ranges-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLAN_RANGES entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        networks entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronprovider_networks-provider-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.provider_networks — Provider networks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron.provider_networks — Provider networks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#provider-network-subnet-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider network subnet parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-vswitch-bridge-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open vSwitch Bridge Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronbridges-additional-ovs-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.bridges — Additional OVS bridges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronpublic_network-external-provider-network-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.public_network — External provider network settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default_security_group-rules-for-the-default-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_security_group — Rules for the default security group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manila" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="manila">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manilabackendsgeneric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.backends.generic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilabackendslvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.backends.lvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilashare_types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.share_types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilashares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.shares
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cinder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="cinder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackendsbackend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backends.&lt;backend&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lvm-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVM backend
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LVM backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackendsbackend-with-driver-lvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backends.&lt;backend&gt; with DRIVER: lvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-and-volume-type-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend and volume type relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackupdriversposix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup.drivers.posix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackupdriversnfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup.drivers.nfs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optional_services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openstack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openstack
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Compatibility%20Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manila%20Generic%20Backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manila Generic Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manila%20LVM%20Backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manila LVM Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Uploading%20Cloud%20Images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uploading Cloud Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploystack-Client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeployStack Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparison
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Comparison%20with%20Other%20OpenStack%20Deployment%20Tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other Deployment Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passwords
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loopback-storage-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback Storage Persistence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neutron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neutronovs-ovs-specific-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.ovs — OVS-specific settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronovn-ovn-specific-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.ovn — OVN-specific settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutrontenant_network-tenant-network-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.tenant_network — Tenant network settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron.tenant_network — Tenant network settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vlan_ranges-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLAN_RANGES entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        networks entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronprovider_networks-provider-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.provider_networks — Provider networks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="neutron.provider_networks — Provider networks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#provider-network-subnet-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider network subnet parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-vswitch-bridge-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open vSwitch Bridge Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronbridges-additional-ovs-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.bridges — Additional OVS bridges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neutronpublic_network-external-provider-network-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        neutron.public_network — External provider network settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default_security_group-rules-for-the-default-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_security_group — Rules for the default security group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manila" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="manila">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manilabackendsgeneric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.backends.generic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilabackendslvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.backends.lvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilashare_types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.share_types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manilashares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        manila.shares
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cinder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="cinder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackendsbackend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backends.&lt;backend&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lvm-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVM backend
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LVM backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackendsbackend-with-driver-lvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backends.&lt;backend&gt; with DRIVER: lvm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-and-volume-type-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend and volume type relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackupdriversposix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup.drivers.posix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cinderbackupdriversnfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cinder.backup.drivers.nfs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional_services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        optional_services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openstack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openstack
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="configuration-file-reference">Configuration File Reference<a class="headerlink" href="#configuration-file-reference" title="Permanent link">&para;</a></h1>
+<p>The configuration file is a YAML file that controls every aspect of the OpenStack deployment. It can be generated automatically with:</p>
+<div class="highlight"><pre><span></span><code>deploystack<span class="w"> </span>deploy<span class="w"> </span>--allinone<span class="w"> </span>--generate-only
+</code></pre></div>
+<p>Or as an empty template to fill in manually with:</p>
+<div class="highlight"><pre><span></span><code>deploystack<span class="w"> </span>generate-config<span class="w"> </span>~/openstack-config.yaml
+</code></pre></div>
+<p>Once ready, start the deployment with:</p>
+<div class="highlight"><pre><span></span><code>deploystack<span class="w"> </span>deploy<span class="w"> </span>--config-file<span class="w"> </span>&lt;path&gt;
+</code></pre></div>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#passwords">passwords</a></li>
+<li><a href="#network">network</a></li>
+<li><a href="#loopback-storage-persistence">Loopback Storage Persistence</a></li>
+<li><a href="#neutron">neutron</a></li>
+<li><a href="#open-vswitch-bridge-architecture">Open vSwitch bridge architecture</a></li>
+<li><a href="#manila">manila</a></li>
+<li><a href="#cinder">cinder</a></li>
+<li><a href="#compute">compute</a></li>
+<li><a href="#optional_services">optional_services</a></li>
+<li><a href="#openstack">openstack</a></li>
+</ul>
+<hr />
+<h2 id="passwords"><code>passwords</code><a class="headerlink" href="#passwords" title="Permanent link">&para;</a></h2>
+<p>All passwords used during deployment. All fields must be filled in before starting the deployment.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td>Password for the OpenStack <code>admin</code> user.</td>
+</tr>
+<tr>
+<td><code>SERVICE_PASSWORD</code></td>
+<td>Shared password for internal OpenStack services (Nova, Neutron, Cinder, etc.).</td>
+</tr>
+<tr>
+<td><code>RABBITMQ_PASSWORD</code></td>
+<td>Password for the RabbitMQ message broker.</td>
+</tr>
+<tr>
+<td><code>DATABASE_PASSWORD</code></td>
+<td>Password for the MariaDB/MySQL OpenStack services databases.</td>
+</tr>
+<tr>
+<td><code>DEMO_PASSWORD</code></td>
+<td>Password for the OpenStack <code>demo</code> user.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">passwords</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ADMIN_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"MyAdminSecret"</span>
+<span class="w">  </span><span class="nt">SERVICE_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"MyServiceSecret"</span>
+<span class="w">  </span><span class="nt">RABBITMQ_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"MyRabbitSecret"</span>
+<span class="w">  </span><span class="nt">DATABASE_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"MyDBSecret"</span>
+<span class="w">  </span><span class="nt">DEMO_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"MyDemoSecret"</span>
+</code></pre></div>
+<hr />
+<h2 id="network"><code>network</code><a class="headerlink" href="#network" title="Permanent link">&para;</a></h2>
+<p>Host network configuration. These values are automatically populated when using <code>--allinone</code>, as the tool auto-detects the active network interface (unless overridden with <code>--os-management-interface</code> / <code>--os-management-gateway</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOST_IP</code></td>
+<td>IP address of the host machine (e.g. <code>192.168.1.100</code>).</td>
+</tr>
+<tr>
+<td><code>HOST_IP_NETMASK</code></td>
+<td>Netmask of the host network (e.g. <code>255.255.255.0</code>).</td>
+</tr>
+<tr>
+<td><code>HOST_IP_CIDR</code></td>
+<td>Host IP in CIDR notation (e.g. <code>192.168.1.100/24</code>).</td>
+</tr>
+<tr>
+<td><code>HOST_MGMT_GATEWAY</code></td>
+<td>Optional gateway for the management network. When set, the gateway is configured on <code>HOST_MGMT_INTERFACE</code>. The public bridge does not receive an IP address or gateway.</td>
+</tr>
+<tr>
+<td><code>HOST_DEFAULT_GATEWAY</code></td>
+<td>The default gateway for the host. When set, the IP address of the public interface is moved to the public bridge (<code>br-ex</code>), which is configured in <code>static</code> mode with this gateway.</td>
+</tr>
+<tr>
+<td><code>HOST_DNS_SERVERS</code></td>
+<td>The host's DNS server(s) (e.g. <code>8.8.8.8</code>).</td>
+</tr>
+<tr>
+<td><code>HOST_MGMT_INTERFACE</code></td>
+<td>Name of the host's management network interface (e.g., <code>ens33</code>, <code>eth0</code>).</td>
+</tr>
+<tr>
+<td><code>HOST_DOMAIN</code></td>
+<td>Domain name assigned to the host (e.g., <code>openstack.cloud</code>).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]
+<code>HOST_MGMT_GATEWAY</code> and <code>HOST_DEFAULT_GATEWAY</code> are mutually exclusive: they should never be configured simultaneously, but at least one of them must be set to ensure the host has a default (L3) route, otherwise external connectivity will be lost.</p>
+<p>The management interface does not necessarily require a gateway, which keeps the management network isolated at the L2/L3 level from the network providing external connectivity.</p>
+<ul>
+<li>If <code>HOST_MGMT_GATEWAY</code> is configured, the L3 gateway is assigned to the management interface, while the public bridge (<code>br-ex</code>), which operates at the L2 level as a bridge for bridging the physical interfaces, remains in <code>manual</code> mode without an IP address or gateway.</li>
+<li>If <code>HOST_DEFAULT_GATEWAY</code> is configured, the public interface's IP address is preserved and assigned to <code>br-ex</code>, configured in <code>static</code> mode with <code>HOST_DEFAULT_GATEWAY</code> as the L3 gateway.</li>
+</ul>
+</blockquote>
+<p><strong>Example — gateway on the management interface:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">network</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">HOST_IP</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.10"</span>
+<span class="w">  </span><span class="nt">HOST_IP_NETMASK</span><span class="p">:</span><span class="w"> </span><span class="s">"255.255.255.0"</span>
+<span class="w">  </span><span class="nt">HOST_IP_CIDR</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.10/24"</span>
+<span class="w">  </span><span class="nt">HOST_MGMT_GATEWAY</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.1"</span>
+<span class="w">  </span><span class="nt">HOST_DNS_SERVERS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.4.4</span>
+<span class="w">  </span><span class="nt">HOST_MGMT_INTERFACE</span><span class="p">:</span><span class="w"> </span><span class="s">"eth0"</span>
+<span class="w">  </span><span class="nt">HOST_DOMAIN</span><span class="p">:</span><span class="w"> </span><span class="s">"openstack.cloud"</span>
+</code></pre></div>
+<p>In this configuration, the gateway is assigned to the management interface:</p>
+<div class="highlight"><pre><span></span><code>eth0 -&gt; 192.168.10.10/24
+         gateway 192.168.10.2
+
+br-ex -&gt; manual
+         no IP
+         no gateway
+</code></pre></div>
+<p><strong>Example — default gateway on the public bridge:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">network</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">HOST_IP</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.10"</span>
+<span class="w">  </span><span class="nt">HOST_IP_NETMASK</span><span class="p">:</span><span class="w"> </span><span class="s">"255.255.255.0"</span>
+<span class="w">  </span><span class="nt">HOST_IP_CIDR</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.10/24"</span>
+<span class="w">  </span><span class="nt">HOST_DEFAULT_GATEWAY</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.1.1"</span>
+<span class="w">  </span><span class="nt">HOST_DNS_SERVERS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.4.4</span>
+<span class="w">  </span><span class="nt">HOST_MGMT_INTERFACE</span><span class="p">:</span><span class="w"> </span><span class="s">"eth0"</span>
+<span class="w">  </span><span class="nt">HOST_DOMAIN</span><span class="p">:</span><span class="w"> </span><span class="s">"openstack.cloud"</span>
+</code></pre></div>
+<p>If the public interface has <code>192.168.1.10</code> before bridge creation, the resulting configuration is:</p>
+<div class="highlight"><pre><span></span><code>eth0 -&gt; 192.168.10.10/24
+         no gateway
+
+br-ex -&gt; 192.168.1.10
+         gateway 192.168.1.1
+</code></pre></div>
+<blockquote>
+<p>[!TIP]
+ The domain name configured in <code>network.HOST_DOMAIN</code> can be used to access OpenStack services and the Horizon Dashboard without directly using the management network IP address. Make sure the hostname resolves to the OpenStack host's management IP address.</p>
+<p>[!WARNING]
+If <code>HOST_MGMT_INTERFACE</code> is different from <code>OVN_PUBLIC_BRIDGE_INTERFACE</code> or <code>PUBLIC_BRIDGE_INTERFACE</code>, a dual-NIC topology will be automatically configured, with the two physical interfaces (L2) connected to separate L3 domains (management vs. public/external).</p>
+</blockquote>
+<hr />
+<h2 id="loopback-storage-persistence">Loopback Storage Persistence<a class="headerlink" href="#loopback-storage-persistence" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>[!WARNING]
+<strong>Loopback Storage Persistence</strong></p>
+<p>Services that use sparse/raw image files as virtual physical disks and attach them through Linux loop devices must not assume that a loop device path such as <code>/dev/loop0</code> remains stable across reboots.</p>
+<p>Loop devices are allocated dynamically by the kernel. Other services, including snap-managed applications, may claim lower-numbered loop devices before the storage service starts. As a result, the loop device assigned to an image file may differ after a reboot.</p>
+<p>Services using loopback-backed storage should identify the loop device associated with the backing image dynamically and re-attach the image to a free loop device during startup, rather than relying on a fixed <code>/dev/loopN</code> path.</p>
+</blockquote>
+<hr />
+<h2 id="neutron"><code>neutron</code><a class="headerlink" href="#neutron" title="Permanent link">&para;</a></h2>
+<p>Neutron network service configuration. Supports two drivers: <strong>OVS</strong> (Open vSwitch) and <strong>OVN</strong> (Open Virtual Network).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DRIVER</code></td>
+<td><code>ovs</code>, <code>ovn</code></td>
+<td>Network driver to use for Neutron.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="neutronovs-ovs-specific-settings"><code>neutron.ovs</code> — OVS-specific settings<a class="headerlink" href="#neutronovs-ovs-specific-settings" title="Permanent link">&para;</a></h3>
+<p>Used only when <code>DRIVER</code> is set to <code>ovs</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE_BRIDGES</code></td>
+<td><code>yes</code></td>
+<td>Automatically create OVS bridges during deployment.</td>
+</tr>
+<tr>
+<td><code>PUBLIC_BRIDGE_INTERFACE</code></td>
+<td>—</td>
+<td>Physical network interface to attach to the public bridge (auto-detected with <code>--allinone</code>).</td>
+</tr>
+<tr>
+<td><code>PUBLIC_BRIDGE</code></td>
+<td><code>br-ex</code></td>
+<td>Name of the OVS bridge for the external/public network.</td>
+</tr>
+<tr>
+<td><code>TUNNEL_BRIDGE</code></td>
+<td><code>br-tun</code></td>
+<td>Name of the OVS bridge used for tunnel-based tenant networks (VXLAN/GRE/Geneve). Required when using tunneling; not used for flat or VLAN networks.</td>
+</tr>
+<tr>
+<td><code>TENANT_BRIDGE</code></td>
+<td><code>br-tenant</code></td>
+<td>Name of the OVS bridge for the internal flat tenant network. Only used with the OVS driver — OVN manages tenant bridging on its own.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="neutronovn-ovn-specific-settings"><code>neutron.ovn</code> — OVN-specific settings<a class="headerlink" href="#neutronovn-ovn-specific-settings" title="Permanent link">&para;</a></h3>
+<p>Used only when <code>DRIVER</code> is set to <code>ovn</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE_BRIDGES</code></td>
+<td><code>yes</code></td>
+<td>Automatically create OVS/OVN bridges during deployment.</td>
+</tr>
+<tr>
+<td><code>OVN_NB_PORT</code></td>
+<td><code>6641</code></td>
+<td>Port for the OVN Northbound database.</td>
+</tr>
+<tr>
+<td><code>OVN_SB_PORT</code></td>
+<td><code>6642</code></td>
+<td>Port for the OVN Southbound database.</td>
+</tr>
+<tr>
+<td><code>OVN_PUBLIC_BRIDGE_INTERFACE</code></td>
+<td>—</td>
+<td>Physical interface to attach to the OVN public bridge.</td>
+</tr>
+<tr>
+<td><code>OVN_PUBLIC_BRIDGE</code></td>
+<td><code>br-ex</code></td>
+<td>Name of the bridge for the external network.</td>
+</tr>
+<tr>
+<td><code>OVN_ENCAP_TYPE</code></td>
+<td><code>geneve</code></td>
+<td>Encapsulation type: <code>geneve</code> or <code>vxlan</code>.</td>
+</tr>
+<tr>
+<td><code>OVN_L3_SCHEDULER</code></td>
+<td><code>leastloaded</code></td>
+<td>L3 scheduling algorithm: <code>leastloaded</code> or <code>chance</code>.</td>
+</tr>
+<tr>
+<td><code>ENABLE_DISTRIBUTED_FLOATING_IP</code></td>
+<td><code>no</code></td>
+<td>Enable distributed floating IPs (DVR-like with OVN).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="neutrontenant_network-tenant-network-settings"><code>neutron.tenant_network</code> — Tenant network settings<a class="headerlink" href="#neutrontenant_network-tenant-network-settings" title="Permanent link">&para;</a></h3>
+<p>Common to both OVS and OVN.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TYPES</code></td>
+<td><code>geneve</code></td>
+<td>List of enabled tenant network types. OVN supports <code>geneve</code>, <code>vxlan</code>, <code>vlan</code>, <code>flat</code>; OVS supports <code>geneve</code>,<code>vxlan</code>, <code>vlan</code>, <code>flat</code>.</td>
+</tr>
+<tr>
+<td><code>VNI_RANGE</code></td>
+<td><code>"1:65536"</code></td>
+<td>Range of VXLAN/Geneve Virtual Network Identifiers (VNI) available for tenant networks. Used when <code>TYPES</code> contains <code>geneve</code> or <code>vxlan</code>.</td>
+</tr>
+<tr>
+<td><code>VLAN_RANGES</code></td>
+<td><code>[]</code></td>
+<td>VLAN ranges available for tenant networks. Used when <code>TYPES</code> contains <code>vlan</code>. Leave empty otherwise. See <a href="#vlan_ranges-entries">VLAN_RANGES entries</a>.</td>
+</tr>
+<tr>
+<td><code>networks</code></td>
+<td>see example</td>
+<td>Tenant networks created automatically during deployment. See <a href="#networks-entries">networks entries</a>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="vlan_ranges-entries"><code>VLAN_RANGES</code> entries<a class="headerlink" href="#vlan_ranges-entries" title="Permanent link">&para;</a></h4>
+<p>Each entry associates a physical network name with a range of VLAN IDs (or a flat tenant network) and the bridge that carries it:</p>
+<ul>
+<li>OVS: <code>bridge_mappings = &lt;physnet&gt;:&lt;bridge&gt;</code></li>
+<li>OVN: <code>ovn-bridge-mappings = &lt;physnet&gt;:&lt;bridge&gt;</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>physnet</code></td>
+<td>Physical network name (e.g. <code>physnet-tenant</code>).</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>VLAN ID range, <code>"&lt;min&gt;:&lt;max&gt;"</code> (e.g. <code>"100:199"</code>).</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>Bridge carrying the physical network (e.g. <code>br-tenant</code>).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="networks-entries"><code>networks</code> entries<a class="headerlink" href="#networks-entries" title="Permanent link">&para;</a></h4>
+<p>Tenant networks are created automatically during deployment, after Neutron and the <code>public</code> network.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>Network name.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>Network type. Must be one of the values enabled in <code>TYPES</code>.</td>
+</tr>
+<tr>
+<td><code>physnet</code></td>
+<td>VLAN/Flat only</td>
+<td>Physical network name; must match an entry in <code>VLAN_RANGES</code> or in <code>bridges</code> .</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>Flat Only</td>
+<td>OVS bridge to attach this network to (e.g. <code>br-tenant2</code></td>
+</tr>
+<tr>
+<td><code>segmentation_id</code></td>
+<td>VLAN only</td>
+<td>VLAN ID; must fall within the matching <code>VLAN_RANGES</code> range.</td>
+</tr>
+<tr>
+<td><code>subnet_cidr</code></td>
+<td>yes</td>
+<td>Subnet CIDR (e.g. <code>10.0.0.0/24</code>).</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>yes</td>
+<td>Subnet gateway IP.</td>
+</tr>
+<tr>
+<td><code>dns_servers</code></td>
+<td>no</td>
+<td>List of DNS servers.</td>
+</tr>
+<tr>
+<td><code>enable_dhcp</code></td>
+<td>no</td>
+<td>Enable DHCP on the subnet.</td>
+</tr>
+<tr>
+<td><code>router</code></td>
+<td>no</td>
+<td>Router name. If set, a router is created with its gateway on the <code>public</code> provider network and an interface on this tenant network. Several networks can share the same router name.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="nt">neutron</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">tenant_network</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">TYPES</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geneve</span>
+
+<span class="w">    </span><span class="nt">VNI_RANGE</span><span class="p">:</span><span class="w"> </span><span class="s">"1:65536"</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"internal"</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"geneve"</span>
+
+<span class="w">        </span><span class="nt">subnet_cidr</span><span class="p">:</span><span class="w"> </span><span class="s">"10.0.0.0/24"</span>
+<span class="w">        </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="s">"10.0.0.1"</span>
+<span class="w">        </span><span class="nt">dns_servers</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+<span class="w">        </span><span class="nt">enable_dhcp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<blockquote>
+<p>[!NOTE]
+For each entry in <code>networks</code>, the subnet is created with the name <code>&lt;name&gt;_subnet</code>, where <code>&lt;name&gt;</code> is the network <code>name</code>. For example, the <code>internal</code> network gets a subnet named <code>internal_subnet</code>.
+This name can be used as the value of <code>neutron.provider_networks.subnet.tenant_subnet</code>.</p>
+<p>[!NOTE]
+Additional private tenant networks can be connected to the main external network router by setting <code>router: internal_router</code> in their respective <code>networks</code> entries. This allows instances on these networks to access external networks, including the Internet.</p>
+</blockquote>
+<h3 id="neutronprovider_networks-provider-networks"><code>neutron.provider_networks</code> — Provider networks<a class="headerlink" href="#neutronprovider_networks-provider-networks" title="Permanent link">&para;</a></h3>
+<p>Defines the physical network mappings for Neutron. Each entry represents a provider network that Neutron will make available to instances.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Yes</td>
+<td>Logical name of the provider network (e.g. <code>public</code>, <code>internal</code>).</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Yes</td>
+<td>Network type. Supported values: <code>flat</code>, <code>vlan</code>, <code>local</code>.</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>Required if <code>type != local</code></td>
+<td>OVS bridge to attach this network to (e.g. <code>br-eth2</code>). Must be omitted or ignored for <code>local</code> networks.</td>
+</tr>
+<tr>
+<td><code>physnet</code></td>
+<td>-</td>
+<td>Physical network <code>name</code> used in Neutron (physical_network) and in the bridge mappings. <em>Defaults to name if omitted</em>.</td>
+</tr>
+<tr>
+<td><code>subnet</code></td>
+<td>Optional</td>
+<td>Subnet definition for this network. See <a href="#provider-network-subnet-parameters">subnet parameters</a> below.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="provider-network-subnet-parameters">Provider network subnet parameters<a class="headerlink" href="#provider-network-subnet-parameters" title="Permanent link">&para;</a></h4>
+<p>When <code>subnet</code> is defined, the following keys are supported:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cidr</code></td>
+<td>Yes</td>
+<td>Network address in CIDR notation (e.g. <code>192.168.1.0/24</code>).</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>Optional</td>
+<td>Gateway IP address. Must be within the CIDR.</td>
+</tr>
+<tr>
+<td><code>range.start</code></td>
+<td>Optional</td>
+<td>First IP of the allocation pool. Must be within the CIDR and less than <code>range.end</code>.</td>
+</tr>
+<tr>
+<td><code>range.end</code></td>
+<td>Optional</td>
+<td>Last IP of the allocation pool. Must be within the CIDR and greater than <code>range.start</code>.</td>
+</tr>
+<tr>
+<td><code>dns</code></td>
+<td>Optional</td>
+<td>List of DNS server IP addresses.</td>
+</tr>
+<tr>
+<td><code>allow_dhcp</code></td>
+<td>Optional</td>
+<td>Enable DHCP on this subnet. Accepted values: <code>yes</code> / <code>no</code> / <code>true</code> / <code>false</code>. Default: <code>yes</code>.</td>
+</tr>
+<tr>
+<td><code>is_external</code></td>
+<td>Optional</td>
+<td>Mark this network as external (used for floating IPs). Default: <code>no</code>.</td>
+</tr>
+<tr>
+<td><code>attach_external_router</code></td>
+<td>Optional</td>
+<td>Automatically attach this subnet to the external router. Default: <code>no</code>.</td>
+</tr>
+<tr>
+<td><code>tenant_subnet</code></td>
+<td>Optional</td>
+<td>The name of the subnet of a tenant network—defined in <code>tenant_network.networks</code> that will be connected to its router</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+If <code>is_external: yes</code> and <code>attach_external_router: yes</code>, DeployStack automatically configures the internal router's external gateway to this network, making the floating IP addresses immediately operational.</p>
+</blockquote>
+<p><strong>Example — minimal flat network (no subnet):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">provider_networks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+<span class="w">    </span><span class="nt">bridge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-ex</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flat</span>
+</code></pre></div>
+<p><strong>Example — flat network with full subnet (floating IP pool):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">provider_networks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test-network</span>
+<span class="w">    </span><span class="nt">bridge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-eth2</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flat</span>
+<span class="w">    </span><span class="nt">subnet</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">cidr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.10.0/24</span>
+<span class="w">      </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.10.1</span>
+<span class="w">      </span><span class="nt">range</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.10.200</span>
+<span class="w">        </span><span class="nt">end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.10.250</span>
+<span class="w">      </span><span class="nt">dns</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.1.1.1</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+<span class="w">      </span><span class="nt">allow_dhcp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">is_external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">attach_external_router</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</code></pre></div>
+<p><strong>Example — isolated local network:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">provider_networks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">isolated</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">    </span><span class="nt">subnet</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">cidr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.99.0/24</span>
+<span class="w">      </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.99.1</span>
+<span class="w">      </span><span class="nt">range</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.99.10</span>
+<span class="w">        </span><span class="nt">end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.99.100</span>
+<span class="w">      </span><span class="nt">allow_dhcp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<blockquote>
+<p>[!NOTE]<br />
+- Provider networks mapped to the default bridges (<code>br-ex</code> and <code>br-tenant</code>) must not include a <code>subnet</code> section — these are configured automatically via <code>neutron.public_network</code> and <code>neutron.tenant_network</code>; adding one here will be ignored or may cause conflicts.
+- Each provider network supports a single subnet, matching standard OpenStack practice where a provider network maps to one physical segment (flat or VLAN).
+- If the OVS driver is used with <code>tenant_network.TYPE: vxlan</code>, DeployStack creates the standard bridges <code>br-int</code>, <code>br-tun</code>, and <code>br-ex</code>. The optional <code>TENANT_BRIDGE</code> (<code>br-tenant</code>) is skipped, since VXLAN tenant networks don't need a dedicated internal flat-network bridge.</p>
+</blockquote>
+<h3 id="open-vswitch-bridge-architecture">Open vSwitch Bridge Architecture<a class="headerlink" href="#open-vswitch-bridge-architecture" title="Permanent link">&para;</a></h3>
+<p>When using the <strong>OVS</strong> Neutron driver, DeployStack may create several Open vSwitch bridges depending on the selected tenant network type:</p>
+<table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>br-int</code></td>
+<td>OpenStack integration bridge. Connects virtual machine ports, routers, DHCP agents, and other Neutron components.</td>
+</tr>
+<tr>
+<td><code>br-tun</code></td>
+<td>Tunnel bridge used for VXLAN and GRE tenant networks.</td>
+</tr>
+<tr>
+<td><code>br-ex</code></td>
+<td>External/provider network bridge used for floating IPs and external connectivity.</td>
+</tr>
+<tr>
+<td><code>br-tenant</code></td>
+<td>Optional provider bridge for internal flat networks.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+- <code>br-int</code> is the standard OpenStack integration bridge and is always required when using the OVS driver.
+- When <code>tenant_network.TYPE</code> is set to <code>vxlan</code>, DeployStack does not create the optional <code>br-tenant</code> bridge. VXLAN tenant traffic is handled through the standard OpenStack OVS architecture using <code>br-int</code> and <code>br-tun</code>, making an additional internal flat-network bridge unnecessary.</p>
+</blockquote>
+<h3 id="neutronbridges-additional-ovs-bridges"><code>neutron.bridges</code> — Additional OVS bridges<a class="headerlink" href="#neutronbridges-additional-ovs-bridges" title="Permanent link">&para;</a></h3>
+<p>Defines extra OVS bridges to create during deployment, beyond the default (<code>br-ex</code>, <code>br-int</code>, <code>br-tenant</code>, <code>br-tun</code>) . Useful when you have multiple provider networks mapped to different physical interfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Yes</td>
+<td>Name of the OVS bridge to create (e.g. <code>br-test</code>).</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>No</td>
+<td>Physical network interface to attach to this bridge (e.g. <code>ens38</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">neutron</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">bridges</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-eth2</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eth2</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-enp0s9</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">enp0s9</span>
+</code></pre></div>
+<blockquote>
+<p>[!WARNING]
+* <strong>Mandatory Exclusions:</strong> Do NOT include internal bridges managed automatically by Neutron/OVN (<code>br-int</code>, <code>br-tun</code> / <code>TUNNEL_BRIDGE</code>, <code>br-tenant</code> / <code>TENANT_BRIDGE</code>), nor the public/external bridge (<code>br-ex</code> / <code>PUBLIC_BRIDGE</code>), which is handled separately.
+* <strong>What to Include:</strong> Define only custom provider bridges here (e.g., <code>br-test</code>, <code>br-storage</code>).
+* <strong>Connectivity Risk:</strong> Each listed bridge will have its underlying port's IP configuration migrated to the bridge itself. Ensure the specified interface is <strong>not the management interface (<code>HOST_MGMT_INTERFACE</code>)</strong>, or you risk losing network connectivity to the host.</p>
+</blockquote>
+<h3 id="neutronpublic_network-external-provider-network-settings"><code>neutron.public_network</code> — External provider network settings<a class="headerlink" href="#neutronpublic_network-external-provider-network-settings" title="Permanent link">&para;</a></h3>
+<p>Defines the external provider network that Neutron will use to allocate floating IPs. This must match your actual physical network.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PUBLIC_SUBNET_CIDR</code></td>
+<td>CIDR of the public subnet (e.g. <code>192.168.10.0/24</code>).</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SUBNET_RANGE_START</code></td>
+<td>First IP of the floating IP pool (e.g. <code>192.168.10.200</code>).</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SUBNET_RANGE_END</code></td>
+<td>Last IP of the floating IP pool (e.g. <code>192.168.10.250</code>).</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SUBNET_GATEWAY</code></td>
+<td>Gateway of the public subnet (e.g. <code>192.168.10.1</code>).</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SUBNET_DNS_SERVERS</code></td>
+<td>DNS server(s) for instances (e.g. <code>8.8.8.8</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">public_network</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">PUBLIC_SUBNET_CIDR</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.0/24"</span>
+<span class="w">  </span><span class="nt">PUBLIC_SUBNET_RANGE_START</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.200"</span>
+<span class="w">  </span><span class="nt">PUBLIC_SUBNET_RANGE_END</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.250"</span>
+<span class="w">  </span><span class="nt">PUBLIC_SUBNET_GATEWAY</span><span class="p">:</span><span class="w"> </span><span class="s">"192.168.10.1"</span>
+<span class="w">  </span><span class="nt">PUBLIC_SUBNET_DNS_SERVERS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+</code></pre></div>
+<hr />
+<h3 id="default_security_group-rules-for-the-default-security-group"><code>default_security_group</code> — Rules for the default security group<a class="headerlink" href="#default_security_group-rules-for-the-default-security-group" title="Permanent link">&para;</a></h3>
+<p><strong><code>defaults.remote_ip_prefix</code></strong> — Source CIDR applied to all rules. <code>0.0.0.0/0</code> allows access from any IP.</p>
+<p><strong><code>services</code></strong> — List of predefined services with their rules:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Port</th>
+<th>Protocol</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh</code></td>
+<td>22</td>
+<td>TCP</td>
+<td>enabled</td>
+</tr>
+<tr>
+<td><code>icmp</code></td>
+<td>—</td>
+<td>ICMP</td>
+<td>enabled</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>80</td>
+<td>TCP</td>
+<td>disabled</td>
+</tr>
+<tr>
+<td><code>https</code></td>
+<td>443</td>
+<td>TCP</td>
+<td>disabled</td>
+</tr>
+</tbody>
+</table>
+<p>Setting <code>enabled: true</code> on a service automatically creates the corresponding ingress rule in the security group. Services with <code>enabled: false</code> are ignored but can be enabled by modifying the configuration before deployment.</p>
+<blockquote>
+<p>[!TIP]
+Only SSH and ICMP are enabled by default for security reasons. HTTP and HTTPS are included as a reference for web scenarios, but must be explicitly enabled.</p>
+</blockquote>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">default_security_group</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">defaults</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">remote_ip_prefix</span><span class="p">:</span><span class="w"> </span><span class="s">"0.0.0.0/0"</span>
+
+<span class="w">  </span><span class="nt">services</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ssh</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">22</span>
+<span class="w">      </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp</span>
+
+<span class="w">    </span><span class="nt">icmp</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icmp</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">    </span><span class="nt">http</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp</span>
+
+<span class="w">    </span><span class="nt">https</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">443</span>
+<span class="w">      </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp</span>
+</code></pre></div>
+<hr />
+<h2 id="manila"><code>manila</code><a class="headerlink" href="#manila" title="Permanent link">&para;</a></h2>
+<p>Shared Filesystems (Manila) configuration.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Note:</strong> Manila is only deployed if <code>optional_services.INSTALL_MANILA</code> is set to <code>yes</code>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKEND</code></td>
+<td><code>generic</code>, <code>lvm</code></td>
+<td>Manila backend to use. <code>generic</code> creates share servers using Nova service instances (more complex, multi-node); <code>lvm</code> exports shares directly from the storage node using LVM (simple, single-node).</td>
+</tr>
+<tr>
+<td><code>CREATE_SHARES</code></td>
+<td><code>yes</code>, <code>no</code></td>
+<td>Automatically create Manila shares defined in the configuration (<code>yes</code>/<code>no</code>).</td>
+</tr>
+<tr>
+<td><code>SHARE_PROTOCOLS</code></td>
+<td>e.g. <code>NFS</code>, <code>CIFS</code></td>
+<td>List of enabled supported share protocols.</td>
+</tr>
+<tr>
+<td><code>SHARE_HELPERS</code></td>
+<td>—</td>
+<td>List mapping each share protocol to its Manila helper class (e.g. <code>NFSHelper</code>, <code>NASHelper</code> for CIFS).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="manilabackendsgeneric"><code>manila.backends.generic</code><a class="headerlink" href="#manilabackendsgeneric" title="Permanent link">&para;</a></h3>
+<p>Used only when <code>BACKEND</code> is set to <code>generic</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKEND_NAME</code></td>
+<td>Identifier for this backend.</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_NAME</code></td>
+<td>Name of the Glance image used to spin up Manila service instances.</td>
+</tr>
+<tr>
+<td><code>INTERFACE_DRIVER</code></td>
+<td>Network interface driver for service instances (e.g. <code>manila.network.linux.interface.OVSInterfaceDriver</code>).</td>
+</tr>
+<tr>
+<td><code>CONNECT_SHARE_SERVER_TO_TENANT_NETWORK</code></td>
+<td>Whether to attach the share server directly to the tenant network (<code>yes</code>/<code>no</code>).</td>
+</tr>
+<tr>
+<td><code>service_networks</code></td>
+<td>List of Neutron networks used for Manila service instances (<code>name</code> + <code>neutron_network</code>).</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_AUTHENTICATION.AUTH_METHOD</code></td>
+<td>Authentication method used by Manila to access service instances (<code>ssh_key</code> / <code>password</code>).</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_AUTHENTICATION.SERVICE_INSTANCE_USER</code></td>
+<td>Username used by Manila to authenticate to service instances.</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_AUTHENTICATION.SERVICE_INSTANCE_PASSWORD</code></td>
+<td>Password used by Manila when <code>AUTH_METHOD</code> is set to <code>password</code>.</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_AUTHENTICATION.SERVICE_INSTANCE_PRIVATE_KEY</code></td>
+<td>Path to the private SSH key used by Manila to authenticate to service instances when <code>AUTH_METHOD</code> is set to <code>ssh_key</code>.</td>
+</tr>
+<tr>
+<td><code>SERVICE_IMAGE_AUTHENTICATION.SERVICE_INSTANCE_PUBLIC_KEY</code></td>
+<td>Path to the public SSH key corresponding to <code>SERVICE_INSTANCE_PRIVATE_KEY</code>, used by Manila when configuring SSH key-based authentication.</td>
+</tr>
+<tr>
+<td><code>SERVICE_INSTANCE_FLAVOR</code></td>
+<td>Nova flavor used for Manila service instances: <code>NAME</code>, <code>ID</code>, <code>RAM</code>, <code>VCPUS</code>, <code>DISK</code>.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]
+SSH key authentication may occasionally fail when Manila uses the Generic Driver, even when the configured key works correctly with a manual SSH connection. In particular, Manila's SSH connection handling may report key-related or connection errors while deploying share instances.</p>
+<p>If share deployment fails when using <code>AUTH_METHOD: "ssh_key"</code> and the SSH key configuration has been verified, it is recommended to switch the authentication method to <code>password</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">SERVICE_IMAGE_AUTHENTICATION</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">AUTH_METHOD</span><span class="p">:</span><span class="w"> </span><span class="s">"password"</span>
+<span class="w">    </span><span class="nt">SERVICE_INSTANCE_USER</span><span class="p">:</span><span class="w"> </span><span class="s">"manila"</span>
+<span class="w">    </span><span class="nt">SERVICE_INSTANCE_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"manila"</span>
+</code></pre></div>
+<p>This provides an alternative authentication method when SSH key-based authentication is not working reliably in the Manila deployment.</p>
+</blockquote>
+<h3 id="manilabackendslvm"><code>manila.backends.lvm</code><a class="headerlink" href="#manilabackendslvm" title="Permanent link">&para;</a></h3>
+<p>Used only when <code>BACKEND</code> is set to <code>lvm</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKEND_NAME</code></td>
+<td>Identifier for this backend.</td>
+</tr>
+<tr>
+<td><code>SHARE_DRIVER</code></td>
+<td>Manila share driver class (<code>manila.share.drivers.lvm.LVMShareDriver</code>).</td>
+</tr>
+<tr>
+<td><code>SHARE_EXPORT_IP</code></td>
+<td>Private IP address used to export shares (e.g. NFS/CIFS mount address).</td>
+</tr>
+<tr>
+<td><code>SHARE_TENANT_NETWORK_CIDRS</code></td>
+<td>Tenant network(s) CIDR reachable by the Manila LVM backend.</td>
+</tr>
+<tr>
+<td><code>samba.SAMBA_SERVER_USER</code></td>
+<td>Username for the Samba server (<em>used for CIFS shares</em>).</td>
+</tr>
+<tr>
+<td><code>samba.SAMBA_SERVER_USER_PASSWORD</code></td>
+<td>Password for the Samba server user.</td>
+</tr>
+<tr>
+<td><code>storage.SHARE_VOLUME_GROUP</code></td>
+<td>Name of the LVM volume group used for Manila shares.</td>
+</tr>
+<tr>
+<td><code>storage.PHYSICAL_VOLUME</code></td>
+<td>Path to a real block device to use as LVM backend (e.g. <code>/dev/sdc</code>). If set, loopback settings below are ignored.</td>
+</tr>
+<tr>
+<td><code>storage.loopback.MANILA_LVM_IMAGE_FILE_PATH</code></td>
+<td>Path of the loopback image file on disk (used only if <code>PHYSICAL_VOLUME</code> is not set).</td>
+</tr>
+<tr>
+<td><code>storage.loopback.MANILA_LVM_IMAGE_SIZE_IN_GB</code></td>
+<td>Size of the loopback image in GB.</td>
+</tr>
+<tr>
+<td><code>storage.loopback.MANILA_LVM_LOOP_PATH</code></td>
+<td>Loopback device path.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+<code>MANILA_LVM_LOOP_PATH</code> is not guaranteed to remain stable across reboots. The loop device may be reassigned by the kernel, so services using loopback-backed storage should dynamically identify and re-attach their backing image. See <a href="#loopback-storage-persistence">Loopback Storage Persistence</a> for details.</p>
+</blockquote>
+<h3 id="manilashare_types"><code>manila.share_types</code><a class="headerlink" href="#manilashare_types" title="Permanent link">&para;</a></h3>
+<p>Share types to create automatically during the deployment.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the share type.</td>
+</tr>
+<tr>
+<td><code>is_public</code></td>
+<td>Whether the share type is publicly visible (<code>yes</code>/<code>no</code>).</td>
+</tr>
+<tr>
+<td><code>extra_specs</code></td>
+<td>List of extra specs, e.g. <code>driver_handles_share_servers</code>, <code>snapshot_support</code>, <code>create_share_from_snapshot_support</code>, <code>revert_to_snapshot_support</code>, <code>mount_snapshot_support</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="manilashares"><code>manila.shares</code><a class="headerlink" href="#manilashares" title="Permanent link">&para;</a></h3>
+<p>Shares to create automatically during the deployment.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the share.</td>
+</tr>
+<tr>
+<td><code>share_type</code></td>
+<td>Share type to use (must match an entry in <code>share_types</code>).</td>
+</tr>
+<tr>
+<td><code>share_protocol</code></td>
+<td>Protocol of the share (e.g. <code>NFS</code>, <code>CIFS</code>).</td>
+</tr>
+<tr>
+<td><code>share_size</code></td>
+<td>Size of the share in GB.</td>
+</tr>
+<tr>
+<td><code>is_public</code></td>
+<td>Whether the share is publicly visible (<code>yes</code>/<code>no</code>).</td>
+</tr>
+<tr>
+<td><code>share_network</code></td>
+<td>Name of the Manila service network to use. (<em>Required only for backends with DHSS enabled (e.g. Generic backend). Omit for LVM.</em>)</td>
+</tr>
+<tr>
+<td><code>access_rules</code></td>
+<td>List of access rules: <code>type</code> (e.g. <code>ip</code>), <code>access</code> (e.g. CIDR), <code>level</code> (<code>rw</code>/<code>ro</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example (LVM backend, single-node):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">manila</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">  </span><span class="nt">CREATE_SHARES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">SHARE_PROTOCOLS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">  </span><span class="nt">SHARE_HELPERS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">NFS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NFSHelper</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lvm</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">SHARE_DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.lvm.LVMShareDriver</span>
+<span class="w">      </span><span class="nt">SHARE_EXPORT_IP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.10.10</span>
+
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">SHARE_VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-volumes</span>
+
+<span class="w">        </span><span class="nt">loopback</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_IMAGE_FILE_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/manila/manila-volumes.img</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_IMAGE_SIZE_IN_GB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_LOOP_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/loop0</span>
+
+<span class="w">  </span><span class="nt">share_types</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">      </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">extra_specs</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">driver_handles_share_servers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+
+<span class="w">  </span><span class="nt">shares</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share</span>
+<span class="w">      </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">      </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">      </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">          </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+</code></pre></div>
+<p><strong>Example (LVM backend, single-node) with CIFS protocol:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">manila</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">  </span><span class="nt">CREATE_SHARES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">SHARE_PROTOCOLS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CIFS</span>
+<span class="w">  </span><span class="nt">SHARE_HELPERS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">NFS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NFSHelper</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">CIFS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NASHelper</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lvm</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">SHARE_DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.lvm.LVMShareDriver</span>
+<span class="w">      </span><span class="nt">SHARE_EXPORT_IP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.20.10.10</span>
+
+<span class="w">      </span><span class="nt">samba</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">SAMBA_SERVER_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samba-user</span>
+<span class="w">        </span><span class="nt">SAMBA_SERVER_USER_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MySambaSecret!</span>
+
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">SHARE_VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-volumes</span>
+
+<span class="w">        </span><span class="nt">loopback</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_IMAGE_FILE_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/manila/manila-volumes.img</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_IMAGE_SIZE_IN_GB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">          </span><span class="nt">MANILA_LVM_LOOP_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/loop0</span>
+
+<span class="w">  </span><span class="nt">share_types</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">      </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">extra_specs</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">driver_handles_share_servers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+
+<span class="w">  </span><span class="nt">shares</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share</span>
+<span class="w">      </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">      </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">      </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">          </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_cifs_share</span>
+<span class="w">      </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">      </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CIFS</span>
+<span class="w">      </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samba-user</span>
+<span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user</span>
+<span class="w">          </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="s">"rw"</span>
+</code></pre></div>
+<p><strong>Example (Generic backend, multi-node DHSS):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">manila</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generic</span>
+<span class="w">  </span><span class="nt">CREATE_SHARES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">SHARE_PROTOCOLS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">  </span><span class="nt">SHARE_HELPERS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">NFS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NFSHelper</span>
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">generic</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generic</span>
+
+<span class="w">      </span><span class="nt">SERVICE_IMAGE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-service-image</span>
+
+<span class="w">      </span><span class="nt">INTERFACE_DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.network.linux.interface.OVSInterfaceDriver</span>
+
+<span class="w">      </span><span class="nt">CONNECT_SHARE_SERVER_TO_TENANT_NETWORK</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+
+<span class="w">      </span><span class="nt">service_networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_internal_service_network</span>
+<span class="w">        </span><span class="nt">neutron_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_public_service_network</span>
+<span class="w">        </span><span class="nt">neutron_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+
+<span class="w">      </span><span class="nt">SERVICE_INSTANCE_FLAVOR</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-service-flavor</span>
+<span class="w">        </span><span class="nt">ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">        </span><span class="nt">RAM</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
+<span class="w">        </span><span class="nt">VCPUS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">        </span><span class="nt">DISK</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+
+<span class="w">      </span><span class="nt">SERVICE_IMAGE_AUTHENTICATION</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">AUTH_METHOD</span><span class="p">:</span><span class="w"> </span><span class="s">"ssh_key"</span>
+
+<span class="w">        </span><span class="nt">SERVICE_INSTANCE_PRIVATE_KEY</span><span class="p">:</span><span class="w"> </span><span class="s">"/etc/manila/ssh/id_manila"</span>
+<span class="w">        </span><span class="nt">SERVICE_INSTANCE_PUBLIC_KEY</span><span class="p">:</span><span class="w"> </span><span class="s">"/etc/manila/ssh/id_manila.pub"</span>
+
+<span class="w">  </span><span class="nt">share_types</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">extra_specs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">driver_handles_share_servers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">shares</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_nfs_internal_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_internal_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_nfs_public_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_public_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+</code></pre></div>
+<p><strong>Example (Generic backend, multi-node DHSS) with CIFS protocol:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">manila</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generic</span>
+<span class="w">  </span><span class="nt">CREATE_SHARES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">SHARE_PROTOCOLS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CIFS</span>
+<span class="w">  </span><span class="nt">SHARE_HELPERS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">NFS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NFSHelper</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">CIFS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.share.drivers.helpers.NASHelper</span>
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">generic</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generic</span>
+
+<span class="w">      </span><span class="nt">SERVICE_IMAGE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-service-image</span>
+
+<span class="w">      </span><span class="nt">INTERFACE_DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila.network.linux.interface.OVSInterfaceDriver</span>
+
+<span class="w">      </span><span class="nt">CONNECT_SHARE_SERVER_TO_TENANT_NETWORK</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+
+<span class="w">      </span><span class="nt">service_networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_internal_service_network</span>
+<span class="w">        </span><span class="nt">neutron_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_public_service_network</span>
+<span class="w">        </span><span class="nt">neutron_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+
+<span class="w">      </span><span class="nt">SERVICE_INSTANCE_FLAVOR</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila-service-flavor</span>
+<span class="w">        </span><span class="nt">ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">        </span><span class="nt">RAM</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
+<span class="w">        </span><span class="nt">VCPUS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">        </span><span class="nt">DISK</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+
+<span class="w">      </span><span class="nt">SERVICE_IMAGE_AUTHENTICATION</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">AUTH_METHOD</span><span class="p">:</span><span class="w"> </span><span class="s">"ssh_key"</span>
+
+<span class="w">        </span><span class="nt">SERVICE_INSTANCE_PRIVATE_KEY</span><span class="p">:</span><span class="w"> </span><span class="s">"/etc/manila/ssh/id_manila"</span>
+<span class="w">        </span><span class="nt">SERVICE_INSTANCE_PUBLIC_KEY</span><span class="p">:</span><span class="w"> </span><span class="s">"/etc/manila/ssh/id_manila.pub"</span>
+
+<span class="w">  </span><span class="nt">share_types</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">extra_specs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">driver_handles_share_servers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">  </span><span class="nt">shares</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_nfs_internal_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_internal_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_nfs_public_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_public_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_cifs_internal_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CIFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_internal_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_cifs_public_share</span>
+<span class="w">    </span><span class="nt">share_protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CIFS</span>
+<span class="w">    </span><span class="nt">share_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">share_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default_share_type</span>
+<span class="w">    </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">    </span><span class="nt">share_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manila_public_service_network</span>
+<span class="w">    </span><span class="nt">access_rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.0/24</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.254.0.0/28</span>
+<span class="w">      </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rw</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ip</span>
+</code></pre></div>
+<blockquote>
+<p>[!NOTE]
+<strong>CIFS Access Type Difference:</strong></p>
+<p>Unlike the LVM backend—where CIFS shares require <code>type: user</code> authentication specifying only the target Samba username (passwords are not defined in <code>access_rules</code>)—the Generic driver (<code>NASHelper</code>) supports network-level control via <strong><code>type: ip</code></strong> rules for CIFS shares. You do not need to provide <code>user</code> access credentials in the <code>access_rules</code> definition for the Generic backend.</p>
+<p>[!WARNING]
+Unlike the LVM backend's <code>default_share_type</code> example, the generic backend requires <code>driver_handles_share_servers: yes</code> in <code>extra_specs</code> — this tells Manila that the backend itself is responsible for creating and managing share server instances, which is exactly what the generic driver does.</p>
+</blockquote>
+<hr />
+<h2 id="cinder"><code>cinder</code><a class="headerlink" href="#cinder" title="Permanent link">&para;</a></h2>
+<p>Block storage configuration for the Cinder service. Uses LVM as the default backend.</p>
+<blockquote>
+<p>[!NOTE]
+Cinder is only deployed if <code>optional_services.INSTALL_CINDER</code> is set to <code>yes</code>.
+Cinder Backup is only deployed if <code>cinder.ENABLE_CINDER_BACKUP</code> is set to <code>yes</code>, and requires <code>cinder.backup.DRIVER</code> to be set.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENABLE_CINDER_BACKUP</code></td>
+<td><code>no</code></td>
+<td>Enable the Cinder Backup service for Cinder volumes.</td>
+</tr>
+<tr>
+<td><code>ENABLED_BACKENDS</code></td>
+<td><code>lvm-1</code></td>
+<td>List of enabled Cinder backend identifiers. Each entry must reference a backend defined under <code>cinder.backends.&lt;backend&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>DEFAULT_VOLUME_TYPE</code></td>
+<td><code>iscsi</code></td>
+<td>Default Cinder volume type used when no volume type is explicitly specified.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+<code>ENABLED_BACKENDS</code> contains <strong>backend identifiers</strong>, not driver types.
+For example, <code>lvm-1</code>, <code>lvm-2</code>, and <code>nfs-1</code> are valid backend identifiers.
+The actual backend driver is specified by the <code>DRIVER</code> option under each backend definition.</p>
+</blockquote>
+<h3 id="cinderbackendsbackend"><code>cinder.backends.&lt;backend&gt;</code><a class="headerlink" href="#cinderbackendsbackend" title="Permanent link">&para;</a></h3>
+<p>Each entry in <code>ENABLED_BACKENDS</code> must have a corresponding configuration section under <code>cinder.backends</code>.</p>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-1</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">    </span><span class="nt">lvm-2</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi-2</span>
+
+<span class="w">    </span><span class="nt">nfs-1</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-1</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+</code></pre></div>
+<p>The <code>&lt;backend&gt;</code> identifier must be unique within <code>ENABLED_BACKENDS</code>.\
+ The <code>DRIVER</code> option determines which backend-specific configuration is required.</p>
+<h3 id="lvm-backend">LVM backend<a class="headerlink" href="#lvm-backend" title="Permanent link">&para;</a></h3>
+<p>The following options apply when <code>DRIVER</code> is set to <code>lvm</code>.</p>
+<h4 id="cinderbackendsbackend-with-driver-lvm"><code>cinder.backends.&lt;backend&gt;</code> with <code>DRIVER: lvm</code><a class="headerlink" href="#cinderbackendsbackend-with-driver-lvm" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DRIVER</code></td>
+<td><code>lvm</code></td>
+<td>Cinder volume backend driver. Must be set to <code>lvm</code> for an LVM backend.</td>
+</tr>
+<tr>
+<td><code>BACKEND_NAME</code></td>
+<td>—</td>
+<td>Unique backend identifier used by Cinder and referenced by the corresponding volume type.</td>
+</tr>
+<tr>
+<td><code>VOLUME_TYPE_NAME</code></td>
+<td><code>iscsi</code></td>
+<td>Cinder volume type associated with this backend.</td>
+</tr>
+<tr>
+<td><code>storage.VOLUME_GROUP</code></td>
+<td><code>cinder-volumes</code></td>
+<td>Name of the LVM volume group used by this backend.</td>
+</tr>
+<tr>
+<td><code>storage.PHYSICAL_VOLUME</code></td>
+<td>—</td>
+<td>Path to a real block device to use as the LVM physical volume, for example <code>/dev/sdb</code>. If set, loopback storage configuration is ignored.</td>
+</tr>
+<tr>
+<td><code>storage.loopback.CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH</code></td>
+<td><code>/dev/loop0</code></td>
+<td>Initial/default loopback device path used when <code>PHYSICAL_VOLUME</code> is not configured.</td>
+</tr>
+<tr>
+<td><code>storage.loopback.CINDER_VOLUME_LVM_IMAGE_FILE_PATH</code></td>
+<td><code>/var/lib/cinder/cinder-volumes.img</code></td>
+<td>Path of the loopback image file on disk.</td>
+</tr>
+<tr>
+<td><code>storage.loopback.CINDER_VOLUME_LVM_IMAGE_SIZE_IN_GB</code></td>
+<td><code>5</code></td>
+<td>Size of the loopback image in GB.</td>
+</tr>
+<tr>
+<td><code>TARGET_IP_ADDRESS</code></td>
+<td>—</td>
+<td>IP address used by the iSCSI target. If empty, <code>network.HOST_IP</code> is used.</td>
+</tr>
+<tr>
+<td><code>VOLUME_CLEAR</code></td>
+<td><code>zero</code></td>
+<td>Volume clearing strategy: <code>zero</code>, <code>shred</code>, or <code>none</code>.</td>
+</tr>
+<tr>
+<td><code>VOLUME_CLEAR_SIZE</code></td>
+<td><code>1</code></td>
+<td>Amount of data to clear in MB. <code>0</code> clears the entire volume.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+ Multiple LVM backends are supported.\
+ Each backend must have its own <code>BACKEND_NAME</code> and <code>VOLUME_GROUP</code>.\
+ When loopback storage is used, each backend must also have its own loopback image and persistent loopback state.</p>
+</blockquote>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+<span class="w">      </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.10</span>
+<span class="w">      </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">      </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+
+<span class="w">    </span><span class="nt">lvm-2</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi-2</span>
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes-2</span>
+<span class="w">      </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.10</span>
+<span class="w">      </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">      </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<blockquote>
+<p>[!NOTE]
+<code>CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH</code> is not guaranteed to remain stable across reboots. The loop device may be reassigned by the kernel, so services using loopback-backed storage should dynamically identify and re-attach their backing image. See <a href="#loopback-storage-persistence">Loopback Storage Persistence</a> for details.</p>
+</blockquote>
+<p>### NFS backend</p>
+<p>The following options apply when <code>DRIVER</code> is set to <code>nfs</code>.</p>
+<p>#### <code>cinder.backends.&lt;backend&gt;</code> with <code>DRIVER: nfs</code></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DRIVER</code></td>
+<td><code>nfs</code></td>
+<td>Cinder volume backend driver. Must be set to <code>nfs</code> for an NFS backend.</td>
+</tr>
+<tr>
+<td><code>BACKEND_NAME</code></td>
+<td><code>nfs</code></td>
+<td>Unique backend identifier used by Cinder and referenced by the corresponding volume type.</td>
+</tr>
+<tr>
+<td><code>VOLUME_TYPE_NAME</code></td>
+<td><code>nfs</code></td>
+<td>Cinder volume type associated with this backend.</td>
+</tr>
+<tr>
+<td><code>USE_EXTERNAL_SHARE</code></td>
+<td><code>no</code></td>
+<td>Use an existing NFS share provided by an external NFS server.</td>
+</tr>
+<tr>
+<td><code>NFS_SHARE</code></td>
+<td>—</td>
+<td>NFS export used to store Cinder volume files.</td>
+</tr>
+<tr>
+<td><code>MOUNT_POINT_BASE</code></td>
+<td><code>/var/lib/cinder/mnt</code></td>
+<td>Local directory where the NFS share is mounted.</td>
+</tr>
+<tr>
+<td><code>MOUNT_OPTIONS</code></td>
+<td>—</td>
+<td>Optional mount options passed to the NFS mount command.</td>
+</tr>
+<tr>
+<td><code>NFS_SPARSED_VOLUMES</code></td>
+<td><code>sparse</code></td>
+<td>Controls how NFS volume files are allocated: <code>sparse</code> or <code>thick</code>.</td>
+</tr>
+<tr>
+<td><code>ratios.NFS_USED_RATIO</code></td>
+<td><code>0.95</code></td>
+<td>Maximum fraction of the reported NFS capacity that Cinder can allocate.</td>
+</tr>
+<tr>
+<td><code>ratios.NFS_OVERSUB_RATIO</code></td>
+<td><code>1.0</code></td>
+<td>Maximum over-subscription ratio for the NFS backend.</td>
+</tr>
+<tr>
+<td><code>ENABLE_SNAPSHOTS</code></td>
+<td><code>yes</code></td>
+<td>Enable or disable Cinder volume snapshot support.</td>
+</tr>
+</tbody>
+</table>
+<p>Multiple NFS backends can be configured using different backend identifiers.</p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-2</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">nfs-1</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-1</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">      </span><span class="nt">USE_EXTERNAL_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+<span class="w">      </span><span class="nt">NFS_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.20:/export/cinder-volumes-1</span>
+<span class="w">      </span><span class="nt">MOUNT_POINT_BASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/cinder/mnt/nfs-1</span>
+<span class="w">      </span><span class="nt">NFS_SPARSED_VOLUMES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sparse</span>
+<span class="w">      </span><span class="nt">ratios</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">NFS_USED_RATIO</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.95</span>
+<span class="w">        </span><span class="nt">NFS_OVERSUB_RATIO</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">ENABLE_SNAPSHOTS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+
+<span class="w">    </span><span class="nt">nfs-2</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-2</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs-2</span>
+<span class="w">      </span><span class="nt">USE_EXTERNAL_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+<span class="w">      </span><span class="nt">NFS_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.21:/export/cinder-volumes-2</span>
+<span class="w">      </span><span class="nt">MOUNT_POINT_BASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/cinder/mnt/nfs-2</span>
+<span class="w">      </span><span class="nt">NFS_SPARSED_VOLUMES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sparse</span>
+<span class="w">      </span><span class="nt">ratios</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">NFS_USED_RATIO</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.95</span>
+<span class="w">        </span><span class="nt">NFS_OVERSUB_RATIO</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">ENABLE_SNAPSHOTS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</code></pre></div></p>
+<h3 id="backend-and-volume-type-relationship">Backend and volume type relationship<a class="headerlink" href="#backend-and-volume-type-relationship" title="Permanent link">&para;</a></h3>
+<p>Every enabled backend must define a unique <code>BACKEND_NAME</code> and <code>VOLUME_TYPE_NAME</code>.</p>
+<p>The <code>DEFAULT_VOLUME_TYPE</code> must match one of the configured backend volume types.</p>
+<p><strong>Example:</strong>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">  </span><span class="nt">backends</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+
+<span class="w">    </span><span class="nt">lvm-2</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm</span>
+<span class="w">      </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-2</span>
+<span class="w">      </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi-2</span>
+
+<span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes-2</span>
+</code></pre></div></p>
+<p>In this example:</p>
+<ul>
+<li><code>iscsi</code> is associated with <code>lvm-1</code>.</li>
+<li><code>iscsi-2</code> is associated with <code>lvm-2</code>.</li>
+<li><code>iscsi</code> is the default volume type.</li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+<code>BACKEND_NAME</code> values and <code>VOLUME_TYPE_NAME</code> values must be unique across all enabled Cinder backends.</p>
+</blockquote>
+<h3 id="cinderbackup"><code>cinder.backup</code><a class="headerlink" href="#cinderbackup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DRIVER</code></td>
+<td>—</td>
+<td>Cinder backup driver to use: <code>posix</code>, <code>nfs</code> (<code>swift</code> planned for a future release).</td>
+</tr>
+<tr>
+<td><code>COMPRESSION_ALGORITHM</code></td>
+<td><code>zlib</code></td>
+<td>Backup compression algorithm: <code>zlib</code>, <code>bz2</code>, <code>zstd</code>, <code>none</code>.</td>
+</tr>
+<tr>
+<td><code>BACKUP_FILE_SIZE</code></td>
+<td><code>1999994880</code></td>
+<td>Maximum size of each backup file, in bytes.</td>
+</tr>
+<tr>
+<td><code>BACKUP_SHA_BLOCK_SIZE_BYTES</code></td>
+<td><code>32768</code></td>
+<td>Block size, in bytes, used for SHA checksum calculation.</td>
+</tr>
+<tr>
+<td><code>BACKUP_WORKERS</code></td>
+<td><code>1</code></td>
+<td>Number of concurrent backup operations.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]
+<strong><code>BACKUP_FILE_SIZE</code> and memory usage:</strong> the default value
+(<code>1999994880</code> bytes, roughly 1.9 GiB) can cause very high RAM usage during
+backup and restore operations. On hosts with limited memory, such as
+single-node or test deployments, this can exhaust the available RAM and
+trigger the <strong>OOM Killer</strong>, which terminates the Cinder backup process and
+makes the backup or restore fail.</p>
+<p>If you see backups or restores failing unexpectedly, or <code>Out of memory</code>
+messages in <code>dmesg</code> / <code>journalctl</code>, <strong>lower <code>BACKUP_FILE_SIZE</code></strong>, for
+example to <code>268435456</code> (256 MiB). Smaller values use less memory but
+produce more backup files.</p>
+<p>The value should remain a multiple of <code>BACKUP_SHA_BLOCK_SIZE_BYTES</code>.</p>
+</blockquote>
+<h3 id="cinderbackupdriversposix"><code>cinder.backup.drivers.posix</code><a class="headerlink" href="#cinderbackupdriversposix" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BACKUP_PATH</code></td>
+<td><code>/var/lib/cinder/backups</code></td>
+<td>Local (or mounted) filesystem path where backups are stored.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cinderbackupdriversnfs"><code>cinder.backup.drivers.nfs</code><a class="headerlink" href="#cinderbackupdriversnfs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USE_EXTERNAL_SHARE</code></td>
+<td><code>no</code></td>
+<td>Use an existing NFS share provided by an external NFS server.</td>
+</tr>
+<tr>
+<td><code>NFS_SHARE</code></td>
+<td>—</td>
+<td>NFS export to mount for backups (e.g. <code>192.168.1.100:/export/cinder-backups</code>).</td>
+</tr>
+<tr>
+<td><code>MOUNT_POINT_BASE</code></td>
+<td><code>/var/lib/cinder/cinder/backup</code></td>
+<td>Local mount point base for the NFS share.</td>
+</tr>
+<tr>
+<td><code>MOUNT_OPTIONS</code></td>
+<td>—</td>
+<td>Optional extra NFS mount options.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!WARNING]</p>
+<p>When using the <code>posix</code> driver (or <code>nfs</code> mounted locally on the same host), if backups are saved on the same disk or volume as the Cinder data, a physical disk failure will result in the loss of both the original volumes and their corresponding backups. For genuine protection against hardware failure, use external storage (such as NFS on a separate server or a future <code>swift</code> backend) or periodically replicate the <code>BACKUP_PATH</code> to an independent storage system.</p>
+</blockquote>
+<p><strong>Example (loopback, no backup):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">  </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm-1"</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm"</span>
+<span class="w">    </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"iscsi"</span>
+
+<span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">loopback</span><span class="p">:</span><span class="w"> </span>
+<span class="w">        </span><span class="nt">CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/loop0</span>
+<span class="w">        </span><span class="nt">CINDER_VOLUME_LVM_IMAGE_FILE_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/cinder/cinder-volumes.img</span>
+<span class="w">        </span><span class="nt">CINDER_VOLUME_LVM_IMAGE_SIZE_IN_GB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="w">      </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+
+<span class="w">    </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">  </span><span class="c1"># defaults to network.HOST_IP</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<p><strong>Example (physical volume, no backup):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+<span class="w">  </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm-1"</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm"</span>
+<span class="w">    </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"iscsi"</span>
+
+<span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">PHYSICAL_VOLUME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/sdb</span>
+<span class="w">      </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+
+<span class="w">    </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">  </span><span class="c1"># defaults to network.HOST_IP</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<p><strong>Example (with Cinder Backup, posix driver):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLE_CINDER_BACKUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">  </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm-1"</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm"</span>
+<span class="w">    </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"iscsi"</span>
+
+<span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">PHYSICAL_VOLUME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/sdb</span>
+<span class="w">      </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+
+<span class="w">    </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+
+<span class="w">  </span><span class="nt">backup</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">posix</span>
+<span class="w">    </span><span class="nt">drivers</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">posix</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">BACKUP_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/cinder/backups</span>
+<span class="w">    </span><span class="nt">COMPRESSION_ALGORITHM</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zlib</span>
+<span class="w">    </span><span class="nt">BACKUP_WORKERS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<p><strong>Example (with Cinder Backup, nfs driver):</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">cinder</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ENABLE_CINDER_BACKUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+
+<span class="w">  </span><span class="nt">ENABLED_BACKENDS</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lvm-1</span>
+
+<span class="w">  </span><span class="nt">DEFAULT_VOLUME_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iscsi</span>
+
+<span class="w">  </span><span class="nt">lvm-1</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">BACKEND_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm-1"</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="s">"lvm"</span>
+<span class="w">    </span><span class="nt">VOLUME_TYPE_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"iscsi"</span>
+
+<span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">PHYSICAL_VOLUME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/sdb</span>
+<span class="w">      </span><span class="nt">VOLUME_GROUP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cinder-volumes</span>
+
+<span class="w">    </span><span class="nt">TARGET_IP_ADDRESS</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zero</span>
+<span class="w">    </span><span class="nt">VOLUME_CLEAR_SIZE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+
+<span class="w">  </span><span class="nt">backup</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">DRIVER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">    </span><span class="nt">drivers</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nfs</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">USE_EXTERNAL_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+<span class="w">        </span><span class="nt">NFS_SHARE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.100:/export/cinder-backups</span>
+<span class="w">        </span><span class="nt">MOUNT_POINT_BASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/lib/cinder/cinder/backup</span>
+<span class="w">    </span><span class="nt">COMPRESSION_ALGORITHM</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zlib</span>
+<span class="w">    </span><span class="nt">BACKUP_WORKERS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<hr />
+<h2 id="compute"><code>compute</code><a class="headerlink" href="#compute" title="Permanent link">&para;</a></h2>
+<p>Nova compute configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOVA_COMPUTE_VIRT_TYPE</code></td>
+<td><code>kvm</code></td>
+<td>Virtualization type. Use <code>kvm</code> on bare metal, <code>qemu</code> inside a virtual machine (nested virtualization).</td>
+</tr>
+<tr>
+<td><code>CPU_ALLOCATION_RATIO</code></td>
+<td><code>1.5</code></td>
+<td>Overcommit ratio for vCPUs (e.g. <code>4.0</code> means 4 vCPUs per physical core).</td>
+</tr>
+<tr>
+<td><code>RAM_ALLOCATION_RATIO</code></td>
+<td><code>1.5</code></td>
+<td>Overcommit ratio for RAM.</td>
+</tr>
+<tr>
+<td><code>DISK_ALLOCATION_RATIO</code></td>
+<td><code>1.5</code></td>
+<td>Overcommit ratio for disk.</td>
+</tr>
+<tr>
+<td><code>ALLOW_RESIZE_TO_SAME_HOST</code></td>
+<td><code>no</code></td>
+<td>Allow resize operations to be performed on the same compute host.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="optional_services"><code>optional_services</code><a class="headerlink" href="#optional_services" title="Permanent link">&para;</a></h2>
+<p>Controls which optional OpenStack services are installed.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSTALL_CINDER</code></td>
+<td><code>yes</code></td>
+<td>Install the Cinder block storage service.</td>
+</tr>
+<tr>
+<td><code>INSTALL_MANILA</code></td>
+<td><code>no</code></td>
+<td>Install the Manila shared filesystems service.</td>
+</tr>
+<tr>
+<td><code>INSTALL_HORIZON</code></td>
+<td><code>yes</code></td>
+<td>Install the Horizon web dashboard.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!TIP]
+<strong>Coming soon:</strong> Heat (Orchestration), Octavia (Load Balancer), Barbican (Key Manager).</p>
+</blockquote>
+<hr />
+<h2 id="openstack"><code>openstack</code><a class="headerlink" href="#openstack" title="Permanent link">&para;</a></h2>
+<p>General OpenStack deployment settings.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPENSTACK_RELEASE</code></td>
+<td><code>caracal</code></td>
+<td>OpenStack release to deploy.</td>
+</tr>
+<tr>
+<td><code>REGION_NAME</code></td>
+<td><code>RegionOne</code></td>
+<td>Name of the OpenStack region.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>For issues or contributions, visit the <a href="https://github.com/St3vSoft/DeployStack">project repository</a>.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Instance-Launching-Guide/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Installation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Compatibility%20Notes/" class="md-footer__link md-footer__link--next" aria-label="Next: Compatibility Notes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Compatibility Notes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

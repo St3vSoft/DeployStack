@@ -1,0 +1,2135 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenStack Deployment Documentation">
+      
+      
+      
+        <link rel="canonical" href="https://st3vsoft.github.io/DeployStack/Compatibility%20Notes/">
+      
+      
+        <link rel="prev" href="../Configuration%20File/">
+      
+      
+        <link rel="next" href="../Manila%20Generic%20Backend/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Compatibility Notes - DeployStack</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#compatibility-notes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="DeployStack" class="md-header__button md-logo" aria-label="DeployStack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DeployStack
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Compatibility Notes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/St3vSoft/DeployStack" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    St3vSoft/DeployStack
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../OpenStack%20Deployment%20Guide/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../Configuration%20File/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Manila%20Generic%20Backend/" class="md-tabs__link">
+          
+  
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../deploystack-Client/" class="md-tabs__link">
+          
+  
+  
+  Client
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Comparison%20with%20Other%20OpenStack%20Deployment%20Tools/" class="md-tabs__link">
+          
+  
+  
+  Comparison
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DeployStack" class="md-nav__button md-logo" aria-label="DeployStack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DeployStack
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/St3vSoft/DeployStack" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    St3vSoft/DeployStack
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OpenStack%20Deployment%20Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenStack Deployment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Instance-Launching-Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Configuration%20File/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility Notes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-consult-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to consult this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openstack-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack Releases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenStack Releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2404-noble-python3-openstackclient-package-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 24.04 Noble — python3-openstackclient Package Compatibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ubuntu 24.04 Noble — python3-openstackclient Package Compatibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#symptoms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symptoms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploystack-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DeployStack Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2404-noble-openstack-flamingo-wsgi-configuration-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#references_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distribution-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribution / Host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distribution / Host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2604-resolute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 26.04 Resolute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openstack-20261-gazpacho-on-ubuntu-2604-resolute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack 2026.1 Gazpacho on Ubuntu 26.04 Resolute
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenStack 2026.1 Gazpacho on Ubuntu 26.04 Resolute">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nova-novncproxy-failure-python-314-eventlet-incompatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nova-novncproxy failure — Python 3.14 / eventlet incompatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-network-vif-plugged-event-neutron-api-protectproc-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing network-vif-plugged event — neutron-api ProtectProc hardening
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2610" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 26.10
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debian 12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debian 12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#horizon-secret-key-fasteners-makedirs-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizon secret key — fasteners makedirs bug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entry-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manila%20Generic%20Backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manila Generic Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Manila%20LVM%20Backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manila LVM Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Uploading%20Cloud%20Images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uploading Cloud Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploystack-Client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeployStack Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparison
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Comparison%20with%20Other%20OpenStack%20Deployment%20Tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other Deployment Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-consult-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to consult this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openstack-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack Releases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenStack Releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2404-noble-python3-openstackclient-package-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 24.04 Noble — python3-openstackclient Package Compatibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ubuntu 24.04 Noble — python3-openstackclient Package Compatibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#symptoms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symptoms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#root-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploystack-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DeployStack Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manual-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2404-noble-openstack-flamingo-wsgi-configuration-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#references_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distribution-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribution / Host
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distribution / Host">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2604-resolute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 26.04 Resolute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openstack-20261-gazpacho-on-ubuntu-2604-resolute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenStack 2026.1 Gazpacho on Ubuntu 26.04 Resolute
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenStack 2026.1 Gazpacho on Ubuntu 26.04 Resolute">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nova-novncproxy-failure-python-314-eventlet-incompatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nova-novncproxy failure — Python 3.14 / eventlet incompatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-network-vif-plugged-event-neutron-api-protectproc-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing network-vif-plugged event — neutron-api ProtectProc hardening
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-2610" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu 26.10
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debian 12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Debian 12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#horizon-secret-key-fasteners-makedirs-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizon secret key — fasteners makedirs bug
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entry-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="compatibility-notes">Compatibility Notes<a class="headerlink" href="#compatibility-notes" title="Permanent link">&para;</a></h1>
+<p>This page collects <strong>compatibility notes, known issues, and workarounds</strong> identified during OpenStack deployments with DeployStack.</p>
+<p>The notes are organized by:</p>
+<ul>
+<li><strong>OpenStack release</strong> — issues specific to a particular OpenStack release.</li>
+<li><strong>Distribution / host</strong> — issues related to the operating system, host platform, or specific components.</li>
+</ul>
+<p>Each entry describes the <strong>observed symptom</strong>, the <strong>root cause</strong>, the <strong>fix applied or automated by DeployStack</strong>, and any <strong>manual action required</strong>, where applicable.</p>
+<h2 id="when-to-consult-this-page">When to consult this page<a class="headerlink" href="#when-to-consult-this-page" title="Permanent link">&para;</a></h2>
+<p>Refer to this page:</p>
+<ul>
+<li>before deploying a new OpenStack environment, to check for known compatibility issues;</li>
+<li>when troubleshooting a deployment failure;</li>
+<li>when upgrading the OpenStack release or the underlying operating system;</li>
+<li>when using a specific host platform or configuration mentioned in the notes.</li>
+</ul>
+<p>The relevant sections are also linked from the <strong>Deployment Guide</strong> where a known compatibility issue may affect the deployment.</p>
+<h2 id="openstack-releases">OpenStack Releases<a class="headerlink" href="#openstack-releases" title="Permanent link">&para;</a></h2>
+<h3 id="ubuntu-2404-noble-python3-openstackclient-package-compatibility">Ubuntu 24.04 Noble — python3-openstackclient Package Compatibility<a class="headerlink" href="#ubuntu-2404-noble-python3-openstackclient-package-compatibility" title="Permanent link">&para;</a></h3>
+<h4 id="problem">Problem<a class="headerlink" href="#problem" title="Permanent link">&para;</a></h4>
+<p>Ubuntu 24.04 (Noble) provides <code>python3-openstackclient</code> through the standard APT repositories. However, the version available in Noble may be older than the version required or recommended for OpenStack 2025.2 (Flamingo) and OpenStack 2026.1 (Gazpacho).</p>
+<p>Gazpacho and Flamingo uses a newer OpenStack client stack, including newer versions of:</p>
+<ul>
+<li><code>python-openstackclient</code></li>
+<li><code>cliff</code></li>
+<li><code>osc-lib</code></li>
+<li><code>openstacksdk</code></li>
+</ul>
+<p>As a result, installing <code>python3-openstackclient</code> directly from APT may
+result in an incompatible set of Python dependencies.</p>
+<blockquote>
+<p><strong>Important:</strong> This is not a general incompatibility between Ubuntu 24.04
+and OpenStack 2025.2/2026.1. The issue is specifically related to the versions of
+the OpenStack client and its dependencies provided by the Ubuntu
+repositories.</p>
+</blockquote>
+<h4 id="symptoms">Symptoms<a class="headerlink" href="#symptoms" title="Permanent link">&para;</a></h4>
+<p>The issue may become visible when running the <code>openstack</code> CLI after
+installing it from APT.</p>
+<p>Typical symptoms include:</p>
+<ul>
+<li><code>openstack</code> failing during startup</li>
+<li>Python import errors involving <code>cliff</code>, <code>osc_lib</code>, or related libraries</li>
+<li>dependency or version conflicts between <code>python-openstackclient</code> and
+  <code>osc-lib</code></li>
+<li>commands failing after APT and PyPI versions of the same Python packages
+  have been mixed</li>
+</ul>
+<p>Depending on the installed versions, errors may look like:</p>
+<ul>
+<li><code>ImportError</code></li>
+<li><code>ModuleNotFoundError</code></li>
+<li><code>pkg_resources.DistributionNotFound</code></li>
+</ul>
+<h4 id="root-cause">Root Cause<a class="headerlink" href="#root-cause" title="Permanent link">&para;</a></h4>
+<p>Installing newer PyPI packages into the system Python alongside the
+APT-managed ones can produce an inconsistent dependency tree, because Python
+may load related libraries from different locations.</p>
+<h4 id="deploystack-fix">DeployStack Fix<a class="headerlink" href="#deploystack-fix" title="Permanent link">&para;</a></h4>
+<p>DeployStack does not use the Ubuntu-provided <code>python3-openstackclient</code>
+package. Instead it installs the OpenStack client in a <strong>dedicated Python
+virtual environment</strong>, isolated from the system Python:</p>
+<ol>
+<li>If <code>python3-openstackclient</code> is installed from APT, it is removed to avoid
+   conflicts.</li>
+<li><code>python3-venv</code> is installed if missing.</li>
+<li>A virtual environment is created in <code>/opt/openstackclient-venv</code>.</li>
+<li><code>pip</code> is upgraded inside the venv.</li>
+<li><code>python-openstackclient</code> is installed in the venv at the version pinned
+   for the release (for Gazpacho: <code>9.0.0</code>, for Flamingo: <code>8.0.0</code>).</li>
+<li><code>/usr/local/bin/openstack</code> is created as a symlink to
+   <code>/opt/openstackclient-venv/bin/openstack</code>, so the <code>openstack</code> command is
+   available system-wide.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Ubuntu 24.04
+    │
+    ├── System Python (untouched)
+    │
+    └── /opt/openstackclient-venv
+            ├── python-openstackclient 8.0.0/9.0.0
+            ├── cliff
+            ├── osc-lib
+            ├── openstacksdk
+            └── OpenStack service clients
+
+/usr/local/bin/openstack → /opt/openstackclient-venv/bin/openstack
+</code></pre></div>
+<p>Since the client lives in its own venv, <code>--break-system-packages</code> is not
+needed and the system Python environment is never modified.</p>
+<h4 id="manual-action">Manual Action<a class="headerlink" href="#manual-action" title="Permanent link">&para;</a></h4>
+<p>No manual action is required when the deployment is performed through
+DeployStack.</p>
+<p>For troubleshooting, verify that the <code>openstack</code> command resolves to the venv:</p>
+<div class="highlight"><pre><span></span><code>which<span class="w"> </span>openstack
+readlink<span class="w"> </span>-f<span class="w"> </span>/usr/local/bin/openstack
+openstack<span class="w"> </span>--version
+/opt/openstackclient-venv/bin/pip<span class="w"> </span>show<span class="w"> </span>python-openstackclient
+/opt/openstackclient-venv/bin/pip<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'cliff|osc-lib|openstacksdk'</span>
+</code></pre></div>
+<p>Check that the conflicting APT package is not installed:</p>
+<div class="highlight"><pre><span></span><code>dpkg<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'python3-(openstackclient|cliff|osc-lib|openstacksdk)'</span>
+</code></pre></div>
+<h4 id="compatibility-summary">Compatibility Summary<a class="headerlink" href="#compatibility-summary" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Ubuntu 24.04 / Noble</th>
+<th>OpenStack 2025.2 / Flamingo</th>
+<th>OpenStack 2026.1 / Gazpacho</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python-openstackclient</code></td>
+<td>Older distribution version</td>
+<td>Newer release required</td>
+<td>Newer release required</td>
+<td>Version mismatch</td>
+</tr>
+<tr>
+<td><code>cliff</code></td>
+<td>Distribution version</td>
+<td>Newer version required</td>
+<td>Newer version required</td>
+<td>Potential incompatibility</td>
+</tr>
+<tr>
+<td><code>osc-lib</code></td>
+<td>Distribution version</td>
+<td>Newer version/API may be required</td>
+<td>Newer version/API may be required</td>
+<td>Potential incompatibility</td>
+</tr>
+<tr>
+<td><code>openstacksdk</code></td>
+<td>Distribution version</td>
+<td>Newer version required</td>
+<td>Newer version required</td>
+<td>Potential incompatibility</td>
+</tr>
+<tr>
+<td>Ubuntu 24.04</td>
+<td>Supported</td>
+<td>Supported</td>
+<td>Supported</td>
+<td>Compatible</td>
+</tr>
+<tr>
+<td>DeployStack</td>
+<td>Dedicated venv in <code>/opt/openstackclient-venv</code></td>
+<td>Flamingo requirements</td>
+<td>Gazpacho requirements</td>
+<td>Compatible</td>
+</tr>
+</tbody>
+</table>
+<h4 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Ubuntu 24.04 Noble python3-openstackclient package</li>
+<li>OpenStack 2025.2 (Flamingo) / 2026.1 (Gazpacho) release information</li>
+<li>python-openstackclient release information</li>
+<li>Launchpad issue related to python-openstackclient and osc-lib</li>
+</ul>
+<h3 id="ubuntu-2404-noble-openstack-flamingo-wsgi-configuration-compatibility">Ubuntu 24.04 Noble — OpenStack Flamingo WSGI Configuration Compatibility<a class="headerlink" href="#ubuntu-2404-noble-openstack-flamingo-wsgi-configuration-compatibility" title="Permanent link">&para;</a></h3>
+<p>#### Problem</p>
+<p>Ubuntu 24.04 (Noble) supports OpenStack 2025.2 (Flamingo) through the Ubuntu Cloud Archive. However, some Flamingo packages may contain Apache WSGI configurations that reference WSGI scripts which are no longer provided at the expected path.</p>
+<p>For example, the Keystone Apache configuration may reference:</p>
+<div class="highlight"><pre><span></span><code>WSGIScriptAlias / /usr/bin/keystone-wsgi-public
+</code></pre></div>
+<p>while the installed Keystone package provides the WSGI application at:</p>
+<div class="highlight"><pre><span></span><code>/usr/lib/python3/dist-packages/keystone/wsgi/api.py
+</code></pre></div>
+<p>As a result, the Keystone API endpoint may fail to start correctly when Apache attempts to load the non-existent WSGI script.</p>
+<blockquote>
+<p><strong>Important:</strong> This is not a general incompatibility between Ubuntu 24.04\
+ and OpenStack 2025.2 (Flamingo). The issue is specifically related to\
+ the WSGI entry point and Apache configuration provided by the affected\
+ package.</p>
+</blockquote>
+<p>#### Symptoms</p>
+<p>The issue becomes visible when Apache attempts to start or load the Keystone\
+ WSGI application.</p>
+<p>Typical symptoms include:</p>
+<ul>
+<li>Keystone API endpoint not being available</li>
+<li>Apache failing to load the Keystone WSGI application</li>
+<li>errors referring to <code>/usr/bin/keystone-wsgi-public</code></li>
+<li><code>File does not exist</code> or <code>Permission denied</code> errors in the Apache logs</li>
+<li>Keystone requests failing because the API endpoint is not active</li>
+</ul>
+<p>The Apache error log may contain errors related to the WSGI script or access\
+ to the Keystone WSGI module.</p>
+<p>#### Root Cause</p>
+<p>The Flamingo Keystone package uses the Python module-based WSGI application:</p>
+<div class="highlight"><pre><span></span><code>/usr/lib/python3/dist-packages/keystone/wsgi/api.py
+</code></pre></div>
+<p>while the Apache configuration may still reference the legacy WSGI script:</p>
+<div class="highlight"><pre><span></span><code>/usr/bin/keystone-wsgi-public
+</code></pre></div>
+<p>In addition, Apache must explicitly be granted access to the directory\
+ containing the WSGI application:</p>
+<div class="highlight"><pre><span></span><code>&lt;Directory /usr/lib/python3/dist-packages/keystone/wsgi&gt;
+    Require all granted
+&lt;/Directory&gt;
+</code></pre></div>
+<p>Without this directory permission, Apache may report a <code>Permission denied</code>\
+ error even when the correct WSGI application path is configured.</p>
+<p>#### DeployStack Fix</p>
+<p>DeployStack automatically checks and patches the Keystone Apache WSGI\
+ configuration when the affected configuration is detected.</p>
+<p>The following configuration is used:</p>
+<div class="highlight"><pre><span></span><code>WSGIScriptAlias / /usr/lib/python3/dist-packages/keystone/wsgi/api.py
+
+&lt;Directory /usr/lib/python3/dist-packages/keystone/wsgi&gt;
+    Require all granted
+&lt;/Directory&gt;
+</code></pre></div>
+<p>The patch is <strong>idempotent</strong>:</p>
+<ol>
+<li>If <code>WSGIScriptAlias</code> still points to <code>/usr/bin/keystone-wsgi-public</code>,\
+    it is replaced with the installed module-based WSGI application.</li>
+<li>If the required <code>&lt;Directory&gt;</code> configuration is missing, it is added.</li>
+<li>If the configuration is already correct, no changes are made.</li>
+</ol>
+<p>This allows DeployStack to work with both the affected package version and\
+ future package versions where the configuration may already be corrected.</p>
+<p>#### Manual Action</p>
+<p>No manual action is required when the deployment is performed through\
+ DeployStack.</p>
+<p>For troubleshooting, verify the installed WSGI application:</p>
+<div class="highlight"><pre><span></span><code>ls -l /usr/lib/python3/dist-packages/keystone/wsgi/api.py
+</code></pre></div>
+<p>Check the Apache configuration:</p>
+<div class="highlight"><pre><span></span><code>grep -E 'WSGIScriptAlias|keystone/wsgi|Require all granted' \
+    /etc/apache2/sites-enabled/keystone.conf
+</code></pre></div>
+<p>The expected configuration is:</p>
+<div class="highlight"><pre><span></span><code>WSGIScriptAlias / /usr/lib/python3/dist-packages/keystone/wsgi/api.py
+
+&lt;Directory /usr/lib/python3/dist-packages/keystone/wsgi&gt;
+    Require all granted
+&lt;/Directory&gt;
+</code></pre></div>
+<p>Then verify the Apache configuration:</p>
+<div class="highlight"><pre><span></span><code>apachectl configtest
+systemctl status apache2
+</code></pre></div>
+<p>The Keystone API endpoint can then be tested with:</p>
+<div class="highlight"><pre><span></span><code>openstack endpoint list
+</code></pre></div>
+<p>#### Compatibility Summary</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Ubuntu 24.04 / Noble</th>
+<th>OpenStack 2025.2 / Flamingo</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keystone WSGI application</td>
+<td>Package-provided module</td>
+<td><code>/keystone/wsgi/api.py</code></td>
+<td>Compatible</td>
+</tr>
+<tr>
+<td>Apache WSGI configuration</td>
+<td>May reference legacy script</td>
+<td>Module-based WSGI application</td>
+<td>Potential configuration mismatch</td>
+</tr>
+<tr>
+<td><code>/usr/bin/keystone-wsgi-public</code></td>
+<td>May not be provided</td>
+<td>Legacy entry point</td>
+<td>Potential incompatibility</td>
+</tr>
+<tr>
+<td>Apache access to Keystone WSGI directory</td>
+<td>Requires explicit permission</td>
+<td><code>&lt;Directory&gt; Require all granted</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Ubuntu 24.04</td>
+<td>Supported</td>
+<td>Supported through UCA</td>
+<td>Compatible</td>
+</tr>
+<tr>
+<td>DeployStack</td>
+<td>Automatic WSGI configuration patch</td>
+<td>Flamingo requirements</td>
+<td>Compatible</td>
+</tr>
+</tbody>
+</table>
+<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Ubuntu Cloud Archive documentation</li>
+<li>OpenStack 2025.2 (Flamingo) release information</li>
+<li>Keystone WSGI configuration and packaging</li>
+<li>Launchpad issue related to the removal of the <code>keystone-wsgi-public</code>\
+   entry point</li>
+</ul>
+<h2 id="distribution-host">Distribution / Host<a class="headerlink" href="#distribution-host" title="Permanent link">&para;</a></h2>
+<h3 id="ubuntu-2604-resolute">Ubuntu 26.04 Resolute<a class="headerlink" href="#ubuntu-2604-resolute" title="Permanent link">&para;</a></h3>
+<h3 id="openstack-20261-gazpacho-on-ubuntu-2604-resolute">OpenStack 2026.1 Gazpacho on Ubuntu 26.04 Resolute<a class="headerlink" href="#openstack-20261-gazpacho-on-ubuntu-2604-resolute" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Compatibility note:</strong> The issues documented in this section affect the
+<strong>Ubuntu Cloud Archive packages for OpenStack 2026.1 (Gazpacho) on Ubuntu
+26.04 Resolute</strong>. They are not known to affect OpenStack 2026.2 (Hibiscus)
+when deployed from the <code>resolute-updates/hibiscus</code> Ubuntu Cloud Archive
+pocket.</p>
+<p>DeployStack applies the workarounds described below only when deploying
+Gazpacho on Resolute. Deployments using Hibiscus should follow the standard
+configuration without these Gazpacho-specific workarounds, provided
+compatibility has been verified against the installed package versions.</p>
+<p><strong>Recommendation:</strong> For new deployments on Ubuntu 26.04 Resolute, prefer
+OpenStack 2026.2 (Hibiscus) when it meets your requirements, rather than
+adopting Gazpacho and its release-specific workarounds.</p>
+</blockquote>
+<h4 id="nova-novncproxy-failure-python-314-eventlet-incompatibility"><code>nova-novncproxy</code> failure — Python 3.14 / eventlet incompatibility<a class="headerlink" href="#nova-novncproxy-failure-python-314-eventlet-incompatibility" title="Permanent link">&para;</a></h4>
+<p><strong>Problem</strong></p>
+<p>Ubuntu 26.04 (Resolute) ships Python 3.14 as the system interpreter. The
+<code>nova-novncproxy</code> service depends on <code>eventlet</code> for its cooperative
+networking model, and the version of <code>eventlet</code> currently available is not
+fully compatible with Python 3.14's runtime changes.</p>
+<p><strong>Symptoms</strong></p>
+<ul>
+<li><code>nova-novncproxy</code> fails to start or crashes shortly after startup;</li>
+<li>errors originating from <code>eventlet</code>'s monkey-patching or greenthread layer
+  when running under Python 3.14;</li>
+<li>noVNC console access from Horizon fails even though other Nova services
+  are healthy.</li>
+</ul>
+<p><strong>Root Cause</strong></p>
+<p><code>eventlet</code> has not yet fully caught up with the internal changes introduced
+in Python 3.14, causing incompatibilities in code paths used by
+<code>nova-novncproxy</code>. Additionally, newer versions of <code>cryptography</code> pull in
+build/runtime behavior that conflicts with this same environment.</p>
+<p><strong>DeployStack Fix</strong></p>
+<p>DeployStack isolates <code>nova-novncproxy</code> in a dedicated Python 3.12 virtual
+environment rather than running it against the system Python 3.14
+interpreter, and pins <code>cryptography&lt;43.0</code> inside that environment to avoid
+the conflicting dependency chain.</p>
+<div class="highlight"><pre><span></span><code>Ubuntu 26.04 (system Python 3.14)
+    │
+    └── nova-novncproxy venv (Python 3.12)
+            ├── eventlet (compatible)
+            └── cryptography&lt;43.0
+</code></pre></div>
+<p><strong>Manual Action</strong></p>
+<p>None required during a DeployStack-managed deployment. For manual
+troubleshooting, confirm which interpreter <code>nova-novncproxy</code> is actually
+running under and check the pinned <code>cryptography</code> version inside the venv.</p>
+<p><strong>Status on Ubuntu 26.10</strong></p>
+<p>Not affected. The <code>eventlet</code> version shipped in 26.10 is compatible with
+the system Python, so <code>nova-novncproxy</code> runs natively and the dedicated
+Python 3.12 virtual environment and the <code>cryptography&lt;43.0</code> pin are not
+used.</p>
+<hr />
+<h4 id="missing-network-vif-plugged-event-neutron-api-protectproc-hardening">Missing <code>network-vif-plugged</code> event — <code>neutron-api</code> <code>ProtectProc</code> hardening<a class="headerlink" href="#missing-network-vif-plugged-event-neutron-api-protectproc-hardening" title="Permanent link">&para;</a></h4>
+<p><strong>Problem</strong></p>
+<p>On Ubuntu 26.04, instances can become stuck in a spawning state because the
+<code>network-vif-plugged</code> event never reaches Nova.</p>
+<p><strong>Symptoms</strong></p>
+<ul>
+<li>VM instances stuck in <code>spawning</code> / <code>Build</code> state;</li>
+<li><code>VirtualInterfaceCreateException</code> in Nova logs;</li>
+<li>no corresponding <code>network-vif-plugged</code> event recorded despite the port
+  being bound on the Neutron side.</li>
+</ul>
+<p><strong>Root Cause</strong></p>
+<p>The <code>neutron-api</code> systemd unit on Resolute has <code>ProtectProc</code> hardening
+enabled, which restricts access to <code>/proc</code>. This blocks the mechanism
+Neutron uses to notify Nova that a virtual interface has been plugged,
+so the event is never emitted/received.</p>
+<p><strong>OpenStack Gazpacho 2026.1</strong> handles the Neutron API service differently than previous releases, running <code>neutron-server</code> as Apache2's WSGI, and <code>neutron-periodic-workers.service</code>, <code>neutron-rpc-server.service</code> as separate units - another point of divergence to check for when diagnosing event-related issues in this release.</p>
+<p><strong>DeployStack Fix</strong></p>
+<p>DeployStack applies a systemd override to the <code>neutron-api</code> unit to relax
+the <code>ProtectProc</code> restriction, restoring the <code>/proc</code> access Neutron needs to
+deliver <code>network-vif-plugged</code> events to Nova correctly.</p>
+<p><strong>Manual Action</strong></p>
+<p>None required during a DeployStack-managed deployment. If diagnosing
+manually, check both <code>neutron-api.service</code> and <code>neutron-rpc-server.service</code>
+status, and inspect the systemd unit's hardening settings (<code>ProtectProc</code>,
+related <code>Protect*</code> directives).</p>
+<p><strong>Status on Ubuntu 26.10</strong></p>
+<p>Not affected. The <code>neutron-api</code> unit no longer blocks the <code>/proc</code> access
+needed to deliver <code>network-vif-plugged</code> events, so the systemd override is
+not applied.</p>
+<hr />
+<h3 id="ubuntu-2610">Ubuntu 26.10<a class="headerlink" href="#ubuntu-2610" title="Permanent link">&para;</a></h3>
+<p>No known compatibility issues at the time of writing. The workarounds
+required on Ubuntu 26.04 Resolute (<code>nova-novncproxy</code> / Python 3.14 and
+<code>eventlet</code>, <code>neutron-api</code> <code>ProtectProc</code> hardening) are <strong>not required</strong>.</p>
+<p><strong>Recommended for new deployments.</strong> If you are planning a new OpenStack
+environment, use Ubuntu 26.10 to avoid the 26.04-specific workarounds.</p>
+<hr />
+<h3 id="debian-12">Debian 12<a class="headerlink" href="#debian-12" title="Permanent link">&para;</a></h3>
+<h4 id="horizon-secret-key-fasteners-makedirs-bug">Horizon secret key — <code>fasteners</code> <code>makedirs</code> bug<a class="headerlink" href="#horizon-secret-key-fasteners-makedirs-bug" title="Permanent link">&para;</a></h4>
+<p><strong>Problem</strong></p>
+<p>Horizon fails around the generation/storage of its secret key when deployed
+on Debian 12.</p>
+<p><strong>Symptoms</strong></p>
+<ul>
+<li>Horizon fails to start or errors during secret key handling;</li>
+<li>failure traced to a directory-creation step in the <code>fasteners</code> library.</li>
+</ul>
+<p><strong>Root Cause</strong></p>
+<p>The version of <code>fasteners</code> involved does not pass <code>exist_ok=True</code> when
+calling <code>makedirs</code>, so it raises an error if the target directory already
+exists — a condition that Horizon's secret key handling on Debian 12 can
+trigger.</p>
+<p><strong>DeployStack Fix</strong></p>
+<p>DeployStack works around the missing <code>exist_ok=True</code> behavior as part of its
+Horizon setup on Debian 12, so the secret key directory is created without
+triggering the <code>fasteners</code> failure.</p>
+<p><strong>Manual Action</strong></p>
+<p>None required during a DeployStack-managed deployment. For manual
+troubleshooting, check the Horizon secret key directory path and whether it
+pre-exists before <code>fasteners</code> attempts to create it.</p>
+<h2 id="entry-structure">Entry Structure<a class="headerlink" href="#entry-structure" title="Permanent link">&para;</a></h2>
+<p>Each compatibility note follows the same structure where applicable:</p>
+<p><strong>Observed symptom → root cause → fix applied or automated by DeployStack → manual action required</strong></p>
+<p>This structure makes it easier to determine whether an issue is already handled automatically by DeployStack or whether additional manual intervention is required.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Configuration%20File/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration File">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration File
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Manila%20Generic%20Backend/" class="md-footer__link md-footer__link--next" aria-label="Next: Manila Generic Backend">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Manila Generic Backend
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
