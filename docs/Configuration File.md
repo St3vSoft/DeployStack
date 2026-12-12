@@ -972,11 +972,11 @@ cinder:
 > [!NOTE]
 > `CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH` is not guaranteed to remain stable across reboots. The loop device may be reassigned by the kernel, so services using loopback-backed storage should dynamically identify and re-attach their backing image. See [Loopback Storage Persistence](#loopback-storage-persistence) for details.
 
- ### NFS backend
+### NFS backend
 
- The following options apply when `DRIVER` is set to `nfs`.
+The following options apply when `DRIVER` is set to `nfs`.
 
- #### `cinder.backends.<backend>` with `DRIVER: nfs`
+#### `cinder.backends.<backend>` with `DRIVER: nfs`
 
  | Key | Default | Description |
 | --- | --- | --- |
