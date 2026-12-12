@@ -1,4 +1,3 @@
-
 site_name: DeployStack
 site_description: OpenStack Deployment Documentation
 site_url: https://st3vsoft.github.io/DeployStack/
@@ -9,33 +8,22 @@ repo_url: https://github.com/St3vSoft/DeployStack
 theme:
   name: material
   language: en
-
+  font: false
   palette:
-    - scheme: slate
-      primary: blue
-      accent: cyan
-      toggle:
-        icon: material/weather-sunny
-        name: Light mode
-
-    - scheme: default
-      primary: indigo
-      accent: cyan
-      toggle:
-        icon: material/weather-night
-        name: Dark mode
-
+    scheme: default
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.expand
     - navigation.top
     - navigation.footer
+    - toc.integrate
     - search.suggest
     - search.highlight
     - content.code.copy
     - content.code.annotate
+
+extra_css:
+  - stylesheets/openstack.css
 
 plugins:
   - search
