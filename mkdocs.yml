@@ -49,8 +49,9 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Getting Started:
+      - DeployStack Installation Guide: DeployStack Installation Guide.md
       - OpenStack Deployment Guide: OpenStack Deployment Guide.md
-      - Installation: Instance-Launching-Guide.md
+      - Instance Launching Guide: Instance-Launching-Guide.md
   - Configuration:
       - Configuration File: Configuration File.md
       - Compatibility Notes: Compatibility Notes.md

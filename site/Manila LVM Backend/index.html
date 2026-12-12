@@ -45,13 +45,9 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
+    
+      <link rel="stylesheet" href="../stylesheets/openstack.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -64,12 +60,10 @@
   
     
     
-      
     
     
     
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -90,7 +84,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="DeployStack" class="md-header__button md-logo" aria-label="DeployStack" data-md-component="logo">
       
@@ -120,33 +116,7 @@
     </div>
     
       
-        <form class="md-header__option" data-md-component="palette">
-  
     
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
     
@@ -214,136 +184,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
-    
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../OpenStack%20Deployment%20Guide/" class="md-tabs__link">
-          
-  
-  
-  Getting Started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../Configuration%20File/" class="md-tabs__link">
-          
-  
-  
-  Configuration
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../Manila%20Generic%20Backend/" class="md-tabs__link">
-          
-  
-  
-  Storage
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../deploystack-Client/" class="md-tabs__link">
-          
-  
-  
-  Client
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../Comparison%20with%20Other%20OpenStack%20Deployment%20Tools/" class="md-tabs__link">
-          
-  
-  
-  Comparison
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -357,10 +197,10 @@
                     
 
 
+
   
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="DeployStack" class="md-nav__button md-logo" aria-label="DeployStack" data-md-component="logo">
       
@@ -423,12 +263,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -437,7 +277,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -465,6 +305,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DeployStack%20Installation%20Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeployStack Installation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -508,7 +376,7 @@
   <span class="md-ellipsis">
     
   
-    Installation
+    Instance Launching Guide
   
 
     
@@ -540,12 +408,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -554,7 +422,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -660,9 +528,6 @@
     
       
         
-        
-      
-      
         
       
     
@@ -946,12 +811,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -960,7 +825,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -1035,12 +900,12 @@
     
     
       
-      
+        
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
@@ -1049,7 +914,7 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1120,126 +985,6 @@
               </div>
             
             
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#storage-backend-loopback-or-physical-volume" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Storage backend: loopback or physical volume
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cifs-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CIFS support
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#accessing-shares-from-an-instance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Accessing shares from an instance
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Accessing shares from an instance">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-install-the-required-client-packages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Install the required client packages
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-mount-an-nfs-share" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Mount an NFS share
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-mount-a-cifs-share" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Mount a CIFS share
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#known-issue-lvm-loopback-snapshots-on-ubuntu-resolute" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Known issue: LVM Loopback snapshots on Ubuntu Resolute
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
           
           
             <div class="md-content" data-md-component="content">
@@ -1269,12 +1014,14 @@
 </ol>
 <p>This keeps share traffic isolated from the public/provider network and from other tenant traffic, while still being reachable from any instance connected to the internal router.</p>
 <p><img alt="alt text" src="../image-4.png" /></p>
-<blockquote>
-<p>[!IMPORTANT]
-Since the network is internal-only, <code>SHARE_EXPORT_IP</code> is not reachable from outside the deployment (e.g. from the public network) unless explicitly routed — this is by design, to keep share access scoped to tenant instances.</p>
-<p>[!WARNING]
-DeployStack currently assumes the CIDR of <code>SHARE_EXPORT_IP</code> is always <strong>/24</strong>. Make sure the address you provide fits within a <code>/24</code> subnet on <code>br-shares</code> — other prefix lengths are not yet supported and may lead to an incorrect or non-functional network configuration.</p>
-</blockquote>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Since the network is internal-only, <code>SHARE_EXPORT_IP</code> is not reachable from outside the deployment (e.g. from the public network) unless explicitly routed — this is by design, to keep share access scoped to tenant instances.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>DeployStack currently assumes the CIDR of <code>SHARE_EXPORT_IP</code> is always <strong>/24</strong>. Make sure the address you provide fits within a <code>/24</code> subnet on <code>br-shares</code> — other prefix lengths are not yet supported and may lead to an incorrect or non-functional network configuration.</p>
+</div>
 <hr />
 <h2 id="storage-backend-loopback-or-physical-volume">Storage backend: loopback or physical volume<a class="headerlink" href="#storage-backend-loopback-or-physical-volume" title="Permanent link">&para;</a></h2>
 <p>Just like Cinder, the Manila LVM backend supports two storage modes under <code>manila.backends.lvm.storage</code>:</p>
@@ -1353,12 +1100,14 @@ sudo<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </sp
 sudo<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>cifs<span class="w"> </span>//SHARE_EXPORT_IP/share_name<span class="w"> </span>/mnt/manila-share<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">username</span><span class="o">=</span>samba-user,password<span class="o">=</span>MySecretPassword!,vers<span class="o">=</span><span class="m">3</span>.0
 </code></pre></div>
-<blockquote>
-<p>[!WARNING]
-These examples assume a Linux instance. If you are mounting a CIFS share, remember that share paths use <code>\</code> (backslash) on Windows but <code>/</code> (forward slash) on Linux — replace <code>\</code> with <code>/</code> when adapting any Windows-style path, since the commands above are written for non-Windows instances.</p>
-<p>[!TIP]
-Use the credentials configured under <code>manila.backends.lvm.samba</code> (<code>SAMBA_SERVER_USER</code> / <code>SAMBA_SERVER_USER_PASSWORD</code>).</p>
-</blockquote>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These examples assume a Linux instance. If you are mounting a CIFS share, remember that share paths use <code>\</code> (backslash) on Windows but <code>/</code> (forward slash) on Linux — replace <code>\</code> with <code>/</code> when adapting any Windows-style path, since the commands above are written for non-Windows instances.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use the credentials configured under <code>manila.backends.lvm.samba</code> (<code>SAMBA_SERVER_USER</code> / <code>SAMBA_SERVER_USER_PASSWORD</code>).</p>
+</div>
 <p>For automatic mounting at boot, store the credentials in a dedicated file instead of inline in <code>/etc/fstab</code>:</p>
 <p><strong>1</strong>. Create the credentials file in <code>/etc/manila-share-creds</code> with the following content, replacing the values with your actual host's Samba credentials:</p>
 <div class="highlight"><pre><span></span><code><span class="na">username</span><span class="o">=</span><span class="s">samba-user</span>
@@ -1370,15 +1119,15 @@ Use the credentials configured under <code>manila.backends.lvm.samba</code> (<co
 <p><strong>3</strong>. Add the corresponding entry to <code>/etc/fstab</code>:</p>
 <div class="highlight"><pre><span></span><code>//SHARE_EXPORT_IP/share_name  /mnt/manila-share  cifs  credentials=/etc/manila-share-creds,vers=3.0,_netdev  0  0
 </code></pre></div>
-<blockquote>
-<p>[!NOTE]
-Replace <code>SHARE_EXPORT_IP</code> with the address configured in <code>manila.backends.lvm.SHARE_EXPORT_IP</code>, and <code>share_name</code> with the actual share name (e.g. <code>default_share</code>).</p>
-</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Replace <code>SHARE_EXPORT_IP</code> with the address configured in <code>manila.backends.lvm.SHARE_EXPORT_IP</code>, and <code>share_name</code> with the actual share name (e.g. <code>default_share</code>).</p>
+</div>
 <hr />
 <h2 id="known-issue-lvm-loopback-snapshots-on-ubuntu-resolute">Known issue: LVM Loopback snapshots on Ubuntu Resolute<a class="headerlink" href="#known-issue-lvm-loopback-snapshots-on-ubuntu-resolute" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p>[!WARNING]
-<strong>Loopback-backed LVM <code>direct_io</code> limitation</strong></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Loopback-backed LVM <code>direct_io</code> limitation</strong></p>
 <p>On <strong>Ubuntu Resolute</strong>, creating a share from an LVM snapshot may fail due to a kernel-level limitation affecting <code>direct_io</code> on LVM devices backed by a loopback interface. When Manila's LVM driver attempts a direct I/O operation against one of these devices, the underlying kernel rejects or mishandles the request, causing the snapshot-to-share operation to fail.</p>
 <p>DeployStack automatically detects the affected Manila LVM driver and applies a patch to <code>manila/share/drivers/lvm.py</code>, forcing <code>use_direct_io=False</code>.</p>
 <p>The workaround is installed as a dedicated systemd service:</p>
@@ -1392,7 +1141,7 @@ Replace <code>SHARE_EXPORT_IP</code> with the address configured in <code>manila
 <p>This issue has not been observed on <strong>Ubuntu Noble</strong>. On Noble, the kernel appears to be more forgiving with <code>direct_io</code> requests against loopback-backed LVM devices: rather than failing outright, it transparently falls back to buffered I/O when direct I/O isn't fully supported by the underlying device, allowing the snapshot-to-share operation to complete successfully without patching.</p>
 <p>DeployStack only applies the workaround when the affected <code>use_direct_io=use_direct_io</code> code path is actually present in the Manila LVM driver. Systems where the affected code path is not present are left unchanged.</p>
 <p>The best recommendation for a mini-production lab is to use a physical disk (e.g. <code>/dev/sdX</code>) via <code>storage.PHYSICAL_VOLUME</code>, which offers full support for <code>direct_io</code> and avoids this limitation entirely.</p>
-</blockquote>
+</div>
 <p><em>For issues or contributions, visit the <a href="https://github.com/St3vSoft/DeployStack">project repository</a>.</em></p>
 
 
@@ -1489,7 +1238,7 @@ Replace <code>SHARE_EXPORT_IP</code> with the address configured in <code>manila
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
