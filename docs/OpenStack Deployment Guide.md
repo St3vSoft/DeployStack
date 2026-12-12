@@ -255,7 +255,7 @@ MANILA_VOLUME_LVM_IMAGE_FILE_PATH: /dev/loop14
 When deploying OpenStack on different Ubuntu releases and Debian distros, you may encounter compatibility issues. Most of them are **fixed automatically during deployment**, but some releases may require manual attention or have known limitations.
 
 > [!NOTE]
-> Before deploying, check the [Compatibility Notes](https://github.com/St3vSoft/DeployStack/wiki/Compatibility-Notes) page for known issues and workarounds specific to your Ubuntu release.
+> Before deploying, check the [Compatibility Notes](https://st3vsoft.github.io/DeployStack/Compatibility%20Notes/) page for known issues and workarounds specific to your Ubuntu release.
 
 ---
 
