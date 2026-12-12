@@ -20,6 +20,56 @@
   --md-code-hl-special-color: #ff9eae;
 }
 
+/* Font generale del contenuto Markdown */
+.md-typeset {
+  font-family: "Segoe UI", "Open Sans", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Titoli */
+.md-typeset h1 {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+.md-typeset h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.md-typeset h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Testo normale */
+.md-typeset p,
+.md-typeset li,
+.md-typeset td,
+.md-typeset th {
+  font-size: 0.85rem;
+}
+
+/* Codice inline */
+.md-typeset code {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.85em;
+}
+
+/* Testo piccolo, riquadro ampio */
+.md-typeset pre {
+  padding: 0.4rem 0.5rem;
+}
+
+.md-typeset pre code {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
 /* Barra bianca in alto */
 .md-header {
   background: #fff;
@@ -47,17 +97,78 @@
   color: #2a4e68;
 }
 
-/* Note */
 .md-typeset .admonition,
 .md-typeset details {
-  border: 0;
-  border-left: 4px solid #2a4e68;
-  background: #eef3f7;
-  box-shadow: none;
+  background: #f3f6f8 !important;
+  border: none !important;
+  border-left: 4px solid #2a4e68 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+  color: #333;
+  font-size: 0.85rem;
+}
+
+/* Titolo */
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background: transparent !important;
+  color: #2a4e68 !important;
+  font-weight: 600;
+  border: none !important;
+}
+
+/* Contenuto */
+.md-typeset .admonition > p,
+.md-typeset details > p {
+  background: transparent !important;
+}
+
+/* Note */
+.md-typeset .admonition.note {
+  border-left-color: #2a4e68 !important;
+}
+
+/* Informazioni */
+.md-typeset .admonition.info {
+  border-left-color: #2980b9 !important;
+}
+
+/* Suggerimenti */
+.md-typeset .admonition.tip {
+  border-left-color: #27ae60 !important;
+}
+
+/* Attenzione */
+.md-typeset .admonition.warning {
+  border-left-color: #e6a23c !important;
+}
+
+/* Pericolo */
+.md-typeset .admonition.danger {
+  border-left-color: #c0392b !important;
+}
+
+/* Bordo e testo */
+.md-typeset .admonition,
+.md-typeset details {
+  border: none !important;
+  border-left: 4px solid #2a4e68 !important;
+}
+
+/* Colore dei titoli */
+.md-typeset .admonition-title,
+.md-typeset details > summary {
+  color: #2a4e68 !important;
+}
+
+/* Contenuto interno */
+.md-typeset .admonition > *,
+.md-typeset details > * {
+  background-color: #eef3f7 !important;
 }
 .md-typeset .admonition-title,
 .md-typeset summary {
-  background: transparent;
+  background: #eef3f7;
   color: #2a4e68;
 }
 
