@@ -1,6 +1,6 @@
 # DeployStack
 
-![alt text](deploystack_banner.png)
+![DeployStack Banner](deploystack_banner.png)
 
 <p align="center">
   <img src="https://img.shields.io/badge/OS-Debian_%7C_Ubuntu-blueviolet?style=for-the-badge&logo=debian" alt="OS Support">
