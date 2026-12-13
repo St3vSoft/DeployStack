@@ -72,7 +72,7 @@ You can now launch instances with the new image using:
 At this point:
 
 * The image is already available in OpenStack Glance.
-* You can launch instances with the uploaded image using the [launch](Instance-Launching-Guide) command.
+* You can launch instances with the uploaded image using the [launch](https://st3vsoft.github.io/DeployStack/Instance-Launching-Guide/) command.
 * DeployStack automatically adds the necessary metadata for the image, so the `launch` command will work without additional configuration.
 
 > [!TIP]
