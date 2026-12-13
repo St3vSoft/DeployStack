@@ -20,6 +20,19 @@
   --md-code-hl-special-color: #ff9eae;
 }
 
+.md-grid {
+  max-width: 90rem;
+}
+
+/* Tabelle a tutta larghezza */
+.md-typeset__table {
+  display: block;
+}
+.md-typeset__table table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
 .md-typeset {
   font-family: "Segoe UI", "Open Sans", sans-serif;
   font-size: 0.85rem;

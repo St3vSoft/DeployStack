@@ -32,14 +32,6 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
-  - tables
-  - toc:
-      permalink: true
-
-markdown_extensions:
-  - admonition
-  - pymdownx.details
-  - pymdownx.superfences
   - pymdownx.quotes:
       callouts: true
   - tables
