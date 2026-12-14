@@ -57,4 +57,4 @@ nav:
       - Other Deployment Tools: Comparison with Other OpenStack Deployment Tools.md
 
 docs_dir: docs
-site_dir: site
+site_dir: site/docs
