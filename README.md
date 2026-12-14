@@ -2,4 +2,4 @@
 ![OpenStack](https://img.shields.io/badge/OpenStack-Caracal-red)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-For usage instructions and additional documentation, see the [DeployStack documentation](https://st3vsoft.github.io/DeployStack/).
+For usage instructions and additional documentation, see the [DeployStack documentation](https://st3vsoft.github.io/DeployStack/docs).
