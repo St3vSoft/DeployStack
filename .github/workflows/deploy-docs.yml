@@ -1,3 +1,4 @@
+
 name: Deploy Documentation
 
 on:
@@ -8,15 +9,15 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
+  # BUILD DOCUMENTATION
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -34,11 +35,30 @@ jobs:
       - name: Build documentation
         run: mkdocs build
 
+      - name: Verify generated site
+        run: |
+          test -f site/docs/index.html
+          ls -lah site/docs
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+  # DEPLOY TO GITHUB PAGES
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
