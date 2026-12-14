@@ -1,6 +1,6 @@
 site_name: DeployStack
 site_description: OpenStack Deployment Documentation
-site_url: https://st3vsoft.github.io/DeployStack/
+site_url: https://st3vsoft.github.io/DeployStack/docs/
 
 repo_name: St3vSoft/DeployStack
 repo_url: https://github.com/St3vSoft/DeployStack
