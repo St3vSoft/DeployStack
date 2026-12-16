@@ -22,15 +22,15 @@ POLL_INTERVAL = 5
 def check_ovsdb():
     try:
         result = subprocess.run(
-            ["ovsdb-client", "ping", OVSDB_SOCKET],
-            capture_output=True,
-            text=True,
+            ["ovs-vsctl", "show"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             timeout=3
         )
         return result.returncode == 0
+
     except (subprocess.TimeoutExpired, FileNotFoundError):
         return False
-
 
 def check_ovs_vswitchd():
     try:
@@ -44,18 +44,30 @@ def check_ovs_vswitchd():
     except (subprocess.TimeoutExpired, FileNotFoundError):
         return False
 
-def monitor_ovs():
-    while True:
+def monitor_ovs(retries=10, delay=2):
+
+    db_status = False
+    vswitchd_status = False
+
+    for _ in range(retries):
+
         db_status = check_ovsdb()
         vswitchd_status = check_ovs_vswitchd()
 
-        time.sleep(POLL_INTERVAL)
+        if db_status and vswitchd_status:
+            return {
+                "ovsdb": True,
+                "vswitchd": True,
+                "healthy": True
+            }
 
-        return {
-            "ovsdb": db_status,
-            "vswitchd": vswitchd_status,
-            "healthy": db_status and vswitchd_status
-        }
+        time.sleep(delay)
+
+    return {
+        "ovsdb": db_status,
+        "vswitchd": vswitchd_status,
+        "healthy": False
+    }
 
 def wait_ovs_healtly() -> bool:
     if not is_service_active("openvswitch-switch.service"):
