@@ -7,6 +7,8 @@ repo_url: https://github.com/St3vSoft/DeployStack
 
 theme:
   name: material
+  features:
+    - content.code.copy
   language: en
   font: false
   palette:
@@ -32,6 +34,8 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.highlight:
+      use_pygments: true
   - pymdownx.quotes:
       callouts: true
   - tables
