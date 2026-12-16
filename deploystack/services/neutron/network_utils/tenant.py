@@ -157,16 +157,13 @@ def _provider_args(net):
         return ["--provider-network-type", net_type]
 
     if net_type == "flat":
-        return [
-            "--provider-network-type", "flat",
-            "--provider-physical-network", net["physnet"]
-        ]
+        return ["--provider-network-type", "flat",
+            "--provider-physical-network", net["physnet"]]
 
     if net_type == "vlan":
         args = [
             "--provider-network-type", "vlan",
-            "--provider-physical-network", net["physnet"]
-        ]
+            "--provider-physical-network", net["physnet"]]
 
         if net.get("segmentation_id") is not None:
             args += ["--provider-segment", str(net["segmentation_id"])]
@@ -271,5 +268,7 @@ def create_tenant_networks(config, create_bridges, networks_list, subnets_list, 
 
         if connect_routers:
             if not _ensure_router(router, subnet_name, public_network_name, env): return False
+
+        print()
 
     return True

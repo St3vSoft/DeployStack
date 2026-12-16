@@ -14,7 +14,7 @@ from ....utils.core import colors
 from ....templates import OVS_BRIDGES_INTERFACES, OVS_DUAL_NIC_BRIDGES_INTERFACES, OVS_PERMISSIONS_SERVICE
 from ....utils.network.net_utils import get_network_info
 from ....utils.config.helpers import parse_bool
-from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, enable_kernel_module, restart_ovs_services
+from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, enable_kernel_module, restart_ovs_services, wait_ovs_healtly
 
 from ..network_utils.security_group import add_rules_to_default_sg
 
@@ -241,7 +241,7 @@ def conf_neutron_ovs(config):
 
     print()
         
-    if not run_command(["systemctl", "restart", "openvswitch-switch"], "Starting OpenvSwitch...") : return False
+    if not wait_ovs_healtly() : return False
 
     ip_address = get(config, "network.HOST_IP")
 

@@ -1,10 +1,11 @@
 
 import os
+import time
 import subprocess
 
 from pathlib import Path
 
-from ....utils.core.system_utils import is_module_loaded, kernel_module_exists
+from ....utils.core.system_utils import is_module_loaded, kernel_module_exists, is_service_active
 from ....utils.core.commands import run_command
 from ....utils.core.system_utils import service_exists, is_debian
 
@@ -13,10 +14,68 @@ encap_modules = {
     "geneve": ["vport_geneve", "geneve"],
 }
 
-ifaces_config_exclude_patterns = {
-    "openvswitch",
-    "br-shares",
-}
+ifaces_config_exclude_patterns = { "openvswitch", "br-shares" }
+
+OVSDB_SOCKET = "unix:/var/run/openvswitch/db.sock"
+POLL_INTERVAL = 5
+
+def check_ovsdb():
+    try:
+        result = subprocess.run(
+            ["ovsdb-client", "ping", OVSDB_SOCKET],
+            capture_output=True,
+            text=True,
+            timeout=3
+        )
+        return result.returncode == 0
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return False
+
+
+def check_ovs_vswitchd():
+    try:
+        result = subprocess.run(
+            ["ovs-appctl", "-t", "ovs-vswitchd", "version"],
+            capture_output=True,
+            text=True,
+            timeout=3
+        )
+        return result.returncode == 0
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return False
+
+def monitor_ovs():
+    while True:
+        db_status = check_ovsdb()
+        vswitchd_status = check_ovs_vswitchd()
+
+        time.sleep(POLL_INTERVAL)
+
+        return {
+            "ovsdb": db_status,
+            "vswitchd": vswitchd_status,
+            "healthy": db_status and vswitchd_status
+        }
+
+def wait_ovs_healtly() -> bool:
+    if not is_service_active("openvswitch-switch.service"):
+        print()
+        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Starting OpenvSwitch...", retries=5, delay=50):
+            return False
+        print()
+
+    status = monitor_ovs()
+
+    if not status["healthy"]:
+        print()
+        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Restarting OpenvSwitch...", retries=5, delay=50):
+            return False
+        print()
+
+        status = monitor_ovs()
+
+        if not status["healthy"]:
+            return False
 
 def restart_ovs_services():
     if service_exists("nova-api.service"):

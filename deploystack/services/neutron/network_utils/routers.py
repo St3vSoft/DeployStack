@@ -36,8 +36,7 @@ def create_custom_network_router(
     public_bridge,
     tenant_bridge,
     tunnel_bridge,
-    env
-) -> bool:
+    env) -> bool:
 
     internal_bridges = {
         public_bridge,
@@ -81,7 +80,6 @@ def create_custom_network_router(
         subnet_id = subnet_list[0].get("ID") or subnet_list[0].get("id")
 
         if not _is_subnet_attached(router_name, subnet_id, env):
-
             if not os_run(["openstack", "router", "add", "subnet", router_name, internal_network_subnet], f"Attaching {subnet_name} to {router_name}...", env=env): return False
 
     return True

@@ -14,7 +14,7 @@ from ....utils.core.system_utils import nc_wait, iface_exists, service_exists, i
 from ....utils.core import colors
 from ....utils.config.helpers import parse_bool
 from ....utils.network.net_utils import get_network_info
-from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, ifaces_config_exclude_patterns, enable_kernel_module, restart_ovn_services
+from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, ifaces_config_exclude_patterns, enable_kernel_module, restart_ovn_services, wait_ovs_healtly
 
 from ..network_utils.tenant import get_tenant_types, build_type_drivers, build_network_vlan_ranges, build_bridge_mappings, create_tenant_networks, get_tenant_networks
 
@@ -191,14 +191,14 @@ def conf_ovn_bridges(config):
 
     print()
 
-    networking_cmds = [
+    restart_networking_cmds = [
         "systemctl disable systemd-networkd",
         "systemctl stop systemd-networkd",
         "systemctl enable networking",
         "systemctl restart networking",
     ]
 
-    full_cmd = " && ".join(networking_cmds)
+    full_cmd = " && ".join(restart_networking_cmds)
 
     if not run_command(["bash", "-c", full_cmd], "Restarting Networking service..."): return False
 
@@ -206,12 +206,7 @@ def conf_ovn_bridges(config):
 
 def conf_ovn_db_connections(config):
 
-    if not is_service_active("openvswitch-switch.service"):
-        print()
-        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Starting OpenvSwitch...") : return False
-        print()
-    else:
-        print()
+    if not wait_ovs_healtly() : return False
 
     ip_address = get(config, "network.HOST_IP")
 

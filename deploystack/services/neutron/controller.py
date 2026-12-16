@@ -14,9 +14,9 @@ from ...utils.core import colors
 from ..utils.openstack_repos import ensure_os_release
 
 neutron_conf = "/etc/neutron/neutron.conf"
-conf_ml2 = "/etc/neutron/plugins/ml2/ml2_conf.ini"
-conf_metadata_agent = "/etc/neutron/metadata_agent.ini"
-conf_nova = "/etc/nova/nova.conf"
+ml2_conf = "/etc/neutron/plugins/ml2/ml2_conf.ini"
+metadata_agent_conf = "/etc/neutron/metadata_agent.ini"
+nova_conf = "/etc/nova/nova.conf"
 
 apache2_systemd_override_dir = "/etc/systemd/system/apache2.service.d/"
 
@@ -81,30 +81,30 @@ def conf_neutron(config):
 
     set_conf_option(neutron_conf, "oslo_concurrency", "lock_path", "/var/lib/neutron/tmp")
 
-    set_conf_option(conf_metadata_agent, "DEFAULT", "nova_metadata_host", ip_address)
-    set_conf_option(conf_metadata_agent, "DEFAULT", "metadata_proxy_shared_secret", service_password)
+    set_conf_option(metadata_agent_conf, "DEFAULT", "nova_metadata_host", ip_address)
+    set_conf_option(metadata_agent_conf, "DEFAULT", "metadata_proxy_shared_secret", service_password)
 
-    set_conf_option(conf_nova, "neutron", "auth_url", f"http://{ip_address}:5000")
-    set_conf_option(conf_nova, "neutron", "auth_type", "password")
-    set_conf_option(conf_nova, "neutron", "project_domain_name", "default")
-    set_conf_option(conf_nova, "neutron", "user_domain_name", "default")
-    set_conf_option(conf_nova, "neutron", "region_name", os_region_name)
-    set_conf_option(conf_nova, "neutron", "project_name", "service")
-    set_conf_option(conf_nova, "neutron", "username", "neutron")
-    set_conf_option(conf_nova, "neutron", "password", service_password)
-    set_conf_option(conf_nova, "neutron", "service_metadata_proxy", "true")
-    set_conf_option(conf_nova, "neutron", "metadata_proxy_shared_secret", service_password)
+    set_conf_option(nova_conf, "neutron", "auth_url", f"http://{ip_address}:5000")
+    set_conf_option(nova_conf, "neutron", "auth_type", "password")
+    set_conf_option(nova_conf, "neutron", "project_domain_name", "default")
+    set_conf_option(nova_conf, "neutron", "user_domain_name", "default")
+    set_conf_option(nova_conf, "neutron", "region_name", os_region_name)
+    set_conf_option(nova_conf, "neutron", "project_name", "service")
+    set_conf_option(nova_conf, "neutron", "username", "neutron")
+    set_conf_option(nova_conf, "neutron", "password", service_password)
+    set_conf_option(nova_conf, "neutron", "service_metadata_proxy", "true")
+    set_conf_option(nova_conf, "neutron", "metadata_proxy_shared_secret", service_password)
 
     if os.path.islink(link):
         os.remove(link)
     if not os.path.exists(link):
-        os.symlink(conf_ml2, link)
+        os.symlink(ml2_conf, link)
 
     print()
 
     neutron_db_migration_cmd = [
         "sudo", "-u", "neutron",
-        "neutron-db-manage", "--config-file", neutron_conf,  "--config-file", conf_ml2, "upgrade", "head"]
+        "neutron-db-manage", "--config-file", neutron_conf,  "--config-file", ml2_conf, "upgrade", "head"]
     
     if not run_command(neutron_db_migration_cmd, "Running Neutron DB Migrations...") : return False
 
@@ -131,11 +131,7 @@ def finalize(config):
             return False
 
     if service_exists("nova-api.service"):
-        if not run_command(
-            ["systemctl", "restart", "nova-api"],
-            "Restarting Nova API service...",
-            False, None, 3, 5
-        ):
+        if not run_command(["systemctl", "restart", "nova-api"], "Restarting Nova API service...", False, None, 3, 5):
             return False
 
     if service_exists("neutron-server.service"):

@@ -19,14 +19,14 @@ def create_lvm_loopback_virtual_disk(image_path, image_size, lvm_dev, service_us
     if not image_path.exists():
         print()
 
-        create_disk_cmd = []
+        create_sparse_disk_cmd = []
 
         if sparsed:
-            create_disk_cmd = ["truncate", "-s", f"{image_size}G", str(image_path)]
+            create_sparse_disk_cmd = ["truncate", "-s", f"{image_size}G", str(image_path)]
         else:
-            create_disk_cmd = ["fallocate", "-l", f"{image_size}G", str(image_path)]
+            create_sparse_disk_cmd = ["fallocate", "-l", f"{image_size}G", str(image_path)]
 
-        if not run_command(create_disk_cmd, "Allocating LVM disk image...") : return False
+        if not run_command(create_sparse_disk_cmd, "Allocating LVM disk image...") : return False
 
         if not ensure_system_user_with_run_command(service_user) : return False
 

@@ -890,11 +890,7 @@ def validate_cinder(config) -> bool:
         ok = False
 
     if not enabled_backends:
-        print(
-            f"{colors.RED}"
-            f"Error: 'cinder.ENABLED_BACKENDS' must contain at least one backend"
-            f"{colors.RESET}"
-        )
+        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' must contain at least one backend{colors.RESET}")
         ok = False
 
     if not all(isinstance(backend, str) and backend.strip() for backend in enabled_backends):
@@ -902,27 +898,15 @@ def validate_cinder(config) -> bool:
         ok = False
 
     if len(enabled_backends) != len(set(enabled_backends)):
-        print(
-            f"{colors.RED}"
-            f"Error: 'cinder.ENABLED_BACKENDS' contains duplicate backend names"
-            f"{colors.RESET}"
-        )
+        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' contains duplicate backend names{colors.RESET}")
         ok = False
 
     if not default_volume_type:
-        print(
-            f"{colors.RED}"
-            f"Error: 'cinder.DEFAULT_VOLUME_TYPE' is not set"
-            f"{colors.RESET}"
-        )
+        print(f"{colors.RED}Error: 'cinder.DEFAULT_VOLUME_TYPE' is not set{colors.RESET}")
         ok = False
 
     if enable_cinder_backup not in ("yes", "no"):
-        print(
-            f"{colors.RED}"
-            f"Error: 'cinder.ENABLE_CINDER_BACKUP' must be 'yes' or 'no'"
-            f"{colors.RESET}"
-        )
+        print(f"{colors.RED}Error: 'cinder.ENABLE_CINDER_BACKUP' must be 'yes' or 'no'{colors.RESET}")
         ok = False
 
     # ---------------------------------------------------------
@@ -937,10 +921,7 @@ def validate_cinder(config) -> bool:
         driver = get(config, f"{backend_prefix}.DRIVER")
 
         if not driver:
-            print(
-                f"{colors.RED}"
-                f"Error: '{backend_prefix}.DRIVER' is not set"
-                f"{colors.RESET}"
+            print(f"{colors.RED}Error: '{backend_prefix}.DRIVER' is not set{colors.RESET}"
             )
             ok = False
             continue
