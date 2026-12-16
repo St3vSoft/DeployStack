@@ -20,6 +20,13 @@
   --md-code-hl-special-color: #ff9eae;
 }
 
+.md-typeset .language-console .gp {
+  user-select: none;
+  -webkit-user-select: none;
+  color: #8ecbff;
+  font-weight: 600;
+}
+
 /* Terminal prompts */
 .md-typeset .highlight .gp {
   color: #8ecbff;
