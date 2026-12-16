@@ -269,6 +269,4 @@ def create_tenant_networks(config, create_bridges, networks_list, subnets_list, 
         if connect_routers:
             if not _ensure_router(router, subnet_name, public_network_name, env): return False
 
-        print()
-
     return True

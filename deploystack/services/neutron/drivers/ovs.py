@@ -54,7 +54,9 @@ def install_pkgs():
 def conf_ovs_bridges(config):
 
     print()
-      
+
+    if not wait_ovs_healtly() : return False
+
     INTERFACES_FILE = "/etc/network/interfaces.d/openvswitch"
 
     tenant_types = get_tenant_types(config)
@@ -106,10 +108,6 @@ def conf_ovs_bridges(config):
             run_command(["ip", "link", "set", iface, "down"], f"Bringing {iface} down", ignore_errors=True)
 
     if not clean_custom_bridges(bridges=bridges, public_bridge=public_bridge, internal_flat_bridge=tenant_bridge, tunnel_bridge=tunnel_bridge) : return False
-
-    if not is_service_active("openvswitch.service"):
-        print()
-        if not run_command(["systemctl", "start", "openvswitch"], "Starting OpenvSwitch...") : return False
 
     if not run_command_sync(["ovs-vsctl", "--if-exists", "del-br", public_bridge]) : return False
 
@@ -202,7 +200,7 @@ def conf_ovs_bridges(config):
 
     for bridge, port in bridges_to_add:
 
-        if not run_command(["ovs-vsctl", "--may-exist", "add-br", bridge], f"Adding bridge {public_bridge}"): return False
+        if not run_command(["ovs-vsctl", "--may-exist", "add-br", bridge], f"Adding bridge {bridge}"): return False
         
         print()
 
@@ -240,8 +238,6 @@ def conf_ovs_bridges(config):
 def conf_neutron_ovs(config):
 
     print()
-        
-    if not wait_ovs_healtly() : return False
 
     ip_address = get(config, "network.HOST_IP")
 

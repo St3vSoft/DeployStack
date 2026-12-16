@@ -43,7 +43,6 @@ def check_ovsdb():
         print(f"[ {colors.RED}ERROR{colors.RESET} ] ovs-vsctl command not found")
         return False
 
-
 def check_ovs_vswitchd():
     try:
         result = subprocess.run(
@@ -65,7 +64,6 @@ def check_ovs_vswitchd():
     except FileNotFoundError:
         print(f"[ {colors.RED}ERROR{colors.RESET} ] ovs-appctl command not found")
         return False
-
 
 def monitor_ovs(retries=10, delay=2):
 
