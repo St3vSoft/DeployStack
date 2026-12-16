@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ....utils.core.system_utils import is_module_loaded, kernel_module_exists, is_service_active
 from ....utils.core.commands import run_command
+from ....utils.core import colors
 from ....utils.core.system_utils import service_exists, is_debian
 
 encap_modules = {
@@ -19,33 +20,31 @@ ifaces_config_exclude_patterns = { "openvswitch", "br-shares" }
 OVSDB_SOCKET = "unix:/var/run/openvswitch/db.sock"
 POLL_INTERVAL = 5
 
-
-def check_ovsdb(debug=False):
+def check_ovsdb():
     try:
         result = subprocess.run(
             ["ovs-vsctl", "show"],
-            capture_output=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
             text=True,
             timeout=3
         )
 
-        if debug and result.returncode != 0:
-            print(f"[DEBUG] OVSDB ERROR: {result.stderr.strip()}")
+        if result.returncode != 0:
+            print(f"[ {colors.RED}ERROR{colors.RESET} ] OVSDB check failed: {result.stderr.strip()}")
 
         return result.returncode == 0
 
     except subprocess.TimeoutExpired:
-        if debug:
-            print("[DEBUG] OVSDB TIMEOUT (3s)")
+        print(f"[ {colors.RED}ERROR{colors.RESET} ] OVSDB connection timeout")
         return False
 
     except FileNotFoundError:
-        if debug:
-            print("[DEBUG] ovs-vsctl command not found")
+        print(f"[ {colors.RED}ERROR{colors.RESET} ] ovs-vsctl command not found")
         return False
 
 
-def check_ovs_vswitchd(debug=False):
+def check_ovs_vswitchd():
     try:
         result = subprocess.run(
             ["ovs-appctl", "-t", "ovs-vswitchd", "version"],
@@ -54,53 +53,48 @@ def check_ovs_vswitchd(debug=False):
             timeout=3
         )
 
-        if debug and result.returncode != 0:
-            print(f"[DEBUG] VSWITCHD ERROR: {result.stderr.strip()}")
+        if result.returncode != 0:
+            print(f"[ {colors.RED}ERROR{colors.RESET} ] OVS-VSWITCHD check failed: {result.stderr.strip()}")
 
         return result.returncode == 0
 
     except subprocess.TimeoutExpired:
-        if debug:
-            print("[DEBUG] VSWITCHD TIMEOUT (3s)")
+        print(f"[ {colors.RED}ERROR{colors.RESET} ] OVS-VSWITCHD connection timeout")
         return False
 
     except FileNotFoundError:
-        if debug:
-            print("[DEBUG] ovs-appctl command not found")
+        print(f"[ {colors.RED}ERROR{colors.RESET} ] ovs-appctl command not found")
         return False
 
 
-def monitor_ovs(retries=10, delay=2, debug=False):
+def monitor_ovs(retries=10, delay=2):
 
     db_status = False
     vswitchd_status = False
 
     for attempt in range(1, retries + 1):
 
-        db_status = check_ovsdb(debug)
-        vswitchd_status = check_ovs_vswitchd(debug)
-
-        if debug:
-            print(
-                f"[DEBUG] OVS check {attempt}/{retries} | "
-                f"OVSDB={'UP' if db_status else 'DOWN'} | "
-                f"VSWITCHD={'UP' if vswitchd_status else 'DOWN'}"
-            )
+        db_status = check_ovsdb()
+        vswitchd_status = check_ovs_vswitchd()
 
         if db_status and vswitchd_status:
-            if debug:
-                print("[DEBUG] Open vSwitch HEALTHY")
             return {
                 "ovsdb": True,
                 "vswitchd": True,
                 "healthy": True
             }
 
+        print(
+            f"[ {colors.YELLOW}WARNING{colors.RESET} ] OVS health check "
+            f"{attempt}/{retries} failed | "
+            f"OVSDB={'UP' if db_status else 'DOWN'} | "
+            f"VSWITCHD={'UP' if vswitchd_status else 'DOWN'}"
+        )
+
         if attempt < retries:
             time.sleep(delay)
 
-    if debug:
-        print("[DEBUG] Open vSwitch HEALTH CHECK FAILED")
+    print(f"[ {colors.RED}ERROR{colors.RESET} ] Open vSwitch is not healthy after all retries")
 
     return {
         "ovsdb": db_status,
@@ -108,61 +102,25 @@ def monitor_ovs(retries=10, delay=2, debug=False):
         "healthy": False
     }
 
-
 def wait_ovs_healtly() -> bool:
-
-    print("[DEBUG] Checking Open vSwitch systemd service...")
-
-    service_active = is_service_active("openvswitch-switch.service")
-
-    print(f"[DEBUG] systemd service: {'ACTIVE' if service_active else 'INACTIVE'}")
-
-    if not service_active:
+    if not is_service_active("openvswitch-switch.service"):
         print()
-
-        if not run_command(
-            ["systemctl", "restart", "openvswitch-switch"],
-            "Starting OpenvSwitch...",
-            retries=5,
-            delay=50
-        ):
-            print("[DEBUG] Open vSwitch restart command FAILED")
+        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Starting OpenvSwitch...", retries=5, delay=50):
             return False
-
         print()
 
-    print("[DEBUG] Checking Open vSwitch daemons...")
-
-    status = monitor_ovs(debug=True)
+    status = monitor_ovs()
 
     if not status["healthy"]:
-
         print()
-        print("[DEBUG] OVS unhealthy, attempting restart...")
-        
-        if not run_command(
-            ["systemctl", "restart", "openvswitch-switch"],
-            "Restarting OpenvSwitch...",
-            retries=5,
-            delay=50
-        ):
-            print("[DEBUG] Open vSwitch restart FAILED")
+        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Restarting OpenvSwitch...", retries=5, delay=50):
             return False
-
         print()
-        print("[DEBUG] Checking OVS after restart...")
 
-        status = monitor_ovs(debug=True)
+        status = monitor_ovs()
 
         if not status["healthy"]:
-            print("[DEBUG] Open vSwitch still unhealthy after restart")
-            print(f"[DEBUG] Final status: {status}")
             return False
-
-    print("[DEBUG] Open vSwitch HEALTHY - continuing deployment")
-
-    return True
-
 
 def restart_ovs_services():
     if service_exists("nova-api.service"):
