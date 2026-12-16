@@ -14,7 +14,7 @@ from ....utils.core.system_utils import nc_wait, iface_exists, service_exists, i
 from ....utils.core import colors
 from ....utils.config.helpers import parse_bool
 from ....utils.network.net_utils import get_network_info
-from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, ifaces_config_exclude_patterns, enable_kernel_module, restart_ovn_services, wait_ovs_healtly
+from ..utils import enable_ipv4_forwarding, write_permanent_modules_conf, encap_modules, ifaces_config_exclude_patterns, enable_kernel_module, restart_ovn_services, wait_ovs_healthy
 
 from ..network_utils.tenant import get_tenant_types, build_type_drivers, build_network_vlan_ranges, build_bridge_mappings, create_tenant_networks, get_tenant_networks
 
@@ -206,7 +206,7 @@ def conf_ovn_bridges(config):
 
 def conf_ovn_db_connections(config):
 
-    if not wait_ovs_healtly() : return False
+    if not wait_ovs_healthy() : return False
 
     ip_address = get(config, "network.HOST_IP")
 
