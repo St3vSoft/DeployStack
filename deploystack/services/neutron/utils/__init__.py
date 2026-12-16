@@ -100,25 +100,22 @@ def monitor_ovs(retries=10, delay=2):
         "healthy": False
     }
 
-def wait_ovs_healtly() -> bool:
+def wait_ovs_healthy() -> bool: 
     if not is_service_active("openvswitch-switch.service"):
         print()
         if not run_command(["systemctl", "restart", "openvswitch-switch"], "Starting OpenvSwitch...", retries=5, delay=50):
             return False
         print()
 
-    status = monitor_ovs()
+    if monitor_ovs()["healthy"]:
+        return True
 
-    if not status["healthy"]:
-        print()
-        if not run_command(["systemctl", "restart", "openvswitch-switch"], "Restarting OpenvSwitch...", retries=5, delay=50):
-            return False
-        print()
+    print()
+    if not run_command(["systemctl", "restart", "openvswitch-switch"], "Restarting OpenvSwitch...", retries=5, delay=50):
+        return False
+    print()
 
-        status = monitor_ovs()
-
-        if not status["healthy"]:
-            return False
+    return monitor_ovs()["healthy"]
 
 def restart_ovs_services():
     if service_exists("nova-api.service"):
