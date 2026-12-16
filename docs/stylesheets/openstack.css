@@ -20,6 +20,23 @@
   --md-code-hl-special-color: #ff9eae;
 }
 
+/* Terminal prompts */
+.md-typeset .highlight .gp {
+  color: #8ecbff;
+  font-weight: 600;
+}
+
+/* Terminal output */
+.md-typeset .highlight .go {
+  color: #eeeeee;
+}
+
+/* Terminal comments */
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1 {
+  color: #aaaaaa;
+}
+
 .md-grid {
   max-width: 90rem;
 }
