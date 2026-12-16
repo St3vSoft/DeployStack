@@ -12,9 +12,9 @@ The instructions below describe a **temporary installation** method for developm
 
 Ensure you have the necessary tools for Python 3:
 
-```bash
-$ sudo apt update -y
-$ sudo apt install python3-pip python3-venv git -y
+```shell
+sudo apt update -y
+sudo apt install python3-pip python3-venv git -y
 ```
 
 * `python3-pip` allows you to use `pip` to install Python packages.
@@ -27,18 +27,18 @@ $ sudo apt install python3-pip python3-venv git -y
 
 Clone DeployStack into a directory of your choice (e.g., in your home folder):
 
-```bash
-$ git clone https://github.com/St3vSoft/DeployStack.git ~/DeployStack
-$ cd ~/DeployStack
+```shell
+git clone https://github.com/St3vSoft/DeployStack.git ~/DeployStack
+cd ~/DeployStack
 ```
 
 ---
 
 ## 3. Create a Python virtual environment
 
-```console
-$ python3 -m venv venv
-$ source venv/bin/activate
+```shell
+python3 -m venv venv
+source venv/bin/activate
 ```
 
 > [!NOTE]
@@ -48,9 +48,9 @@ $ source venv/bin/activate
 
 ## 4. Install DeployStack
 
-```console
-$ pip install --upgrade pip
-$ pip install .
+```shell
+pip install --upgrade pip
+pip install .
 ```
 
 * This installs DeployStack and its Python dependencies inside the virtual environment.
@@ -61,9 +61,9 @@ $ pip install .
 
 With the virtual environment active:
 
-```console
-$ sudo su     # Log in as root first
-# deploystack --help
+```shell
+sudo su     # Log in as root first
+deploystack --help
 ```
 
 * This displays available commands and CLI usage.
@@ -83,8 +83,8 @@ $ sudo su     # Log in as root first
 If you want to pull the latest changes from the repository:
 
 ```shell
-$ cd ~/DeployStack
-$ git pull && pip install .
+cd ~/DeployStack
+git pull && pip install .
 ```
 
 > [!TIP]
