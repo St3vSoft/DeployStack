@@ -237,8 +237,6 @@ def conf_ovs_bridges(config):
 
 def conf_neutron_ovs(config):
 
-    print()
-
     ip_address = get(config, "network.HOST_IP")
 
     tenant_network_vni_range = get(config, "neutron.tenant_network.VNI_RANGE", "1:1000")
@@ -361,6 +359,8 @@ def finalize(config):
         return False
 
     if not enable_ipv4_forwarding() : return False
+
+    print()
 
     if not run_command(["systemctl", "daemon-reload"], "Reloading systemd daemon...") : return False
     if not run_command(["systemctl", "enable", "--now", "ovs-nova-perms.service"], "Enabling OVS Nova Permission Service...") : return False

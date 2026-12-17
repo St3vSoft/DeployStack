@@ -174,19 +174,21 @@ def _provider_args(net):
 
 def _ensure_router(router, subnet_name, public_network_name, env):
 
-    if is_debian():
-        gateways = json.loads(os_run_output(["openstack", "router", "show", router, "-f", "json", "-c", "external_gateways"], env=env))
-    else:
-        gateways = json.loads(os_run_output(["openstack", "router", "show", router, "-f", "json", "-c", "external_gateway_info"], env=env))
+    gateway_field = "external_gateways" if is_debian() else "external_gateway_info"
 
-    if not gateways.get("external_gateways"):
-        if not os_run(["openstack", "router", "set", router, "--external-gateway", public_network_name], f"Setting external gateway for router '{router}'...", env=env) : return False
+    gateways = json.loads(os_run_output(["openstack", "router", "show", router, "-f", "json", "-c", gateway_field], env=env))
+    gateway_info = gateways.get(gateway_field)
 
-    subnet_id = os_run_output(["openstack", "subnet", "show", subnet_name, "-f", "value", "-c", "id"], env=env)
-    subnet_id = subnet_id.strip()
+    current_network = gateway_info[0].get("network_id") if is_debian() and gateway_info else gateway_info.get("network_id") if gateway_info else None
+
+    public_network_id = os_run_output(["openstack", "network", "show", public_network_name, "-f", "value", "-c", "id"], env=env).strip()
+
+    if current_network != public_network_id:
+        if not os_run(["openstack", "router", "set", router, "--external-gateway", public_network_name], f"Setting external gateway for router '{router}'...", env=env): return False
+
+    subnet_id = os_run_output(["openstack", "subnet", "show", subnet_name, "-f", "value", "-c", "id"], env=env).strip()
 
     interfaces = json.loads(os_run_output(["openstack", "router", "show", router, "-f", "json", "-c", "interfaces_info"], env=env))
-
     attached = {i.get("subnet_id") for i in (interfaces.get("interfaces_info") or [])}
 
     if subnet_id not in attached:

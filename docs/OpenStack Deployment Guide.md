@@ -130,7 +130,7 @@ deploystack deploy --config-file openstack-config-xxxx.yaml
 ```
 
 > [!WARNING]
-> If your system has snap packages installed, review the loop device values in the generated configuration before deploying. See [Loopback device race conditions on storage nodes](#loopback-devices-on-storage-nodes-race-conditions).
+> If your system has snap packages installed, review the loop device values in the generated configuration before deploying. See [Loopback device race conditions on storage nodes](https://st3vsoft.github.io/DeployStack/docs/OpenStack%20Deployment%20Guide/#loopback-device-race-conditions-on-storage-nodes).
 
 ---
 

@@ -206,15 +206,14 @@ def conf_ovn_bridges(config):
 
 def conf_ovn_db_connections(config):
 
+    run_command_sync(['ovs-vsctl', 'set-manager', 'ptcp:6640:127.0.0.1'])
+
     if not wait_ovs_healthy() : return False
 
     ip_address = get(config, "network.HOST_IP")
 
     ovn_sb_port = get(config, "neutron.ovn.OVN_SB_PORT")
     ovn_nb_port = get(config, "neutron.ovn.OVN_NB_PORT")
-
-    run_command_sync(["systemctl", "start", "openvswitch-switch"])
-    run_command_sync(['ovs-vsctl', 'set-manager', 'ptcp:6640:127.0.0.1'])
 
     run_command(
         ["ovn-nbctl",
@@ -339,9 +338,6 @@ def conf_ovn_neutron(config):
     flat_networks_str = ",".join(sorted(flat_networks))
    
     enable_distributed_floating_ip = get(config, "neutron.ovn.ENABLE_DISTRIBUTED_FLOATING_IP", "no") == "yes"
-
-    ovn_encap_type = get(config, "neutron.ovn.OVN_ENCAP_TYPE").lower()
-
     create_ovn_bridges = get(config, "neutron.ovn.CREATE_BRIDGES", "no") == "yes"
 
     set_conf_option(conf_ml2, "ml2", "mechanism_drivers", "ovn")
