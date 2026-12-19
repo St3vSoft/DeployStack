@@ -3,6 +3,7 @@ import ipaddress
 import json
 
 from ....utils.config.parser import get
+from ....utils.core import colors
 from ....utils.core.commands import run_command_output, run_command
 
 def get_port_gateway(port, gateway_ip):
@@ -106,7 +107,6 @@ def get_router_gateway_ports(gateway_ip):
             m = re.search(r"\d+:\s+(qg-\S+)\s+inet\s+(\S+)", addr_line)
             if m and gw in ipaddress.ip_interface(m.group(2)).network:
                 result.append((ns, m.group(1)))
-
     return result
 
 def update_static_arp(gateway_ip, gateway_mac, namespace, device):
@@ -170,12 +170,14 @@ def fix_gateways(config):
     gateway = get_gateway_interface()
 
     if not gateway:
+        print(f"{colors.RED}ERROR: Unable to detect the default gateway or its MAC address.{colors.RESET}")
         return False
 
     if neutron_driver == "ovn":
         ports = get_ovn_external_router_ports()
 
         if not ports:
+            print(f"{colors.RED}ERROR: No external OVN router ports found.{colors.RESET}")
             return False
 
         updated = 0
@@ -183,18 +185,28 @@ def fix_gateways(config):
 
         for port in ports:
             gateway_port_ip = get_port_gateway(port, gateway["ip"])
+
             if not gateway_port_ip:
                 skipped += 1
                 continue
 
             gateway_ip = gateway["ip"]
+
             if update_static_mac_binding(gateway_ip, gateway["mac"], port["name"]):
                 updated += 1
             else:
-                return False
-    elif neutron_driver == "ovs":
-        for ns, dev in get_router_gateway_ports(gateway["ip"]):
-            if not update_static_arp(gateway["ip"], gateway["mac"], ns, dev):
+                print(f"{colors.RED}ERROR: Failed to update Static MAC binding for logical port '{port['name']}'.{colors.RESET}")
                 return False
 
+    elif neutron_driver == "ovs":
+        router_ports = get_router_gateway_ports(gateway["ip"])
+
+        if not router_ports:
+            print(f"{colors.RED}ERROR: No matching router gateway interfaces found.{colors.RESET}")
+            return False
+
+        for ns, dev in router_ports:
+            if not update_static_arp(gateway["ip"], gateway["mac"], ns, dev):
+                print(f"{colors.RED}ERROR: Failed to configure static ARP for {gateway['ip']} on interface '{dev}' in namespace '{ns}'.{colors.RESET}")
+                return False
     return True
