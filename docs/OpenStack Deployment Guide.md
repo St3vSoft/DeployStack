@@ -151,8 +151,9 @@ deploystack deploy --config-file ~/openstack-config.yaml
 ```
 
 > [!WARNING]
-> Virtualized environments: If running DeployStack inside VMware, VirtualBox, or KVM, ensure provider_networks uses type: flat. VLAN networks require a switch configured with 802.1Q trunk ports.
-> Some virtualized environments may also require additional gateway MAC handling for external connectivity. DeployStack automatically applies the corresponding correction depending on the configured Neutron driver. See Gateway MAC handling in virtualized environments.
+> When running DeployStack in VMware, VirtualBox, or KVM, configure `provider_networks` with `type: flat`. VLAN networks require 802.1Q trunk ports on the physical switch.
+>
+> External connectivity may also require additional gateway MAC handling. DeployStack automatically applies the appropriate correction based on the configured Neutron driver. See [Gateway MAC handling in virtualized environments](#).
 ---
 
 ## Deployment Completion
@@ -231,11 +232,10 @@ We recommend consulting this section to review certain deployment warnings befor
 
 #### Gateway MAC handling in virtualized environments
 
-When deploying OpenStack in certain virtualized environments, instances may experience external network connectivity issues despite the host having a working Internet connection.
+When OpenStack is deployed on certain hypervisors, instances may fail to reach external networks even though the host itself has working Internet access.
 
-These issues may be related to Layer 2 connectivity, particularly gateway MAC address resolution and forwarding behavior across virtual network interfaces.
+The root cause is typically at Layer 2. Neutron routers use their own MAC addresses on the external network, distinct from the MAC of the virtual NIC exposed to the host VM. Some hypervisors (notably VirtualBox, especially with bridged adapters or Wi-Fi uplinks) filter or drop frames whose MAC addresses do not match the virtual adapter. As a result, the router's ARP requests for the external gateway, or the gateway's replies, are not delivered. The router cannot resolve the gateway MAC, and outbound traffic is dropped.
 
-In such scenarios, Neutron may require additional gateway MAC configuration to ensure correct external traffic forwarding.
 
 DeployStack automatically applies the corresponding correction based on the configured Neutron networking driver:
 
