@@ -239,7 +239,7 @@ In particular, the external gateway's MAC address may not be correctly handled b
 
 DeployStack automatically applies an additional gateway MAC correction to address this issue:
 
-- OVN: Updates the Static_MAC_Binding entries of external router ports to ensure the external gateway IP is associated with the correct MAC address.
+- OVN: Updates the `Static_MAC_Binding` entries of external router ports to ensure the external gateway IP is associated with the correct MAC address.
 - OVS: Configures a permanent ARP entry for the external gateway inside the corresponding Neutron router namespaces.
 
 The correction is performed automatically during deployment, based on the configured Neutron driver.
