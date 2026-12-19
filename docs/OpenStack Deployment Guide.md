@@ -151,8 +151,8 @@ deploystack deploy --config-file ~/openstack-config.yaml
 ```
 
 > [!WARNING]
->  **Virtualized environments:** If running DeployStack inside VMware, VirtualBox, or KVM, ensure `provider_networks` uses `type: flat`. VLAN networks require a switch configured with 802.1Q trunk ports.
-
+> Virtualized environments: If running DeployStack inside VMware, VirtualBox, or KVM, ensure provider_networks uses type: flat. VLAN networks require a switch configured with 802.1Q trunk ports.
+> Some virtualized environments may also require additional gateway MAC handling for external connectivity. DeployStack automatically applies the corresponding correction depending on the configured Neutron driver. See Gateway MAC handling in virtualized environments.
 ---
 
 ## Deployment Completion
@@ -228,6 +228,36 @@ ls /root/net-backup/
 ### Deployment Warnings
 
 We recommend consulting this section to review certain deployment warnings before proceeding.
+
+#### Gateway MAC handling in virtualized environments
+
+When deploying OpenStack inside certain virtualized environments, such as VirtualBox, instances may experience connectivity issues when accessing external networks, even when the host itself has a working Internet connection.
+
+This can happen because of differences in how hypervisors and virtual network adapters handle Layer 2 connectivity, MAC address resolution, and network forwarding.
+
+In particular, the external gateway's MAC address may not be correctly handled by Neutron's virtual networking infrastructure, preventing instances from communicating with external networks.
+
+DeployStack automatically applies an additional gateway MAC correction to address this issue:
+
+- OVN: Updates the Static_MAC_Binding entries of external router ports to ensure the external gateway IP is associated with the correct MAC address.
+- OVS: Configures a permanent ARP entry for the external gateway inside the corresponding Neutron router namespaces.
+
+The correction is performed automatically during deployment, based on the configured Neutron driver.
+
+> [!NOTE]
+> This additional correction is primarily intended for virtualized environments where gateway MAC handling causes external connectivity problems. It is not necessarily required on every hypervisor or physical deployment.
+
+> [!TIP]
+> If instances cannot access the Internet after deployment, first verify connectivity from the Neutron router namespace to the external gateway and to an external IP address. Also check the gateway's ARP entry and Neutron's SNAT configuration before applying manual changes.
+
+**Hypervisor compatibility observations:**
+
+- **VirtualBox:** This issue has been observed in VirtualBox-based deployments. DeployStack includes additional gateway MAC handling to improve external connectivity in this environment.
+- **VMware Workstation Pro:** This issue has not been observed in tested deployments. No additional manual intervention has been necessary.
+
+> [!NOTE]
+> These observations are based on tested environments and do not guarantee identical behavior across all hypervisor versions and network configurations.
+
 
 #### Loopback device race conditions on storage nodes
 

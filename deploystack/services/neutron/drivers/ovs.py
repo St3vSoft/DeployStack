@@ -224,9 +224,6 @@ def conf_ovs_bridges(config):
 
     print()
 
-    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
-        if not fix_gateways(config) : return False
-
     networking_cmds = [
         "systemctl disable systemd-networkd",
         "systemctl stop systemd-networkd",
@@ -491,6 +488,12 @@ def create_ovs_networks(config, env):
             rules = json.loads(rules_json)
 
             if not add_rules_to_default_sg(rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, sg_id=sg_id, rules=rules, env=env): return False
+
+
+    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
+        print()
+        if not fix_gateways(config) : return False
+        print()
 
     return True
 
