@@ -493,7 +493,6 @@ def create_ovs_networks(config, env):
     if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
         print()
         if not fix_gateways(config) : return False
-        print()
 
     return True
 

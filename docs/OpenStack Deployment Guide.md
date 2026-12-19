@@ -231,33 +231,29 @@ We recommend consulting this section to review certain deployment warnings befor
 
 #### Gateway MAC handling in virtualized environments
 
-When deploying OpenStack inside certain virtualized environments, such as VirtualBox, instances may experience connectivity issues when accessing external networks, even when the host itself has a working Internet connection.
+When deploying OpenStack in certain virtualized environments, instances may experience external network connectivity issues despite the host having a working Internet connection.
 
-This can happen because of differences in how hypervisors and virtual network adapters handle Layer 2 connectivity, MAC address resolution, and network forwarding.
+These issues may be related to Layer 2 connectivity, particularly gateway MAC address resolution and forwarding behavior across virtual network interfaces.
 
-In particular, the external gateway's MAC address may not be correctly handled by Neutron's virtual networking infrastructure, preventing instances from communicating with external networks.
+In such scenarios, Neutron may require additional gateway MAC configuration to ensure correct external traffic forwarding.
 
-DeployStack automatically applies an additional gateway MAC correction to address this issue:
+DeployStack automatically applies the corresponding correction based on the configured Neutron networking driver:
 
-- OVN: Updates the `Static_MAC_Binding` entries of external router ports to ensure the external gateway IP is associated with the correct MAC address.
-- OVS: Configures a permanent ARP entry for the external gateway inside the corresponding Neutron router namespaces.
+- **OVN:** Updates the `Static_MAC_Binding` entries in the OVN Northbound Database, associating the external gateway IP address with its corresponding MAC address on the external router ports.
+- **OVS:** Configures permanent ARP entries (`ip neigh replace ... nud permanent`) inside the corresponding Neutron router namespaces, ensuring that the external gateway IP resolves to the expected MAC address.
 
-The correction is performed automatically during deployment, based on the configured Neutron driver.
-
-> [!NOTE]
-> This additional correction is primarily intended for virtualized environments where gateway MAC handling causes external connectivity problems. It is not necessarily required on every hypervisor or physical deployment.
-
-> [!TIP]
-> If instances cannot access the Internet after deployment, first verify connectivity from the Neutron router namespace to the external gateway and to an external IP address. Also check the gateway's ARP entry and Neutron's SNAT configuration before applying manual changes.
+This procedure is performed automatically during deployment and does not require manual intervention.
 
 **Hypervisor compatibility observations:**
 
-- **VirtualBox:** This issue has been observed in VirtualBox-based deployments. DeployStack includes additional gateway MAC handling to improve external connectivity in this environment.
-- **VMware Workstation Pro:** This issue has not been observed in tested deployments. No additional manual intervention has been necessary.
+- **VirtualBox:** Gateway MAC handling issues have been observed in tested deployments. The additional configuration implemented by DeployStack addresses these connectivity problems.
+- **VMware Workstation Pro:** No equivalent gateway MAC handling issues have been observed in tested deployments. No additional manual configuration has been necessary.
 
 > [!NOTE]
-> These observations are based on tested environments and do not guarantee identical behavior across all hypervisor versions and network configurations.
+> These observations are based on tested environments and may vary depending on hypervisor versions, virtual network adapter configuration, and network topology. The additional gateway MAC correction is not necessarily required in every virtualized or physical environment.
 
+> [!TIP]
+> If instances cannot access external networks, verify gateway reachability, ARP/neighbor entries, Neutron SNAT rules, and connectivity from the Neutron router namespace before attempting manual network modifications.
 
 #### Loopback device race conditions on storage nodes
 

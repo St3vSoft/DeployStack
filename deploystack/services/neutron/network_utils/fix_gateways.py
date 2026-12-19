@@ -113,8 +113,7 @@ def update_static_arp(gateway_ip, gateway_mac, namespace, device):
     return run_command(
         ["ip", "netns", "exec", namespace, "ip", "neigh", "replace",
          gateway_ip, "lladdr", gateway_mac, "dev", device, "nud", "permanent"],
-        message=f"Setting static ARP for {gateway_ip} in {namespace}"
-    ) is not False
+        message=f"Setting static ARP for {gateway_ip} in {namespace} ") is not False
 
 def needs_gateway_fix(gateway_ip, gateway_mac, logical_port):
     bindings = get_ovn_static_mac_bindings()
