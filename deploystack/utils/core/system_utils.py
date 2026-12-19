@@ -24,6 +24,23 @@ VIRTUAL_FILESYSTEMS = {
     "securityfs", "pstore", "bpf", "autofs", "hugetlbfs",
 }
 
+def get_hypervisor():
+    def read(name):
+        try:
+            with open(f"/sys/class/dmi/id/{name}") as f:
+                return f.read().strip().lower()
+        except OSError:
+            return ""
+
+    info = f"{read('sys_vendor')} {read('product_name')}"
+
+    if "virtualbox" in info or "innotek" in info:
+        return "virtualbox"
+    if "vmware" in info:
+        return "vmware"
+
+    return "other"
+
 def is_service_active(service_name: str):
     result = subprocess.run(
         ["systemctl", "is-active", "--quiet", service_name]

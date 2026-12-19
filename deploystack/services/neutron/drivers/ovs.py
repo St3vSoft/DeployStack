@@ -9,7 +9,7 @@ from ....utils.core.commands import run_command, os_run_output, os_run, run_comm
 from ....utils.apt.apt import apt_install
 from ....utils.config.parser import get
 from ....utils.config.setter import set_conf_option
-from ....utils.core.system_utils import nc_wait, iface_exists, is_module_loaded, kernel_module_exists, is_service_active
+from ....utils.core.system_utils import nc_wait, iface_exists, is_module_loaded, kernel_module_exists, get_hypervisor
 from ....utils.core import colors
 from ....templates import OVS_BRIDGES_INTERFACES, OVS_DUAL_NIC_BRIDGES_INTERFACES, OVS_PERMISSIONS_SERVICE
 from ....utils.network.net_utils import get_network_info
@@ -21,6 +21,8 @@ from ..network_utils.security_group import add_rules_to_default_sg
 from ..network_utils.networks import create_custom_networks
 from ..network_utils.bridges import clean_custom_bridges, add_custom_bridges, bring_up_custom_bridges_ifaces, append_custom_bridges_ifaces_config
 from ..network_utils.routers import create_custom_network_router
+
+from ..network_utils.fix_gateways import fix_gateways
 
 from ..network_utils.tenant import get_tenant_types, build_type_drivers, build_network_vlan_ranges, build_bridge_mappings, create_tenant_networks, get_tenant_networks
 
@@ -221,6 +223,9 @@ def conf_ovs_bridges(config):
         if not bring_up_custom_bridges_ifaces(bridges=bridges) : return False
 
     print()
+
+    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
+        if not fix_gateways(config) : return False
 
     networking_cmds = [
         "systemctl disable systemd-networkd",
