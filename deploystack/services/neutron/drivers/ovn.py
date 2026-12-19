@@ -193,9 +193,6 @@ def conf_ovn_bridges(config):
 
     print()
 
-    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
-        if not fix_gateways(config) : return False
-
     restart_networking_cmds = [
         "systemctl disable systemd-networkd",
         "systemctl stop systemd-networkd",
@@ -569,7 +566,12 @@ def create_ovn_networks(config, env):
 
             if not add_rules_to_default_sg(sg_id=sg_id, rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, rules=rules, env=env): return False
 
-    print()
+    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
+        print()
+        if not fix_gateways(config) : return False
+        print()
+    else:
+        print()
 
     if not run_command([
         "neutron-ovn-db-sync-util",

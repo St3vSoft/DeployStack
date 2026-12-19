@@ -152,12 +152,18 @@ def get_gateway_mac(gateway_ip, interface=None):
 def get_gateway_interface():
     gateway = get_default_gateway()
 
+    print(f"DEBUG: Default gateway: {gateway}")
+
     if not gateway:
+        print(f"{colors.RED}ERROR: Unable to detect the default gateway.{colors.RESET}")
         return None
 
     gateway_mac = get_gateway_mac(gateway["ip"], gateway["interface"])
 
+    print(f"DEBUG: Gateway MAC: {gateway_mac}")
+
     if not gateway_mac:
+        print(f"{colors.RED}ERROR: Unable to resolve gateway MAC address for {gateway['ip']} on {gateway['interface']}.{colors.RESET}")
         return None
 
     gateway["mac"] = gateway_mac
