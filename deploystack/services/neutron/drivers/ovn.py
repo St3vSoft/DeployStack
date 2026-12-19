@@ -208,6 +208,8 @@ def conf_ovn_bridges(config):
 
 def conf_ovn_db_connections(config):
 
+    print()
+
     run_command_sync(['ovs-vsctl', 'set-manager', 'ptcp:6640:127.0.0.1'])
 
     if not wait_ovs_healthy() : return False

@@ -153,7 +153,7 @@ deploystack deploy --config-file ~/openstack-config.yaml
 > [!WARNING]
 > When running DeployStack in VMware, VirtualBox, or KVM, configure `provider_networks` with `type: flat`. VLAN networks require 802.1Q trunk ports on the physical switch.
 >
-> External connectivity may also require additional gateway MAC handling. DeployStack automatically applies the appropriate correction based on the configured Neutron driver. See [Gateway MAC handling in virtualized environments](#).
+> External connectivity may also require additional gateway MAC handling. DeployStack automatically applies the appropriate correction based on the configured Neutron driver. See [Gateway MAC handling in virtualized environments](https://st3vsoft.github.io/DeployStack/docs/OpenStack%20Deployment%20Guide/#gateway-mac-handling-in-virtualized-environments).
 ---
 
 ## Deployment Completion
@@ -224,7 +224,6 @@ ls /root/net-backup/
 | Fully Manual    | `generate-config` → edit → `deploy --config-file`            | Full control over parameters               |
 
 ---
-
 
 ### Deployment Warnings
 
