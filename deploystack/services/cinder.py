@@ -12,7 +12,7 @@ from ..utils.apt.apt import apt_install
 from ..utils.config.parser import get
 from ..utils.config.setter import set_conf_option
 from ..utils.core import colors
-from ..utils.core.system_utils import service_exists, is_debian, is_package_installed, get_physical_disk, get_vg_physical_disks, nc_wait
+from ..utils.core.system_utils import service_exists, is_service_active, is_debian, is_package_installed, get_physical_disk, get_vg_physical_disks, nc_wait
 from ..utils.lvm.loopback import write_loopback_lvm_service, setup_loopback_service
 
 from ..utils.lvm import configure_lvm_storage
@@ -573,6 +573,11 @@ def finalize(config):
 
     if "lvm" in enabled_backends:
         cinder_services.append("tgt")
+
+        if not is_service_active("iscsid.service"):
+            print()
+            run_command(["systemctl", "enable", "--now", "iscsid"], message="Enabling and starting ISCSI Daemon ...")
+            print()
 
     if install_cinder_backup:
         cinder_services.append("cinder-backup")
