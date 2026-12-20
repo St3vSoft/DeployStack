@@ -29,9 +29,9 @@ Enable ifupdown at system startup:
 sudo systemctl enable networking
 ```
 
-**2.** Disable NetworkManager and related services
+**2.** Disable `NetworkManager` and related services
 
-Before proceeding, make sure that NetworkManager and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
+Before proceeding, make sure that `NetworkManager` and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
 
 ```bash
 
