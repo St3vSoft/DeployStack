@@ -23,17 +23,41 @@ sudo apt remove --purge netplan.io -y
 # Install ifupdown
 sudo apt install ifupdown -y
 ```
-
-Enable `ifupdown` at system startup:
+Enable ifupdown at system startup:
 
 ```bash
 sudo systemctl enable networking
 ```
 
-At this point, `ifupdown` is ready to configure the main network.
+**2.** Disable NetworkManager and related services
 
-> [!NOTE]
-> **Why?** Netplan is not suitable for the networking model used by OpenStack Neutron. DeployStack uses `ifupdown` for OVS bridge configuration, as Netplan may interfere with it.
+Before proceeding, make sure that NetworkManager and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
+
+```bash
+
+# Stop and disable NetworkManager
+sudo systemctl disable --now NetworkManager.service
+
+# Disable related NetworkManager services, if present
+sudo systemctl disable --now NetworkManager-wait-online.service
+sudo systemctl disable --now NetworkManager-dispatcher.service
+sudo systemctl disable --now systemd-resolved.service
+```
+
+Verify that `NetworkManager` is no longer running:
+
+```bash
+systemctl is-active NetworkManager
+```
+
+The expected output is inactive.
+
+> [!IMPORTANT]
+>
+> - Network interfaces must be managed exclusively through ifupdown.
+> - Make sure networking.service remains enabled.
+> - Do not disable systemd-networkd if it is required by your distribution or another network configuration component.
+> - If connected remotely via SSH, ensure that the ifupdown configuration is ready before disabling `NetworkManager` to avoid losing network connectivity.
 
 ---
 
@@ -52,31 +76,6 @@ iface <interface-name> inet static
     gateway <your-gateway>
     dns-nameservers <dns-servers> # Example: 8.8.8.8 1.1.1.1
 ```
-
-#### ⚠️ Some Warnings
-
-> [!WARNING]
-> - This configuration assumes Ethernet interfaces. For other types of interfaces, adapt the configuration to match your environment.
->
-> - To have `ifupdown` read and configure interfaces from the `/etc/network/interfaces.d/` directory, include the following line in your main `/etc/network/interfaces`  file:
-> ```text
-> source /etc/network/interfaces.d/*
-> ```
-> This ensures that all configuration files in `/etc/network/interfaces.d/` are applied at startup.
-
-> [!WARNING]
-> **Slow boot with `auto`:** on some systems, declaring the interface with `auto` makes the `networking` service very slow at startup, because it waits for the interface to come up (e.g. waiting for link or DHCP) before continuing the boot process. If you notice this, use `allow-hotplug` instead of `auto` for that interface:
->
-> ```text
-> # Instead of:
-> auto <interface-name>
->
-> # Use:
-> allow-hotplug <interface-name>
-> ```
->
-> With `allow-hotplug`, the interface is configured as soon as the kernel detects it, without blocking the boot. Keep `auto lo` for the loopback interface.
-
 ---
 
 ### 3. Restarting `ifupdown`
