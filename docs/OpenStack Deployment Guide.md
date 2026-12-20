@@ -31,7 +31,7 @@ sudo systemctl enable networking
 
 **2.** Disable `NetworkManager` and related services
 
-Before proceeding, make sure that `NetworkManager` and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
+Before proceeding, make sure that `NetworkManager and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
 
 ```bash
 
@@ -230,10 +230,11 @@ We recommend consulting this section to review certain deployment warnings befor
 
 #### Gateway MAC handling in virtualized environments
 
-When OpenStack is deployed on certain hypervisors, instances may fail to reach external networks even though the host itself has working Internet access.
+When OpenStack is deployed inside a virtual machine, instances may fail to reach external networks even though the host VM itself has working Internet access.
 
-The root cause is typically at Layer 2. Neutron routers use their own MAC addresses on the external network, distinct from the MAC of the virtual NIC exposed to the host VM. Some hypervisors (notably VirtualBox, especially with bridged adapters or Wi-Fi uplinks) filter or drop frames whose MAC addresses do not match the virtual adapter. As a result, the router's ARP requests for the external gateway, or the gateway's replies, are not delivered. The router cannot resolve the gateway MAC, and outbound traffic is dropped.
+The root cause is typically related to Layer 2 (Ethernet) filtering performed by the underlying hypervisor. Neutron routers use their own MAC addresses on the external network, which differ from the MAC address assigned to the virtual NIC of the VM hosting OpenStack. Some hypervisors, particularly VirtualBox when using bridged adapters or Wi-Fi uplinks, may filter or drop Ethernet frames whose source MAC address differs from the virtual adapter's MAC address.
 
+As a result, ARP requests sent by Neutron routers to resolve the external gateway's MAC address, or the corresponding ARP replies, may not be delivered. The router cannot resolve the gateway MAC address, preventing instances from reaching external networks.
 
 DeployStack automatically applies the corresponding correction based on the configured Neutron networking driver:
 
@@ -244,11 +245,13 @@ This procedure is performed automatically during deployment and does not require
 
 **Hypervisor compatibility observations:**
 
-- **VirtualBox:** Gateway MAC handling issues have been observed in tested deployments. The additional configuration implemented by DeployStack addresses these connectivity problems.
+- **VirtualBox:** Gateway MAC handling issues have been observed in tested deployments. The additional configuration implemented by DeployStack addresses these connectivity problems. Depending on the network adapter and bridging configuration, it may also be necessary to enable `Allow All` under **Settings → Network → Advanced → Promiscuous Mode**.
 - **VMware Workstation Pro:** No equivalent gateway MAC handling issues have been observed in tested deployments. No additional manual configuration has been necessary.
 
 > [!NOTE]
 > These observations are based on tested environments and may vary depending on hypervisor versions, virtual network adapter configuration, and network topology. The additional gateway MAC correction is not necessarily required in every virtualized or physical environment.
+>
+> In particular, VirtualBox Wi-Fi bridging may have additional MAC filtering limitations that cannot always be resolved by enabling Promiscuous Mode.
 
 > [!TIP]
 > If instances cannot access external networks, verify gateway reachability, ARP/neighbor entries, Neutron SNAT rules, and connectivity from the Neutron router namespace before attempting manual network modifications.
