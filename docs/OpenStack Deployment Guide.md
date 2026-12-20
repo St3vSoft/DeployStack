@@ -75,6 +75,15 @@ iface <interface-name> inet static
     gateway <your-gateway>
     dns-nameservers <dns-servers> # Example: 8.8.8.8 1.1.1.1
 ```
+
+
+> [!WARNING]
+> To ensure that `ifupdown` reads and configures network interfaces defined in `/etc/network/interfaces.d/`, make sure the following line is present in the main `/etc/network/interfaces` file:
+> ```bash
+> source /etc/network/interfaces.d/*
+> ```
+> Without this directive, interface configuration files stored in `/etc/network/interfaces.d/` may not be loaded automatically.
+
 ---
 
 ### 3. Restarting `ifupdown`
