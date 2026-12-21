@@ -7,6 +7,7 @@ from .parser import MainArgumentParser
 from ..utils.core import colors
 
 from ..cmds.deploy.main import init_parser as build_deploy_subparser
+from ..cmds.validate import init_parser as build_validate_subparser
 from ..cmds.launch.main import init_parser as build_launch_subparser
 from ..cmds.generate_config import init_parser as build_generate_config_subparser
 
@@ -45,6 +46,14 @@ def build_generate_config_parser(main_subparsers: argparse._SubParsersAction) ->
     build_generate_config_subparser(generate_config_parser)
 
     return generate_config_parser
+
+def build_validate_parser(main_subparsers: argparse._SubParsersAction) -> MainArgumentParser:
+
+    validate_parser = main_subparsers.add_parser("validate", help="Validate a YAML configuration file")
+
+    build_validate_subparser(validate_parser)
+
+    return validate_parser
 
 def build_images_parser(main_subparsers: argparse._SubParsersAction) -> MainArgumentParser:
 

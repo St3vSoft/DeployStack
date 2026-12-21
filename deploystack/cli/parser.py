@@ -31,6 +31,7 @@ class MainArgumentParser(argparse.ArgumentParser):
 
         commands = (
             "deploy",
+            "validate",
             "launch",
             "generate-config",
             "image",
@@ -44,13 +45,15 @@ class MainArgumentParser(argparse.ArgumentParser):
 
         command = argv[0]
 
-        if command == "image" and len(argv) > 1:
+        if command == "validate" and len(argv) == 1:
+                self.print_help_error(message, ("validate",))
+                return
+        elif command == "image" and len(argv) > 1:
             image_subcommand = argv[1]
 
             if image_subcommand in ("upload", "remove"):
                 self.print_help_error(message, ("image", image_subcommand),)
                 return
-
         elif command == "volume" and len(argv) > 1:
             volume_subcommand = argv[1]
 

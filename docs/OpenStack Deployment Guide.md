@@ -53,7 +53,7 @@ The expected output is inactive.
 
 > [!IMPORTANT]
 >
-> - Network interfaces must be managed exclusively through ifupdown.
+> - Network interfaces must be managed exclusively through `ifupdown`.
 > - Make sure `networking.service` remains enabled.
 > - Do not disable `systemd-networkd` if it is required by your distribution or another network configuration component.
 > - If connected remotely via SSH, ensure that the `ifupdown` configuration is ready before disabling `NetworkManager` to avoid losing network connectivity.
