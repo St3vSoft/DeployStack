@@ -26,7 +26,7 @@ from ..network_utils.networks import create_custom_networks
 from ..network_utils.bridges import clean_custom_bridges, add_custom_bridges, bring_up_custom_bridges_ifaces, append_custom_bridges_ifaces_config
 from ..network_utils.routers import create_custom_network_router
 
-from ..network_utils.fix_gateways import fix_gateways
+from ..network_utils.fix_gateway import fix_gateways
 
 overlay_types = {"vxlan", "geneve"}
 

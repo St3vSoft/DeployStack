@@ -547,10 +547,8 @@ def conf_cinder(config):
 
     set_conf_option(cinder_conf, "os_brick", "lock_path", "/var/lib/cinder/os-brick")
 
-    db_migration_cmd = [
-        "sudo", "-u", "cinder",
-        "cinder-manage", "db", "sync"
-        ]
+    db_migration_cmd = [ "sudo", "-u", "cinder",
+        "cinder-manage", "db", "sync"]
 
     if not run_command(db_migration_cmd, "Running Cinder DB Migrations...") : return False
     
@@ -568,8 +566,7 @@ def finalize(config):
     cinder_services = [
         "cinder-scheduler",
         "cinder-volume", 
-        "apache2", 
-    ]
+        "apache2", ]
 
     if "lvm" in enabled_backends:
         cinder_services.append("tgt")
@@ -620,7 +617,8 @@ def create_volume_types(config, env):
             needs_backend_config = (volume_type.get("properties", {}).get("volume_backend_name") != backend_name)
 
         if needs_backend_config:
-            if not run_command(["openstack", "volume", "type", "set", volume_type_name, "--property", f"volume_backend_name={backend_name}"], f"Configuring backend '{backend_name}' for volume type '{volume_type_name}'...", env=env) : return False
+            if not run_command(["openstack", "volume", "type", "set", volume_type_name, 
+                                "--property", f"volume_backend_name={backend_name}"], f"Configuring backend '{backend_name}' for volume type '{volume_type_name}'...", env=env) : return False
 
         return True
 

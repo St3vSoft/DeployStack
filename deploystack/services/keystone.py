@@ -201,7 +201,6 @@ def create_services_users(config, env):
     if assignments is False: return False
 
     existing = {(a["User"], a["Project"], a["Role"]) for a in assignments}
-
     user_cmds = [["openstack", "user", "create", "--domain", "default", "--password", service_password, user, "--or-show"] for user in services_users]
 
     role_cmds = []

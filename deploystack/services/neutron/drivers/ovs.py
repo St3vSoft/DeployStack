@@ -22,7 +22,7 @@ from ..network_utils.networks import create_custom_networks
 from ..network_utils.bridges import clean_custom_bridges, add_custom_bridges, bring_up_custom_bridges_ifaces, append_custom_bridges_ifaces_config
 from ..network_utils.routers import create_custom_network_router
 
-from ..network_utils.fix_gateways import fix_gateways
+from ..network_utils.fix_gateway import fix_gateways
 
 from ..network_utils.tenant import get_tenant_types, build_type_drivers, build_network_vlan_ranges, build_bridge_mappings, create_tenant_networks, get_tenant_networks
 

@@ -69,8 +69,7 @@ def create_custom_networks(
                 "openstack", "network", "create",
                 "--share",
                 "--provider-physical-network", physnet_name,
-                "--provider-network-type", "flat"
-            ]
+                "--provider-network-type", "flat"]
 
         elif net_type == "vlan":
             if not vlan_range:
