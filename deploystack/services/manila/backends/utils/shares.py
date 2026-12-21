@@ -235,7 +235,7 @@ def create_shares(shares, env, dhss=False):
                 print(f"{colors.YELLOW}Access rule {access} already exists, skipping.{colors.RESET}")
                 continue
 
-            if not os_run(["openstack", "share", "access", "create", "--access-level", level, share_id, rule_type, access], f"Adding access rule {access} to '{name}'...", env=env):
+            if not os_run(["openstack", "share", "access", "create", "--access-level", level, share_id, rule_type, access], f"Adding access rule {access} to '{name}' share ... ", env=env):
                 return False
 
             for _ in range(10):
