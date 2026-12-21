@@ -7,6 +7,7 @@ Welcome to the **DeployStack** wiki. This page documents all available CLI comma
 ## Table of Contents
 
 - [deploy](#deploy)
+- [validate]
 - [generate-config](#generate-config)
 - [launch](#launch)
 - [image upload](#image-upload)
@@ -137,24 +138,42 @@ deploystack deploy --allinone --install-manila yes --manila-backend generic --ma
 
 ---
 
-## `generate-config`
+## `validate`
 
-Generates an empty template configuration file that must be filled in manually before deployment.
+Validates a YAML configuration file without starting or modifying a deployment.
 
 **Syntax:**
 
 ```bash
-deploystack generate-config FILE_PATH
+deploystack validate FILE_PATH
 ```
 
-### Example
+Alternatively, you can specify the configuration file using `-c` or `--config-file`:
 
 ```bash
-deploystack generate-config ~/openstack-config.yaml
+deploystack validate --config-file FILE_PATH
 ```
 
-> [!NOTE]
-> `deploy --allinone --generate-only` creates a **pre-compiled** configuration file for the current system, while `generate-config` creates an **empty** file that you must compile manually.
+Examples
+
+```bash
+deploystack validate ~/openstack-config.yaml
+```
+
+```bash
+deploystack validate -c ~/openstack-config.yaml
+```
+
+**Behavior**
+
+- Checks whether the specified configuration file exists.
+- Parses the YAML configuration file.
+- Resolves configuration variables.
+- Validates the configuration against the expected schema.
+- Reports whether the configuration contains errors.
+
+> [!NOTE] 
+> validate only checks the configuration file. It does not execute, start, or modify a deployment.
 
 ---
 
