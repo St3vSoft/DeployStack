@@ -31,7 +31,7 @@ sudo systemctl enable networking
 
 **2.** Disable `NetworkManager` and related services
 
-Before proceeding, make sure that `NetworkManager and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
+Before proceeding, make sure that `NetworkManager` and all its related services are disabled to prevent conflicts with ifupdown during the OpenStack deployment.
 
 ```bash
 # Stop and disable NetworkManager
@@ -56,7 +56,7 @@ The expected output is inactive.
 > - Network interfaces must be managed exclusively through ifupdown.
 > - Make sure `networking.service` remains enabled.
 > - Do not disable `systemd-networkd` if it is required by your distribution or another network configuration component.
-> - If connected remotely via SSH, ensure that the ifupdown configuration is ready before disabling `NetworkManager` to avoid losing network connectivity.
+> - If connected remotely via SSH, ensure that the `ifupdown` configuration is ready before disabling `NetworkManager` to avoid losing network connectivity.
 ---
 
 ### 2. Configuring the interfaces with `ifupdown`
