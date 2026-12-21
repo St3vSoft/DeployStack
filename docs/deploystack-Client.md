@@ -7,7 +7,7 @@ Welcome to the **DeployStack** wiki. This page documents all available CLI comma
 ## Table of Contents
 
 - [deploy](#deploy)
-- [validate]
+- [validate](#validate)
 - [generate-config](#generate-config)
 - [launch](#launch)
 - [image upload](#image-upload)
