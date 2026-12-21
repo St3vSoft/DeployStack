@@ -36,4 +36,4 @@ def validate_config(parser, args) -> None:
     if validate_all(config):
         print(f"{colors.GREEN}The file '{config_path}' contains no errors{colors.RESET}")
     else:
-        print(f"\n{colors.RED}The file '{config_path}' contains errors that need to be corrected.{colors.RESET}")
+        print(f"\n{colors.YELLOW}The file '{config_path}' contains errors that need to be corrected.{colors.RESET}")
