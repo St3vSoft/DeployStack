@@ -75,10 +75,6 @@ def create_services_databases(config):
     
     mariadb_binary = shutil.which("mariadb") or shutil.which("mysql")
 
-    if not mariadb_binary:
-        print(f"{colors.RED}ERROR: MariaDB/MySQL client not found. Install mariadb-client.{colors.RESET}")
-        return False
-
     databases = ["keystone", "glance", "placement", "nova_api", "nova_cell0", "nova", "neutron"]
     
     if install_cinder:
