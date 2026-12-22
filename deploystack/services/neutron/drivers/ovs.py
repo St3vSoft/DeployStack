@@ -399,7 +399,7 @@ def create_ovs_networks(config, env):
     if public_network is None:
         public_network = next((n for n in provider_networks if n.get("name") == "public"), None)
 
-    create_ovs_bridges = get(config, "neutron.ovs.CREATE_BRIDGES", "no") == "yes" 
+    create_ovs_bridges = parse_bool(get(config, "neutron.ovs.CREATE_BRIDGES", False))
 
     tenant_types = get_tenant_types(config)
 
@@ -490,7 +490,8 @@ def create_ovs_networks(config, env):
             if not add_rules_to_default_sg(rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, sg_id=sg_id, rules=rules, env=env): return False
 
 
-    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
+    if get_hypervisor() == "virtualbox" \
+        or get_hypervisor() == "kvm" and create_ovs_bridges:
         print()
         if not fix_gateways(config) : return False
 

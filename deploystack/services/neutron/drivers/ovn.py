@@ -474,7 +474,7 @@ def create_ovn_networks(config, env):
     if public_network is None:
         public_network = next((n for n in provider_networks if n.get("name") == "public"), None)
 
-    create_ovn_bridges = get(config, "neutron.ovn.CREATE_BRIDGES", "no") == "yes"
+    create_ovn_bridges = parse_bool(get(config, "neutron.ovn.CREATE_BRIDGES", False))
 
     dns_args = []
     for dns in public_subnet_dns_servers:
@@ -568,7 +568,8 @@ def create_ovn_networks(config, env):
 
             if not add_rules_to_default_sg(sg_id=sg_id, rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, rules=rules, env=env): return False
 
-    if get_hypervisor() == "virtualbox" or get_hypervisor() == "kvm":
+    if get_hypervisor() == "virtualbox" \
+        or get_hypervisor() == "kvm" and create_ovn_bridges:
         print()
         if not fix_gateways(config) : return False
         print()
