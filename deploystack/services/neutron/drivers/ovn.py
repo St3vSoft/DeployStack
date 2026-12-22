@@ -568,8 +568,7 @@ def create_ovn_networks(config, env):
 
             if not add_rules_to_default_sg(sg_id=sg_id, rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, rules=rules, env=env): return False
 
-    if get_hypervisor() == "virtualbox" \
-        or get_hypervisor() == "kvm" and create_ovn_bridges:
+    if get_hypervisor() in ("virtualbox", "kvm") and create_ovn_bridges:
         print()
         if not fix_gateways(config) : return False
         print()

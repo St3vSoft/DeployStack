@@ -141,11 +141,9 @@ def _write_loopback_config(config):
     resources = []
 
     if install_cinder:
-
         enabled_backends = get(config, "cinder.ENABLED_BACKENDS", []) or []
 
-        for backend in enabled_backends:
-            
+        for backend in enabled_backends:     
             vg = get(config, f"cinder.backends.{backend}.storage.VOLUME_GROUP")
 
             lvm_image_path = get(config, f"cinder.backends.{backend}.storage.loopback.CINDER_VOLUME_LVM_IMAGE_FILE_PATH",)
@@ -153,11 +151,8 @@ def _write_loopback_config(config):
 
             if physical_volume:
                 continue
-
             resources.append((f"cinder.{backend}", lvm_image_path, vg, f"/var/lib/deploystack/{backend}_loop_dev"))
-
     if install_manila and is_lvm_manila_backend_enabled:
-
         vg = get(config, "manila.backends.lvm.storage.SHARE_VOLUME_GROUP")
 
         lvm_image_path = get(config, "manila.backends.lvm.storage.loopback.MANILA_LVM_IMAGE_FILE_PATH")
@@ -177,7 +172,6 @@ def _write_loopback_config(config):
     set_conf_option(deploystack_loopback_conf_file, "lvm", "config", toml_string("/etc/lvm/lvm.conf"))
 
     for resource, image_path, vg, state_file in resources:
-
         set_conf_option(deploystack_loopback_conf_file, resource, "image", toml_string(image_path))
         set_conf_option(deploystack_loopback_conf_file, resource, "vg", toml_string(vg))
         set_conf_option(deploystack_loopback_conf_file, resource, "state_file", toml_string(state_file))
@@ -201,8 +195,7 @@ def install_pkgs(config):
 
         enabled_backends = get(config, f"cinder.ENABLED_BACKENDS", []) or []
 
-        for backend in enabled_backends:
-            
+        for backend in enabled_backends:   
             cinder_pv = get(config, f"cinder.backends.{backend}.storage.PHYSICAL_VOLUME")
             cinder_loop_dev = get(config, f"cinder.backends.{backend}.storage.loopback.CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH")
 

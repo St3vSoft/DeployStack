@@ -490,10 +490,10 @@ def create_ovs_networks(config, env):
             if not add_rules_to_default_sg(rules_dict=services_rules, ip_prefix=services_rules_remote_ip_prefix, sg_id=sg_id, rules=rules, env=env): return False
 
 
-    if get_hypervisor() == "virtualbox" \
-        or get_hypervisor() == "kvm" and create_ovs_bridges:
+    if get_hypervisor() in ("virtualbox", "kvm") and create_ovs_bridges:
         print()
-        if not fix_gateways(config) : return False
+        if not fix_gateways(config):
+            return False
 
     return True
 
