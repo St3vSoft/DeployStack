@@ -148,7 +148,7 @@ deploystack deploy --config-file openstack-config-xxxx.yaml
 deploystack generate-config ~/openstack-config.yaml
 ```
 
-**Step 2 — Edit the configuration file manually.** Refer to the [Configuration File Reference](Configuration-File) for all parameters.
+**Step 2 — Edit the configuration file manually.** Refer to the [Configuration File Reference](https://st3vsoft.github.io/DeployStack/docs/Configuration%20File/) for all parameters.
 
 **Step 3 — Start the deployment:**
 
