@@ -206,9 +206,8 @@ def conf_cinder_backup(config):
     
     enabled_cinder_backends = get(config, "cinder.ENABLED_BACKENDS", []) or []
 
-    if backup_compression_algorithm == "zstd":
-
-        if not is_package_installed("python3-zstd"):
+    if backup_compression_algorithm == "zstd" \
+        and not is_package_installed("python3-zstd"):
             print()
             
             if not apt_install(["python3-zstd"], "Installing Python3 zstd Package...") : return False

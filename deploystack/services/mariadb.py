@@ -107,12 +107,8 @@ def create_services_databases(config):
     for db, usernames in users.items():
         for user in usernames:
             for host in ["localhost", "%", ip_address]:
-                sql_commands.append(
-                    f"CREATE USER IF NOT EXISTS '{user}'@'{host}' IDENTIFIED BY '{db_password}';"
-                )
-                sql_commands.append(
-                    f"GRANT ALL PRIVILEGES ON {db}.* TO '{user}'@'{host}';"
-                )
+                sql_commands.append(f"CREATE USER IF NOT EXISTS '{user}'@'{host}' IDENTIFIED BY '{db_password}';")
+                sql_commands.append(f"GRANT ALL PRIVILEGES ON {db}.* TO '{user}'@'{host}';")
 
     sql_commands.append("FLUSH PRIVILEGES;")
 
