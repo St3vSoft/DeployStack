@@ -62,7 +62,7 @@ def build_images_parser(main_subparsers: argparse._SubParsersAction) -> MainArgu
 
     build_image_upload_subparser(image_subparsers)
 
-    return image_subparsers
+    return image_parser
 
 def build_volumes_parser(main_subparsers: argparse._SubParsersAction) -> MainArgumentParser:
 
@@ -71,7 +71,7 @@ def build_volumes_parser(main_subparsers: argparse._SubParsersAction) -> MainArg
 
     build_volume_subparser(volume_subparsers)
 
-    return volume_subparsers
+    return volume_parser
 
 def build_main_parser() -> tuple[MainArgumentParser, Any]:
 
