@@ -54,8 +54,7 @@ def conf_glance(config):
     set_conf_option(glance_conf, "glance_store", "default_store", "file")
     set_conf_option(glance_conf, "glance_store", "filesystem_store_datadir", "/var/lib/glance/images/")
 
-    db_migration_cmd = [
-        "sudo", "-u", "glance",
+    db_migration_cmd = [ "sudo", "-u", "glance",
         "glance-manage", "db_sync"
     ]
     
