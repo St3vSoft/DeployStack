@@ -17,6 +17,7 @@ from ..cmds.volumes import init_parser as build_volume_subparser
 
 cmds = (
     "deploy",
+    "validate",
     "launch",
     "generate-config",
     "image",
