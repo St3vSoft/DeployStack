@@ -250,6 +250,7 @@ def finalize(config):
 def run_setup_horizon(config):
     
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA", False))
+    install_manila_horizon_plugin = parse_bool(get(config, "manila.INSTALL_DASHBOARD", False))
 
     _write_resolv_conf(config)
 
@@ -260,7 +261,8 @@ def run_setup_horizon(config):
         return False
     
     if install_manila:
-        if not setup_manila_horizon(config): return False
+        if install_manila_horizon_plugin:
+            if not setup_manila_horizon(config): return False
 
     if not finalize(config):
         return False

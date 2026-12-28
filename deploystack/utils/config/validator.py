@@ -33,6 +33,15 @@ OPENSTACK_RESERVED_PORTS = {
 def _err(msg) -> None:
     print(f"{colors.RED}Error: {msg}{colors.RESET}")
 
+def validate_bool(config, field: str) -> bool:
+    value = get(config, field, False)
+    try:
+        parse_bool(value)
+        return True
+    except ValueError:
+        _err(f"'{value}' must be a boolean value (True or False)")
+        return False
+
 # --- Passwords ---
 def validate_passwords(config) -> bool:
     ok = True
@@ -929,13 +938,7 @@ def validate_cinder(config) -> bool:
         driver = str(driver).strip().lower()
 
         if driver not in allowed_backends:
-            print(
-                f"{colors.RED}"
-                f"Error: Unsupported Cinder driver '{driver}' "
-                f"for backend '{backend}'. "
-                f"Allowed drivers: lvm, nfs"
-                f"{colors.RESET}"
-            )
+            print(f"{colors.RED}Error: Unsupported Cinder driver '{driver}' for backend '{backend}'. Allowed drivers: lvm, nfs{colors.RESET}")
             ok = False
             continue
 
@@ -943,15 +946,9 @@ def validate_cinder(config) -> bool:
         # Common backend fields
         # -----------------------------------------------------
 
-        backend_name = get(
-            config,
-            f"{backend_prefix}.BACKEND_NAME"
-        )
+        backend_name = get(config, f"{backend_prefix}.BACKEND_NAME")
 
-        volume_type_name = get(
-            config,
-            f"{backend_prefix}.VOLUME_TYPE_NAME"
-        )
+        volume_type_name = get(config, f"{backend_prefix}.VOLUME_TYPE_NAME")
 
         if not backend_name:
             print(
@@ -1005,13 +1002,7 @@ def validate_cinder(config) -> bool:
             # Physical volume / loopback
             # -------------------------------------------------
 
-            physical_volume = (
-                get(
-                    config,
-                    f"{backend_prefix}.storage.PHYSICAL_VOLUME"
-                )
-                or ""
-            ).strip()
+            physical_volume = (get(config, f"{backend_prefix}.storage.PHYSICAL_VOLUME") or "").strip()
 
             if physical_volume:
 
@@ -1505,7 +1496,10 @@ def validate_manila(config) -> bool:
     share_types = get(config, "manila.share_types") or []
     shares = get(config, "manila.shares") or []
 
-    create_shares = (get(config, "manila.CREATE_SHARES") or "").lower()
+    create_shares = get(config, "manila.CREATE_SHARES")
+
+    if not validate_bool(config, field="manila.INSTALL_DASHBOARD"):
+        ok = False
 
     OPENSTACK_RESERVED_PORTS.add(8786)
 
@@ -1521,8 +1515,7 @@ def validate_manila(config) -> bool:
         print(f"{colors.RED}Error: manila section is missing{colors.RESET}")
         return False
 
-    if create_shares not in ("yes", "no"):
-        print(f"{colors.RED}Error: 'manila.share_types' must be 'yes' or 'no' (got '{create_shares}'){colors.RESET}")
+    if not validate_bool(config, field="manila.CREATE_SHARES"):
         ok = False
 
     if not enabled_backend:
@@ -1545,11 +1538,6 @@ def validate_manila(config) -> bool:
         print(f"{colors.RED}Error: manila.backend '{enabled_backend}' "
         f"is not a valid backend{colors.RESET}"
     )
-        ok = False
-
-    if str(create_shares).lower() not in ("yes", "no", "true", "false"):
-        print(f"{colors.RED}Error: invalid manila.CREATE_SHARES "
-        f"must be yes/no{colors.RESET}")
         ok = False
 
     for protocol in share_protocols:
@@ -1754,7 +1742,7 @@ def validate_manila(config) -> bool:
         generic_service_flavor_vcpus = (get(config, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.VCPUS") or "")
         generic_service_flavor_disk = (get(config, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.DISK") or "")
 
-        connect_share_driver_to_tenant_network = (get(config, "manila.backends.generic.CONNECT_SHARE_SERVER_TO_TENANT_NETWORK") or "")
+        
         provider_networks = get(config, "neutron.provider_networks") or []
 
         service_networks = get(config, "manila.backends.generic.service_networks") or []
@@ -1784,8 +1772,7 @@ def validate_manila(config) -> bool:
             print(f"{colors.RED}Error: Manila Generic backend requires Cinder service to be enabled{colors.RESET}")
             return False
 
-        if connect_share_driver_to_tenant_network not in ("yes", "no"):
-            print(f"{colors.RED}Error: 'manila.backends.generic.CONNECT_SHARE_SERVER_TO_TENANT_NETWORK' must be 'yes' or 'no' (got '{connect_share_driver_to_tenant_network}'){colors.RESET}")
+        if not validate_bool(config, field="manila.backends.generic.CONNECT_SHARE_SERVER_TO_TENANT_NETWORK"):
             ok = False
 
         if not isinstance(service_networks, list):
@@ -1969,9 +1956,7 @@ def validate_manila(config) -> bool:
 
                 for key, value in spec.items():
                     if key not in valid_extra_specs:
-                        print(f"{colors.RED}Error: invalid extra_spec '{key}' "
-                            f"in share_type '{name}'. "
-                            f"Allowed values: {list(valid_extra_specs)}{colors.RESET}")
+                        print(f"{colors.RED}Error: invalid extra_spec '{key}' in share_type '{name}'. Allowed values: {list(valid_extra_specs)}{colors.RESET}")
                         ok = False
 
                     if str(value).lower() not in ("yes", "no", "true", "false"):
@@ -2050,18 +2035,15 @@ def validate_manila(config) -> bool:
             for net in tenant_network.get("networks", []):
                 if not isinstance(net, dict):
                     continue
-
                 cidr = net.get("subnet_cidr")
                 if not cidr:
                     continue
-
                 try:
                     ip_network(cidr, strict=True)
                     tenant_cidr_found = True
                     break
                 except ValueError:
                     invalid_cidrs.append(cidr)
-
             if not tenant_cidr_found:
                 print(f"{colors.RED}Error: No valid CIDR found in 'neutron.tenant_network.networks'. Invalid CIDRs: {invalid_cidrs}{colors.RESET}")
                 ok = False
@@ -2078,19 +2060,15 @@ def validate_manila(config) -> bool:
             for share in shares:
                 if not isinstance(share, dict):
                     continue
-
                 for rule in share.get("access_rules", []):
                     if not isinstance(rule, dict) or rule.get("type") != "ip":
                         continue
-
                     try:
                         access_network = ip_network(rule.get("access", ""), strict=True)
                     except ValueError:
                         continue
-
                     if export_ip and export_ip in access_network:
                         lvm_export_ip_found = True
-
                     if access_network in tenant_networks:
                         found_tenant_networks.add(access_network)
 
@@ -2107,7 +2085,6 @@ def validate_manila(config) -> bool:
                     f"{colors.RESET}"
                 )
                 ok = False
-
         for share in shares:
             if not isinstance(share, dict):
                 print(f"{colors.RED}Error: invalid shares entry '{share}'{colors.RESET}")

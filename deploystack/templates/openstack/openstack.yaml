@@ -262,6 +262,10 @@ manila:
   # lvm: exports shares directly from the storage node using LVM.
   BACKEND: ""
 
+  # Install the Horizon plugin (python3-manila-ui).
+  # Used only if INSTALL_HORIZON is "yes".
+  INSTALL_DASHBOARD: "yes"
+
   # Automatically create Manila shares defined in this configuration.
   # yes: create configured shares after backend setup.
   # no: only configure the Manila backend.
