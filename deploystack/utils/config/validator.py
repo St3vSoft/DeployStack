@@ -35,12 +35,15 @@ def _err(msg) -> None:
 
 def validate_bool(config, field: str) -> bool:
     value = get(config, field, False)
-    try:
-        parse_bool(value)
+
+    if isinstance(value, bool):
         return True
-    except ValueError:
-        _err(f"'{value}' must be a boolean value (True or False)")
-        return False
+
+    if isinstance(value, str) and value.lower() in ("true", "false"):
+        return True
+
+    _err(f"'{value}' must be a boolean value (True or False)")
+    return False
 
 # --- Passwords ---
 def validate_passwords(config) -> bool:
