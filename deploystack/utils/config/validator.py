@@ -42,7 +42,7 @@ def validate_bool(config, field: str) -> bool:
     if isinstance(value, str) and value.lower() in ("yes", "no", "true", "false"):
         return True
 
-    _err(f"'{value}' must be a boolean value (True or False)")
+    _err(f"'{value}' must be a boolean value (yes/no/True/False)")
     return False
 
 # --- Passwords ---
