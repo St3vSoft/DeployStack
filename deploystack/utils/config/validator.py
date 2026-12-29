@@ -35,13 +35,10 @@ def _err(msg) -> None:
 
 def validate_bool(config, field: str) -> bool:
     value = get(config, field, False)
-
     if isinstance(value, bool):
         return True
-
     if isinstance(value, str) and value.lower() in ("yes", "no", "true", "false"):
         return True
-
     _err(f"'{value}' must be a boolean value (yes/no/True/False)")
     return False
 
@@ -366,21 +363,17 @@ def validate_default_security_group(config) -> bool:
     return ok
 
 def parse_range(value, lo, hi, label):
-
     if not isinstance(value,str) or value.count(":") != 1:
         _err(f"{label} must be in the 'start:end' (got '{value}')")
         return None
-
     try:
         start, end = (int(x) for x in value.split(":"))
     except ValueError:
         _err(f"{label} must contain integers (got '{value}')")
         return None
-
     if not (lo <= start <= end <= hi):
         _err(f"{label} must satisfy {lo} <= start <= end <= {hi} (got '{value}')")
         return None
-
     return start, end
 
 def validate_tenant_networks(config, neutron_driver, tenant_types, defined_bridges) -> bool:
@@ -695,8 +688,7 @@ def validate_neutron(config) -> bool:
                 print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
                 ok = False
 
-        if ovs_create_bridges not in ("yes", "no"):
-            print(f"{colors.RED}Error: 'neutron.ovs.CREATE_BRIDGES' must be 'yes' or 'no' (got '{ovs_create_bridges}'){colors.RESET}")
+        if not validate_bool(config, field="neutron.ovs.CREATE_BRIDGES"):
             ok = False
 
         if public_bridge_interface_ovs and not interface_exists(public_bridge_interface_ovs):
@@ -854,8 +846,7 @@ def validate_cinder_backup(config) -> bool:
                 ok = False
 
         if use_external_share:
-            if use_external_share not in ("yes", "no", "true", "false"):
-                print(f"{colors.RED}Error: '{nfs_backup_fields[2]}' must be yes/no{colors.RESET}")
+            if not validate_bool(config, nfs_backup_fields[2]):
                 ok = False
 
     fields_to_validate_int = [
@@ -917,8 +908,7 @@ def validate_cinder(config) -> bool:
         print(f"{colors.RED}Error: 'cinder.DEFAULT_VOLUME_TYPE' is not set{colors.RESET}")
         ok = False
 
-    if enable_cinder_backup not in ("yes", "no"):
-        print(f"{colors.RED}Error: 'cinder.ENABLE_CINDER_BACKUP' must be 'yes' or 'no'{colors.RESET}")
+    if not validate_bool(config, field="cinder.ENABLE_CINDER_BACKUP"):
         ok = False
 
     # ---------------------------------------------------------
@@ -1074,39 +1064,22 @@ def validate_cinder(config) -> bool:
                     image_path_field
                 )
 
-                loop_path = (
-                    get(config, loop_path_field) or ""
-                ).strip().lower()
+                loop_path = (get(config, loop_path_field) or "").strip().lower()
+                image_size_raw = get(config, image_size_field)
 
-                image_size_raw = get(
-                    config,
-                    image_size_field
-                )
-
-                image_size = validate_positive_int(
-                    image_size_raw,
-                    image_size_field
-                )
+                image_size = validate_positive_int( image_size_raw, image_size_field)
 
                 if image_size is None:
                     ok = False
 
                 if image_path:
-
-                    if not is_valid_path(
-                        image_path,
-                        image_path_field
-                    ):
+                    if not is_valid_path(image_path, image_path_field):
                         ok = False
 
                     else:
-
-                        directory = (
-                            os.path.dirname(image_path) or "/"
-                        )
+                        directory = (os.path.dirname(image_path) or "/")
 
                         while not os.path.exists(directory):
-
                             parent = os.path.dirname(directory)
 
                             if parent == directory:
@@ -1116,17 +1089,13 @@ def validate_cinder(config) -> bool:
                             directory = parent
 
                         try:
-
                             _, _, free = shutil.disk_usage(
                                 directory
                             )
 
                             free_gb = free / (1024 ** 3)
 
-                            if (
-                                image_size is not None
-                                and image_size > free_gb
-                            ):
+                            if ( image_size is not None and image_size > free_gb):
                                 print(
                                     f"{colors.YELLOW}"
                                     f"Warning: the requested Cinder LVM "
@@ -1140,7 +1109,6 @@ def validate_cinder(config) -> bool:
                                 )
 
                         except FileNotFoundError:
-
                             print(
                                 f"{colors.RED}"
                                 f"Error: cannot determine disk usage "
@@ -1171,34 +1139,19 @@ def validate_cinder(config) -> bool:
             # iSCSI target IP
             # -------------------------------------------------
 
-            target_ip = (
-                get(
-                    config,
-                    f"{backend_prefix}.TARGET_IP_ADDRESS"
-                )
-                or ""
-            )
+            target_ip = (get(config, f"{backend_prefix}.TARGET_IP_ADDRESS") or "")
 
             if isinstance(target_ip, dict):
                 pass
 
-            elif (
-                isinstance(target_ip, str)
-                and "{network.HOST_IP}" in target_ip
-            ):
-
+            elif (isinstance(target_ip, str) and "{network.HOST_IP}" in target_ip):
                 pass
 
             elif target_ip:
-
-                if not validate_ip(
-                    target_ip,
-                    f"{backend_prefix}.TARGET_IP_ADDRESS"
-                ):
+                if not validate_ip(target_ip, f"{backend_prefix}.TARGET_IP_ADDRESS"):
                     ok = False
 
             else:
-
                 print(
                     f"{colors.RED}"
                     f"Error: '{backend_prefix}.TARGET_IP_ADDRESS' "
@@ -1212,19 +1165,9 @@ def validate_cinder(config) -> bool:
             # Volume clearing
             # -------------------------------------------------
 
-            volume_clear = (
-                get(
-                    config,
-                    f"{backend_prefix}.VOLUME_CLEAR"
-                )
-                or ""
-            ).lower()
+            volume_clear = (get(config, f"{backend_prefix}.VOLUME_CLEAR") or "").lower()
 
-            if volume_clear not in (
-                "zero",
-                "shred",
-                "none",
-            ):
+            if volume_clear not in ("zero", "shred", "none"):
                 print(
                     f"{colors.RED}"
                     f"Error: Invalid value for "
@@ -1343,22 +1286,8 @@ def validate_cinder(config) -> bool:
 
             if use_external_share:
 
-                use_external_share = str(
-                    use_external_share
-                ).lower()
-
-                if use_external_share not in (
-                    "yes",
-                    "no",
-                    "true",
-                    "false",
-                ):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{backend_prefix}.USE_EXTERNAL_SHARE' "
-                        f"must be yes/no"
-                        f"{colors.RESET}"
-                    )
+                use_external_share = str(use_external_share).lower()
+                if not validate_bool(config, field=f"{backend_prefix}.USE_EXTERNAL_SHARE"):
                     ok = False
 
             ratios_fields = [
@@ -1378,48 +1307,20 @@ def validate_cinder(config) -> bool:
                     continue
 
                 try:
-
                     float_val = float(ratio)
 
                     if not 0 <= float_val <= 1:
-                        print(
-                            f"{colors.RED}"
-                            f"Error: '{ratio_field}' must be "
-                            f"between 0 and 1, found: {ratio}"
-                            f"{colors.RESET}"
-                        )
+                        _err(f"{ratio_field}' must be between 0 and 1, found: {ratio}")
                         ok = False
 
                 except (TypeError, ValueError):
-
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{ratio_field}' must be "
-                        f"a decimal number, found: {ratio}"
-                        f"{colors.RESET}"
-                    )
+                    _err(f"{ratio_field}' must be a decimal number, found: {ratio}")
                     ok = False
 
             if enabled_snapshots:
-
-                enabled_snapshots = str(
-                    enabled_snapshots
-                ).lower()
-
-                if enabled_snapshots not in (
-                    "yes",
-                    "no",
-                    "true",
-                    "false",
-                ):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{backend_prefix}.ENABLE_SNAPSHOTS' "
-                        f"must be yes/no"
-                        f"{colors.RESET}"
-                    )
+                enabled_snapshots = str(enabled_snapshots).lower()
+                if not validate_bool(config, field=f"{backend_prefix}.ENABLE_SNAPSHOTS"):
                     ok = False
-
       
     # ---------------------------------------------------------
     # Cross-backend validation
@@ -1561,10 +1462,7 @@ def validate_manila(config) -> bool:
             helper_name = (helper_config or {}).get("name")
 
             if not helper_name:
-                print(
-                    f"{colors.RED}Error: manila.SHARE_HELPERS.{helper_type}.name "
-                    f"is missing{colors.RESET}"
-                )
+                print(f"{colors.RED}Error: manila.SHARE_HELPERS.{helper_type}.name is missing{colors.RESET}")
                 ok = False
                 continue
 
@@ -2270,7 +2168,8 @@ def validate_compute(config) -> bool:
 def validate_optional_services(config) -> bool:
     ok = True
 
-    services = [
+    services = \
+    [
         "optional_services.INSTALL_CINDER",
         "optional_services.INSTALL_MANILA",
         "optional_services.INSTALL_HORIZON",
@@ -2278,8 +2177,7 @@ def validate_optional_services(config) -> bool:
 
     for field in services:
         value = get(config, field)
-        if value not in ("yes", "no", "true", "false"):
-            print(f"{colors.RED}Error: '{field}' must be 'yes' or 'no' (got '{value}'){colors.RESET}")
+        if not validate_bool(config, field=value):
             ok = False
     return ok
 
