@@ -101,7 +101,7 @@ def deploy(config_file, config_generated: bool = False):
 
     os.makedirs("/var/lib/deploystack/", exist_ok=True)
 
-    print("OpenStack Deployment Started\n")
+    print(f"\n{colors.BOLD}{colors.BRIGHT_YELLOW}*** OpenStack Deployment Started ***{colors.RESET}\n")
 
     setup_steps = [
         ("Setting up prerequirements", run_setup_prereqs, (config,)),

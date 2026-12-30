@@ -90,11 +90,7 @@ def _enable_cinder_backup_panel():
         return True
 
     except Exception as e:
-        print(
-            f"\n{colors.ERROR}"
-            f"Unable to update Horizon Cinder Backup settings: {e}"
-            f"{colors.RESET}\n"
-        )
+        print(f"\n{colors.ERROR}Unable to update Horizon Cinder Backup settings: {e}{colors.RESET}\n")
         return False
     
 def _atomic_write(path, content):
