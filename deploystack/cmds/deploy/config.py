@@ -56,6 +56,7 @@ class OpenStackConfig:
     install_manila: bool
     cinder: CinderConfig
     manila: ManilaConfig
+    heat: HeatConfig
     nova_compute: NovaComputeConfig
     neutron_driver: str
     os_mgmt_iface: str
