@@ -1235,6 +1235,24 @@ cinder:
 
 ---
 
+## `heat`
+
+Heat (Orchestration) service configuration.
+
+| Key | Default | Description |
+|---|---|---|
+| `INSTALL_DASHBOARD` | `yes` | Enable or disable the Heat dashboard integration with Horizon. |
+| `API_PORT` | `8004` | Port used by the Heat Orchestration API. |
+| `CFN_API_PORT` | `8000` | Port used by the Heat CloudFormation API. |
+| `ENGINE_WORKERS` | `2` | Number of Heat engine worker processes. |
+| `STACK_DOMAIN_NAME` | `heat` | Keystone domain used for Heat stack users. |
+| `STACK_DOMAIN_ADMIN` | `heat_domain_admin` | Username of the administrator managing the Heat stack domain. |
+| `STACK_DOMAIN_ADMIN_PASSWORD` | *(auto-generated)* | Password for the Heat stack domain administrator. |
+| `STACK_OWNER_ROLE` | `heat_stack_owner` | Role assigned to users who own and manage Heat stacks. |
+| `STACK_USER_ROLE` | `heat_stack_user` | Role assigned to users created by Heat. |
+
+---
+
 ## `compute`
 
 Nova compute configuration.
@@ -1257,10 +1275,11 @@ Controls which optional OpenStack services are installed.
 |---|---|---|
 | `INSTALL_CINDER` | `yes` | Install the Cinder block storage service. |
 | `INSTALL_MANILA` | `no` | Install the Manila shared filesystems service. |
+| `INSTALL_HEAT` | `no` | Install the Heat Orchestration service. |
 | `INSTALL_HORIZON` | `yes` | Install the Horizon web dashboard. |
 
 > [!TIP]
-> **Coming soon:** Heat (Orchestration), Octavia (Load Balancer), Barbican (Key Manager).
+> **Coming soon:** Octavia (Load Balancer), Barbican (Key Manager).
 
 ---
 

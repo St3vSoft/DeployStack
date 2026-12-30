@@ -87,6 +87,21 @@ deploystack deploy [options]
 | `--backup-sha-block-size-in-bytes <size>` | `32768` | Block size in bytes used for SHA checksum calculation |
 | `--backup-workers <workers>` | `1` | Number of concurrent backup operations |
 
+#### Heat Options
+
+| Argument | Default | Description |
+|-----------|----------|-------------|
+| `--install-heat {yes,no}` | `no` | Installs the Heat service (Orchestration). |
+| `--heat-dashboard {yes,no}` | `yes` | Installs the Heat dashboard integration for Horizon. |
+| `--heat-api-port <port>` | `8004` | Port used by the Heat Orchestration API. |
+| `--heat-cfn-api-port <port>` | `8000` | Port used by the Heat CloudFormation API. |
+| `--heat-engine-workers <number>` | `2` | Number of Heat engine worker processes. |
+| `--heat-stack-domain-name <domain>` | `heat` | Keystone domain used for Heat stack users. |
+| `--heat-stack-domain-admin <username>` | `heat_domain_admin` | Username of the administrator managing the Heat stack domain. |
+| `--heat-stack-domain-admin-password <password>` | *(auto-generated)* | Password for the Heat stack domain administrator. |
+| `--heat-stack-owner-role <role>` | `heat_stack_owner` | Role assigned to users who own and manage Heat stacks. |
+| `--heat-stack-user-role <role>` | `heat_stack_user` | Role assigned to users created by Heat. |
+
 #### Nova Compute Options
 
 | Argument | Default | Description |
