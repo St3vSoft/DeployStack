@@ -1779,8 +1779,7 @@ def validate_optional_services(config) -> bool:
     ]
 
     for field in services:
-        value = get(config, field)
-        if not validate_bool(config, field=value):
+        if not validate_bool(config, field=field):
             ok = False
     return ok
 
