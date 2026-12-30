@@ -78,7 +78,7 @@ def validate_passwords(config) -> bool:
         if not value:
             _err(f"passwords.{key} is not set")
             ok = False
-        if not validate_pw(config, key) : ok = False
+        if not validate_pw(config, value) : ok = False
     return ok
 
 # --- Public network ---
