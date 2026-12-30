@@ -29,7 +29,6 @@ class ManilaConfig:
 
 @dataclass
 class HeatConfig:
-    install_heat: bool
     install_dashboard: bool
     api_port: int
     cfn_api_port: int
