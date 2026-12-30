@@ -188,7 +188,7 @@ def install_pkgs(config):
 
     if install_heat and install_heat_dashboard:
         print()
-        if not apt_install(["python3-heat-dashboard"], ux_text="Installing Python3 Heat UI ...") : return False
+        if not apt_install(["python3-heat-dashboard"], ux_text="Installing Python3 Heat UI Package...") : return False
 
     return True
 
