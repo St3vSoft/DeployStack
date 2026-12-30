@@ -175,13 +175,20 @@ def _write_resolv_conf(config):
 
     return True
 
-def install_pkgs():
+def install_pkgs(config):
+
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT"), False)
+    install_heat_dashboard = parse_bool(get(config, "heat.INSTALL_DASHBOARD"), False)
 
     if not apt_update(): return False
 
     packages = ["openstack-dashboard-apache"] if is_debian() else ["openstack-dashboard"]
 
     if not apt_install(packages, ux_text="Installing Horizon package..."): return False
+
+    if install_heat and install_heat_dashboard:
+        print()
+        if not apt_install(["python3-heat-dashboard"], ux_text="Installing Python3 Heat UI ...") : return False
 
     return True
 
