@@ -42,7 +42,7 @@ def validate_bool(config, field: str) -> bool:
         return True
     if isinstance(value, str) and value.lower() in ("yes", "no", "true", "false"):
         return True
-    _err(f"'{value}' must be a boolean value (yes/no/True/False)")
+    _err(f"'{field}' must be a boolean value (yes/no/True/False)")
     return False
 
 def validate_pw(config, field: str) -> bool:
