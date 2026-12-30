@@ -27,8 +27,8 @@ deploystack deploy --config-file <path>
 - [Loopback Storage Persistence](#loopback-storage-persistence)
 - [neutron](#neutron)
   - [Open vSwitch bridge architecture](#open-vswitch-bridge-architecture)
-- [manila](#manila)
 - [cinder](#cinder)
+- [manila](#manila)
 - [heat](#heat)
 - [compute](#compute)
 - [optional_services](#optional_services)
@@ -1238,6 +1238,9 @@ cinder:
 
 ## `heat`
 
+> [!NOTE]
+> Heat is only deployed if `optional_services.INSTALL_HEAT` is set to `yes`.
+
 Heat (Orchestration) service configuration.
 
 | Key | Default | Description |
@@ -1251,6 +1254,21 @@ Heat (Orchestration) service configuration.
 | `STACK_DOMAIN_ADMIN_PASSWORD` | *(auto-generated)* | Password for the Heat stack domain administrator. |
 | `STACK_OWNER_ROLE` | `heat_stack_owner` | Role assigned to users who own and manage Heat stacks. |
 | `STACK_USER_ROLE` | `heat_stack_user` | Role assigned to users created by Heat. |
+
+**Example:**
+
+```yaml
+heat:
+  INSTALL_DASHBOARD: 'yes'
+  API_PORT: 8004
+  CFN_API_PORT: 8000
+  ENGINE_WORKERS: 4
+  STACK_DOMAIN_NAME: heat
+  STACK_DOMAIN_ADMIN: heat_domain_admin
+  STACK_DOMAIN_ADMIN_PASSWORD: MyAdminSecret!
+  STACK_OWNER_ROLE: heat_stack_owner
+  STACK_USER_ROLE: heat_stack_user
+```
 
 ---
 
