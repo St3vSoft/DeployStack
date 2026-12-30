@@ -12,7 +12,7 @@ from ..core.commands import run_command_output
 
 from ..core.system_utils import service_exists, is_debian, build_openstack_env_from_file
 
-from ...services.utils.openstack_repos import validate_os_release_available
+from ...deployment.utils.openstack_repos import validate_os_release_available
 
 from ..core import colors
 

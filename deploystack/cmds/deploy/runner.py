@@ -11,19 +11,19 @@ from ...utils.core.commands import build_openstack_env
 
 from ...utils.config.validator import validate_all
 
-from ...services.prereqs import run_setup_prereqs
-from ...services.mariadb import run_setup_mariadb
-from ...services.keystone import run_setup_keystone
-from ...services.glance import run_setup_glance
-from ...services.cinder import run_setup_cinder
-from ...services.placement import run_setup_placement
-from ...services.nova import run_setup_nova
-from ...services.nova_compute import run_setup_nova_compute
-from ...services.neutron import run_setup_neutron
-from ...services.manila import run_setup_manila
-from ...services.horizon import run_setup_horizon
+from ...deployment.services.prereqs import run_setup_prereqs
+from ...deployment.services.mariadb import run_setup_mariadb
+from ...deployment.services.keystone import run_setup_keystone
+from ...deployment.services.glance import run_setup_glance
+from ...deployment.services.cinder import run_setup_cinder
+from ...deployment.services.placement import run_setup_placement
+from ...deployment.services.nova import run_setup_nova
+from ...deployment.services.nova_compute import run_setup_nova_compute
+from ...deployment.services.neutron import run_setup_neutron
+from ...deployment.services.manila import run_setup_manila
+from ...deployment.services.horizon import run_setup_horizon
 
-from ...services.utils import get_base_host
+from ...deployment.utils import get_base_host
 
 from ...utils.config.helpers import parse_bool
 
