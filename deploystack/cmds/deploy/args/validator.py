@@ -116,15 +116,15 @@ def validate_manila_args(parser, args):
 def validate_heat_args(parser, args):
     # Heat
     heat_arguments = [
-        args.heat_dashboard == "yes",
-        args.heat_api_port != 8004,
-        args.heat_cfn_api_port != 8000,
-        args.heat_engine_workers != 2,
-        args.heat_stack_domain_name != "heat",
-        args.heat_stack_domain_admin != "heat_domain_admin",
+        args.heat_dashboard is not None,
+        args.heat_api_port is not None,
+        args.heat_cfn_api_port is not None,
+        args.heat_engine_workers is not None,
+        args.heat_stack_domain_name is not None,
+        args.heat_stack_domain_admin is not None,
         args.heat_stack_domain_admin_password is not None,
-        args.heat_stack_owner_role != "heat_stack_owner",
-        args.heat_stack_user_role != "heat_stack_user",
+        args.heat_stack_owner_role is not None,
+        args.heat_stack_user_role is not None,
     ]
 
     if args.install_heat != "yes" and any(heat_arguments):
@@ -173,7 +173,6 @@ def validate_heat_args(parser, args):
         parser.error(
             "--heat-stack-domain-admin-password cannot be empty"
         )
-    
 
 def validate_deploy_args(parser, args):
     validate_general_args(parser, args)
