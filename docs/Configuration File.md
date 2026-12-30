@@ -525,7 +525,6 @@ Used only when `BACKEND` is set to `lvm`.
 > [!NOTE]
 > `MANILA_LVM_LOOP_PATH` is not guaranteed to remain stable across reboots. The loop device may be reassigned by the kernel, so services using loopback-backed storage should dynamically identify and re-attach their backing image. See [Loopback Storage Persistence](#loopback-storage-persistence) for details.
 
-
 ### `manila.share_types`
 
 Share types to create automatically during the deployment.
@@ -1251,7 +1250,7 @@ Heat (Orchestration) service configuration.
 | `ENGINE_WORKERS` | `2` | Number of Heat engine worker processes. |
 | `STACK_DOMAIN_NAME` | `heat` | Keystone domain used for Heat stack users. |
 | `STACK_DOMAIN_ADMIN` | `heat_domain_admin` | Username of the administrator managing the Heat stack domain. |
-| `STACK_DOMAIN_ADMIN_PASSWORD` | *(auto-generated)* | Password for the Heat stack domain administrator. |
+| `STACK_DOMAIN_ADMIN_PASSWORD` | - | Password for the Heat stack domain administrator. |
 | `STACK_OWNER_ROLE` | `heat_stack_owner` | Role assigned to users who own and manage Heat stacks. |
 | `STACK_USER_ROLE` | `heat_stack_user` | Role assigned to users created by Heat. |
 
