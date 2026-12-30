@@ -228,8 +228,8 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--install-heat",
         type=str,
-        choices=["yes", "no"],
         default="no",
+        choices=["yes", "no"],
         help="Choosing whether to install Heat (Orchestration service) (yes/no)"
     )
 

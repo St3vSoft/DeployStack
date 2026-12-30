@@ -1,15 +1,14 @@
 import ipaddress
 
-def validate_deploy_args(parser, args):
-
+def validate_general_args(parser, args): 
     if args.os_management_gateway is not None:
-        try:
-            ipaddress.ip_address(args.os_management_gateway)
-        except ValueError:
-            parser.error(
-                "--os-management-gateway must be a valid IP address"
-            )
-
+            try:
+                ipaddress.ip_address(args.os_management_gateway)
+            except ValueError:
+                parser.error(
+                    "--os-management-gateway must be a valid IP address"
+                )
+    
     if args.default_gateway is not None:
         try:
             ipaddress.ip_address(args.default_gateway)
@@ -18,6 +17,7 @@ def validate_deploy_args(parser, args):
                 "--default-gateway must be a valid IP address"
             )
 
+def validate_cinder_args(parser, args):
     # Cinder
     if args.enable_nfs_snapshots == "yes":
         if args.install_cinder != "yes":
@@ -65,7 +65,8 @@ def validate_deploy_args(parser, args):
             "--enable-cinder-backup yes requires --install-cinder yes"
         )
 
-    # Manila
+def validate_manila_args(parser, args):
+     # Manila
     manila_lvm_arguments = [
         args.manila_lvm_physical_volume is not None,
         args.manila_lvm_image_size_in_gb is not None,
@@ -111,10 +112,11 @@ def validate_deploy_args(parser, args):
             "--manila-service-instance-auth-method requires "
             "--manila-backend generic"
         )
-
-        # Heat
+    
+def validate_heat_args(parser, args):
+    # Heat
     heat_arguments = [
-        args.heat_dashboard != "yes",
+        args.heat_dashboard == "yes",
         args.heat_api_port != 8004,
         args.heat_cfn_api_port != 8000,
         args.heat_engine_workers != 2,
@@ -171,3 +173,12 @@ def validate_deploy_args(parser, args):
         parser.error(
             "--heat-stack-domain-admin-password cannot be empty"
         )
+    
+
+def validate_deploy_args(parser, args):
+    validate_general_args(parser, args)
+    validate_cinder_args(parser, args)
+    validate_manila_args(parser, args)
+    validate_heat_args(parser, args)
+   
+  
