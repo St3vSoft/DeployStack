@@ -282,7 +282,7 @@ def conf_neutron_ovs(config):
         else:
             set_conf_option(conf_ml2, "ml2", "tenant_network_types", ",".join(tenant_types))
 
-        set_conf_option(conf_ml2, "ml2", "extension_drivers", "port_security")
+        set_conf_option(conf_ml2, "ml2", "extension_drivers", "port_security,qos")
 
         if flat_networks_str:
             set_conf_option(conf_ml2, "ml2_type_flat", "flat_networks", flat_networks_str)

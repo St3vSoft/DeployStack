@@ -347,7 +347,7 @@ def conf_ovn_neutron(config):
     set_conf_option(conf_ml2, "ml2", "mechanism_drivers", "ovn")
     set_conf_option(conf_ml2, "ml2", "type_drivers", build_type_drivers(tenant_types))
     set_conf_option(conf_ml2, "ml2", "tenant_network_types", ",".join(tenant_types))
-    set_conf_option(conf_ml2, "ml2", "extension_drivers", "port_security")
+    set_conf_option(conf_ml2, "ml2", "extension_drivers", "port_security,qos")
     set_conf_option(conf_ml2, "securitygroup", "enable_ipset", "true")
 
     set_conf_option(neutron_ovn_metadata_agent_conf, "DEFAULT", "nova_metadata_host", ip_address)

@@ -46,7 +46,11 @@ def conf_neutron(config):
 
     os_region_name = get(config, "openstack.REGION_NAME")
 
-    service_plugins = "ovn-router" if driver == "ovn" else "router"
+    service_plugins = (
+        ["ovn-router", "qos"]
+        if driver == "ovn"
+        else ["router", "qos"]
+    )
 
     ip_address = get(config, "network.HOST_IP")
 
@@ -55,7 +59,7 @@ def conf_neutron(config):
     set_conf_option(neutron_conf, "DEFAULT", "core_plugin", "ml2")
     set_conf_option(neutron_conf, "DEFAULT", "transport_url", f"rabbit://openstack:{rabbitmq_password}@{ip_address}")
     set_conf_option(neutron_conf, "DEFAULT", "auth_strategy", "keystone")
-    set_conf_option(neutron_conf, "DEFAULT", "service_plugins", service_plugins)
+    set_conf_option(neutron_conf, "DEFAULT", "service_plugins", ",".join(service_plugins))
     set_conf_option(neutron_conf, "DEFAULT", "notify_nova_on_port_status_changes", "true")
     set_conf_option(neutron_conf, "DEFAULT", "notify_nova_on_port_data_changes", "true")
 
