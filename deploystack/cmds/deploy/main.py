@@ -199,7 +199,7 @@ def deploy(parser, args) -> None:
         # Heat
         heat_flag = args.install_heat
 
-        heat_dashboard = "yes" if heat_flag == "yes" and args.heat_dashboard == "yes" else "no"
+        heat_dashboard = "yes" if heat_flag == "yes" and args.heat_dashboard == "yes" else "yes"
 
         heat_api_port = 8004
         heat_cfn_api_port = 8000
