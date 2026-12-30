@@ -347,6 +347,9 @@ def create_services_endpoints(config, env):
                 ("sharev2", f"http://{host}:8786/v2"),
             ])
     if install_heat:
+        import traceback
+
+        print("creating endpoints")
         api_port = get(config, "heat.API_PORT")
         cfn_api_port = get(config, "heat.CFN_API_PORT")
 
@@ -355,6 +358,8 @@ def create_services_endpoints(config, env):
             ("orchestration", f"http://{host}:{api_port}/v1/%(tenant_id)s"),
             ("cloudformation", f"http://{host}:{cfn_api_port}/v1")
         ])
+
+        traceback.print_stack()
 
     commands = [["openstack", "endpoint", "create", "--region", region,
             service, interface, url]
