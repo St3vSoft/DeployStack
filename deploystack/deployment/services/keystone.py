@@ -352,7 +352,7 @@ def create_services_endpoints(config, env):
 
         services.extend
         ([
-            ("orchestration", f"http://{host}:{api_port}/v1/%\(tenant_id\)s"),
+            ("orchestration", f"http://{host}:{api_port}/v1/%(tenant_id)s"),
             ("cloudformation", f"http://{host}:{cfn_api_port}/v1")
         ])
 
