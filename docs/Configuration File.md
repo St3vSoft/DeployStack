@@ -29,6 +29,7 @@ deploystack deploy --config-file <path>
   - [Open vSwitch bridge architecture](#open-vswitch-bridge-architecture)
 - [manila](#manila)
 - [cinder](#cinder)
+- [heat](#heat)
 - [compute](#compute)
 - [optional_services](#optional_services)
 - [openstack](#openstack)
