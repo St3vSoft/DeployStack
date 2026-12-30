@@ -71,11 +71,11 @@ def validate_passwords(config) -> bool:
     ok = True
     required = ["ADMIN_PASSWORD", "SERVICE_PASSWORD", "RABBITMQ_PASSWORD", "DATABASE_PASSWORD", "DEMO_PASSWORD"]
     for key in required:
-        value = get(config, f"passwords.{key}")
-        if not value:
-            _err(f"passwords.{key} is not set")
+        field = get(config, f"passwords.{key}")
+        if not field:
+            _err(f"'{field}' is not set")
             ok = False
-        if not validate_pw(config, key) : ok = False
+        if not validate_pw(config, field=f"passwords.{key}") : ok = False
     return ok
 
 # --- Public network ---
