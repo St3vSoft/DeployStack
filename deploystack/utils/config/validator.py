@@ -47,9 +47,6 @@ def validate_bool(config, field: str) -> bool:
 
 def validate_pw(config, field: str) -> bool:
     password = get(config, field)
-    if not isinstance(password, str) or not password:
-        _err(f"'{field}' password is missing or invalid")
-        return False
     if " " in password:
         _err(f"'{field}' password invalid: contains spaces")
         return False
