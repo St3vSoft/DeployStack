@@ -368,8 +368,6 @@ def create_services_endpoints(config, env):
 
 def create_heat_domain_resources(config, env):
 
-    print()
-
     stack_domain_name = get(config, "heat.STACK_DOMAIN_NAME")
     stack_domain_admin = get(config, "heat.STACK_DOMAIN_ADMIN")
     stack_domain_admin_password = get(config, "heat.STACK_DOMAIN_ADMIN_PASSWORD")
@@ -393,6 +391,7 @@ def create_heat_domain_resources(config, env):
     user_role_exists = any(r["Name"] == stack_user_role for r in roles)
 
     if not domain_exists:
+        print()
         if not run_command([
             "openstack", "domain", "create",
             "--description", "Stack projects and users",
@@ -400,9 +399,8 @@ def create_heat_domain_resources(config, env):
         ], message="Creating Heat domain...", env=env):
             return False
 
-    print()
-
     if not owner_role_exists:
+        print()
         if not run_command([
             "openstack", "role", "create", stack_owner_role
         ], message="Creating Stack Owner role...", env=env):
@@ -416,8 +414,6 @@ def create_heat_domain_resources(config, env):
 
     users = _get_users_from_domain(stack_domain_name, env)
 
-    print()
-
     if users is False:
         return False
 
@@ -427,6 +423,7 @@ def create_heat_domain_resources(config, env):
     )
 
     if not user_exists:
+        print()
         if not run_command([
             "openstack", "user", "create",
             "--domain", stack_domain_name,
@@ -445,9 +442,8 @@ def create_heat_domain_resources(config, env):
         for a in assignments
     }
 
-    print()
-
     if (stack_domain_admin, stack_domain_name, "admin") not in existing_assignments:
+        print()
         if not run_command([
             "openstack", "role", "add",
             "--domain", stack_domain_name,
