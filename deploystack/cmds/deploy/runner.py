@@ -101,7 +101,7 @@ def deploy(config_file, config_generated: bool = False):
 
     os.makedirs("/var/lib/deploystack/", exist_ok=True)
 
-    print(f"\n{colors.BOLD}{colors.BRIGHT_YELLOW}*** OpenStack Deployment Started ***{colors.RESET}\n")
+    print(f"{colors.BOLD}{colors.BRIGHT_YELLOW} OpenStack Deployment Started {colors.RESET}\n")
 
     setup_steps = [
         ("Setting up prerequirements", run_setup_prereqs, (config,)),
@@ -127,7 +127,7 @@ def deploy(config_file, config_generated: bool = False):
         setup_steps.append(("Setting up Horizon", run_setup_horizon, (config,)))
 
     for description, setup_func, args in setup_steps:
-        print(f"{description}\n")
+        print(f"{colors.BOLD}{colors.BRIGHT_BLUE}==> {description}{colors.RESET}\n")
 
         if not setup_func(*args):
             _deployment_failed(description)
