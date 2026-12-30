@@ -237,7 +237,6 @@ def add_heat_arguments(parser):
         "--heat-dashboard",
         type=str,
         choices=["yes", "no"],
-        default="yes",
         dest="heat_dashboard",
         help="Choosing whether to install the Heat Horizon dashboard (yes/no)"
     )
@@ -245,7 +244,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-api-port",
         type=int,
-        default=8004,
         dest="heat_api_port",
         help="Heat API port (default: 8004)"
     )
@@ -253,7 +251,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-cfn-api-port",
         type=int,
-        default=8000,
         dest="heat_cfn_api_port",
         help="Heat CloudFormation API port (default: 8000)"
     )
@@ -261,7 +258,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-engine-workers",
         type=int,
-        default=2,
         dest="heat_engine_workers",
         help="Number of Heat engine worker processes (default: 2)"
     )
@@ -269,7 +265,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-stack-domain-name",
         type=str,
-        default="heat",
         dest="heat_stack_domain_name",
         help="Keystone domain for Heat stack users (default: heat)"
     )
@@ -277,7 +272,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-stack-domain-admin",
         type=str,
-        default="heat_domain_admin",
         dest="heat_stack_domain_admin",
         help="Heat stack domain administrator username"
     )
@@ -292,7 +286,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-stack-owner-role",
         type=str,
-        default="heat_stack_owner",
         dest="heat_stack_owner_role",
         help="Role for users who manage stacks"
     )
@@ -300,7 +293,6 @@ def add_heat_arguments(parser):
     parser.add_argument(
         "--heat-stack-user-role",
         type=str,
-        default="heat_stack_user",
         dest="heat_stack_user_role",
         help="Role assigned to users created by Heat"
     )
