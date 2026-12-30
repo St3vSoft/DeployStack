@@ -126,7 +126,7 @@ def deploy(config_file, config_generated: bool = False):
         setup_steps.append(("Setting up Manila", run_setup_manila, (config, env)))
 
     if install_heat:
-        setup_steps.append(("Setting up Heat", run_setup_heat, (config)))
+        setup_steps.append(("Setting up Heat", run_setup_heat, (config,)))
 
     if install_horizon:
         setup_steps.append(("Setting up Horizon", run_setup_horizon, (config,)))
