@@ -86,9 +86,7 @@ def conf_heat(config):
 
 def finalize():
 
-    services = ["heat-api", "heat-api-cfn", "heat-engine"]
-
-    if not run_command(["systemctl", "restart"] + services, message="Restarting Heat Services...") : return False
+    if not run_command(["systemctl", "restart", "apache2"], message="Restarting Apache2...") : return False
 
     return True
 
