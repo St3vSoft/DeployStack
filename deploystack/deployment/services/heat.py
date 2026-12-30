@@ -1,3 +1,5 @@
+import re
+
 from ...utils.apt.apt import apt_install, apt_update
 from ...utils.config.setter import set_conf_option
 from ...utils.config.parser import get
@@ -7,6 +9,39 @@ from ...utils.core import colors
 from ...utils.core.commands import run_command
 
 heat_conf = "/etc/heat/heat.conf"
+
+heat_api_wsgi_conf = "/etc/apache2/sites-enabled/heat-api.conf"
+heap_api_cfn_wsgi_conf = "/etc/apache2/sites-enabled/heat-api-cfn.conf"
+
+DEFAULT_API_PORT = 8004
+DEFAULT_CFN_API_PORT = 8000
+
+def configure_heat_apache(wsgi_conf_path: str, port : str):
+
+    try:
+        with open(wsgi_conf_path, "r") as f:
+            content = f.read()
+
+        content = re.sub(
+            r"(?m)^Listen\s+\d+\s*$",
+            f"Listen {port}",
+            content
+        )
+
+        content = re.sub(
+            r"<VirtualHost\s+\*:\d+>",
+            f"<VirtualHost *:{port}>",
+            content
+        )
+
+        with open(wsgi_conf_path, "w") as f:
+            f.write(content)
+
+    except OSError as e:
+        print(f"Error configuring Heat Apache: {e}")
+        return False
+
+    return True
 
 def install_pkgs():
 
@@ -85,9 +120,20 @@ def conf_heat(config):
 
     return True
 
-def finalize():
+def finalize(config):
 
     print()
+
+    cfn_api_port = get(config, "heat.CFN_API_PORT")
+    api_port = get(config, "heat.API_PORT")
+
+    if api_port != DEFAULT_API_PORT:
+        if not configure_heat_apache(heat_api_wsgi_conf, api_port):
+            return False
+
+    if cfn_api_port != DEFAULT_CFN_API_PORT:
+        if not configure_heat_apache(heap_api_cfn_wsgi_conf, cfn_api_port):
+            return False
 
     services_to_restart = []
 
@@ -121,7 +167,7 @@ def run_setup_heat(config):
 
     if not conf_heat(config) : return False
 
-    if not finalize() : return False
+    if not finalize(config) : return False
 
     print(f"\n{colors.GREEN}Heat configured successfully!{colors.RESET}\n")
     return True
