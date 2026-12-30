@@ -28,6 +28,19 @@ class ManilaConfig:
     dhss_auth_type: str
 
 @dataclass
+class HeatConfig:
+    install_heat: bool
+    install_dashboard: bool
+    api_port: int
+    cfn_api_port: int
+    engine_workers: int
+    stack_domain_name: str
+    stack_domain_admin: str
+    stack_domain_admin_password: str
+    stack_owner_role: str
+    stack_user_role: str
+
+@dataclass
 class NovaComputeConfig:
     nova_virt_type: str
     cpu_allocation_ratio: float
@@ -40,6 +53,7 @@ class OpenStackConfig:
     config_file_path: str
     install_horizon: bool
     install_cinder: bool
+    install_heat: bool
     install_manila: bool
     cinder: CinderConfig
     manila: ManilaConfig

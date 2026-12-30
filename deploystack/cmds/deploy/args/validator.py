@@ -111,3 +111,63 @@ def validate_deploy_args(parser, args):
             "--manila-service-instance-auth-method requires "
             "--manila-backend generic"
         )
+
+        # Heat
+    heat_arguments = [
+        args.heat_dashboard != "yes",
+        args.heat_api_port != 8004,
+        args.heat_cfn_api_port != 8000,
+        args.heat_engine_workers != 2,
+        args.heat_stack_domain_name != "heat",
+        args.heat_stack_domain_admin != "heat_domain_admin",
+        args.heat_stack_domain_admin_password is not None,
+        args.heat_stack_owner_role != "heat_stack_owner",
+        args.heat_stack_user_role != "heat_stack_user",
+    ]
+
+    if args.install_heat != "yes" and any(heat_arguments):
+        parser.error(
+            "Heat options require --install-heat yes"
+        )
+
+    if (
+        args.heat_dashboard == "yes"
+        and args.install_heat != "yes"
+    ):
+        parser.error(
+            "--heat-dashboard yes requires --install-heat yes"
+        )
+
+    if (
+        args.heat_api_port <= 0
+        or args.heat_api_port > 65535
+    ):
+        parser.error(
+            "--heat-api-port must be between 1 and 65535"
+        )
+
+    if (
+        args.heat_cfn_api_port <= 0
+        or args.heat_cfn_api_port > 65535
+    ):
+        parser.error(
+            "--heat-cfn-api-port must be between 1 and 65535"
+        )
+
+    if args.heat_api_port == args.heat_cfn_api_port:
+        parser.error(
+            "--heat-api-port and --heat-cfn-api-port must be different"
+        )
+
+    if args.heat_engine_workers <= 0:
+        parser.error(
+            "--heat-engine-workers must be greater than 0"
+        )
+
+    if (
+        args.heat_stack_domain_admin_password is not None
+        and not args.heat_stack_domain_admin_password
+    ):
+        parser.error(
+            "--heat-stack-domain-admin-password cannot be empty"
+        )

@@ -46,6 +46,36 @@ def _get_services(env=None):
 
     return json.loads(raw or "[]")
 
+def _get_domains(env=None):
+
+    raw = run_command_output(["openstack", "domain", "list", "-f", "json"], env=env)
+    
+    if raw is False:
+        return False
+
+    return json.loads(raw or "[]")
+
+def _get_users_from_domain(domain, env=None):
+
+    raw = run_command_output(
+        ["openstack", "user", "list", "--domain", domain, "-f", "json"],
+        env=env
+    )
+
+    if raw is False:
+        return False
+
+    return json.loads(raw or "[]")
+
+def _get_roles(env=None):
+
+    raw = run_command_output(["openstack", "role", "list", "-f", "json"], env=env)
+    
+    if raw is False:
+        return False
+
+    return json.loads(raw or "[]")
+
 def _ensure_user_password(env, name, password):
 
     if not name or not password: return False
@@ -189,12 +219,15 @@ def create_services_users(config, env):
 
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER"), False)
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA"), False)
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT"), False)
 
     services_users = ["glance", "placement", "nova", "neutron"]
     if install_cinder:
         services_users.append("cinder")
     if install_manila:
         services_users.append("manila")
+    if install_heat:
+        services_users.append("heat")
 
     assignments = _get_role_assignments(env)
 
@@ -233,6 +266,7 @@ def create_services_entities(config, env):
 
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER"), False)
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA"), False)
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT"), False)
 
     services = _get_services(env)
     if services is False:
@@ -260,6 +294,10 @@ def create_services_entities(config, env):
             ]
         )
 
+    if install_heat:
+        entities.append(("heat", "Orchestration", "orchestration"))
+        entities.append(("heat-cfn", "Orchestration", "cloudformation"))
+
     commands = [["openstack", "service", "create",
          "--name", name, "--description", description, type_]
 
@@ -275,6 +313,7 @@ def create_services_endpoints(config, env):
 
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER"), False)
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA"), False)
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT"), False)
 
     region = get(config, "openstack.REGION_NAME")
     host = get_base_host(config)
@@ -302,10 +341,20 @@ def create_services_endpoints(config, env):
         if ensure_os_release(config, ["gazpacho", "hibiscus"]):
             services.append(("sharev2", f"http://{host}:8786/v2"))
         else:
-            services.extend([
+            services.extend
+            ([
                 ("share", f"http://{host}:8786/v1/%(tenant_id)s"),
                 ("sharev2", f"http://{host}:8786/v2"),
             ])
+    if install_heat:
+        api_port = get(config, "heat.API_PORT")
+        cfn_api_port = get(config, "heat.CFN_API_PORT")
+
+        services.extend
+        ([
+            ("orchestration", f"http://{host}:{api_port}/v1/%\(tenant_id\)s"),
+            ("cloudformation", f"http://{host}:{cfn_api_port}/v1")
+        ])
 
     commands = [["openstack", "endpoint", "create", "--region", region,
             service, interface, url]
@@ -316,6 +365,108 @@ def create_services_endpoints(config, env):
     ]
 
     return run_commands(commands, "Creating services endpoints...", env=env)
+
+def create_heat_domain_resources(config, env):
+
+    print()
+
+    stack_domain_name = get(config, "heat.STACK_DOMAIN_NAME")
+    stack_domain_admin = get(config, "heat.STACK_DOMAIN_ADMIN")
+    stack_domain_admin_password = get(config, "heat.STACK_DOMAIN_ADMIN_PASSWORD")
+
+    stack_owner_role = get(config, "heat.STACK_OWNER_ROLE")
+    stack_user_role = get(config, "heat.STACK_USER_ROLE")
+
+    roles = _get_roles(env)
+    domains = _get_domains(env)
+    assignments = _get_role_assignments(env)
+
+    if any(x is False for x in (roles, domains, assignments)):
+        return False
+
+    domain_exists = any(
+        d["Name"] == stack_domain_name and d["Enabled"]
+        for d in domains
+    )
+
+    owner_role_exists = any(r["Name"] == stack_owner_role for r in roles)
+    user_role_exists = any(r["Name"] == stack_user_role for r in roles)
+
+    if not domain_exists:
+        if not run_command([
+            "openstack", "domain", "create",
+            "--description", "Stack projects and users",
+            stack_domain_name
+        ], message="Creating Heat domain...", env=env):
+            return False
+
+    print()
+
+    if not owner_role_exists:
+        if not run_command([
+            "openstack", "role", "create", stack_owner_role
+        ], message="Creating Stack Owner role...", env=env):
+            return False
+
+    if not user_role_exists:
+        if not run_command([
+            "openstack", "role", "create", stack_user_role
+        ], message="Creating Stack User role...", env=env):
+            return False
+
+    users = _get_users_from_domain(stack_domain_name, env)
+
+    print()
+
+    if users is False:
+        return False
+
+    user_exists = any(
+        u["Name"] == stack_domain_admin
+        for u in users
+    )
+
+    if not user_exists:
+        if not run_command([
+            "openstack", "user", "create",
+            "--domain", stack_domain_name,
+            "--password", stack_domain_admin_password,
+            stack_domain_admin
+        ], message="Creating Heat domain admin...", env=env):
+            return False
+
+    assignments = _get_role_assignments(env)
+
+    if assignments is False:
+        return False
+
+    existing_assignments = {
+        (a["User"], a["Project"], a["Role"])
+        for a in assignments
+    }
+
+    print()
+
+    if (stack_domain_admin, stack_domain_name, "admin") not in existing_assignments:
+        if not run_command([
+            "openstack", "role", "add",
+            "--domain", stack_domain_name,
+            "--user-domain", stack_domain_name,
+            "--user", stack_domain_admin,
+            "admin"
+        ], message="Assigning domain admin role...", env=env):
+            return False
+
+    if ("demo", "demo", stack_owner_role) not in existing_assignments:
+        if not run_command([
+            "openstack", "role", "add",
+            "--project", "demo",
+            "--user", "demo",
+            stack_owner_role
+        ], message="Assigning Stack Owner role to demo user...", env=env):
+            return False
+
+    return True
 
 def generate_environment_cli_scripts(config):
      
@@ -368,6 +519,8 @@ export OS_IMAGE_API_VERSION=2
 
 def run_setup_keystone(config, env):
 
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT"), False)
+
     if not install_pkgs(): return False  
 
     if not conf_keystone(config): return False
@@ -380,6 +533,9 @@ def run_setup_keystone(config, env):
     if not create_services_entities(config, env) : return False
 
     if not create_services_endpoints(config, env): return False  
+
+    if install_heat:
+        if not create_heat_domain_resources(config, env) : return False
 
     if not generate_environment_cli_scripts(config): return False
     

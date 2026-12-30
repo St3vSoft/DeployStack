@@ -72,6 +72,7 @@ def create_services_databases(config):
 
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER", False))
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA", False))
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT", False))
     
     mariadb_binary = shutil.which("mariadb") or shutil.which("mysql")
 
@@ -82,6 +83,9 @@ def create_services_databases(config):
 
     if install_manila:
         databases.append("manila")
+
+    if install_heat:
+        databases.append("heat")
 
     sql_commands = []
 
@@ -103,6 +107,9 @@ def create_services_databases(config):
 
     if install_manila:
         users["manila"] = ["manila"]
+
+    if install_heat:
+        users["heat"] = ["heat"]
 
     for db, usernames in users.items():
         for user in usernames:

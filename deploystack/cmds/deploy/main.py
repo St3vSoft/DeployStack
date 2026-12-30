@@ -10,10 +10,11 @@ from .generator import generate_config_file, generate_openstack_config
 
 from .runner import deploy as start_deployment
 
-from .args.builder import (add_general_arguments, add_deployment_arguments, add_cinder_arguments, add_cinder_backup_arguments, add_nova_compute_arguments, add_manila_arguments)
+from .args.builder import (add_general_arguments, add_deployment_arguments, add_cinder_arguments, 
+                           add_cinder_backup_arguments, add_heat_arguments, add_nova_compute_arguments, add_manila_arguments)
 from .args.validator import validate_deploy_args
 
-from .config import OpenStackConfig, CinderConfig, ManilaConfig, NovaComputeConfig, CinderBackupConfig
+from .config import OpenStackConfig, CinderConfig, ManilaConfig, HeatConfig, NovaComputeConfig, CinderBackupConfig
 
 def get_default_openstack_release():
 
@@ -49,6 +50,7 @@ def init_parser(parser):
 
     cinder = parser.add_argument_group("Cinder Options")
     cinder_backup = parser.add_argument_group("Cinder Backup Options")
+    heat = parser.add_argument_group("Heat Options")
     nova_compute = parser.add_argument_group("Nova Compute Options")
     manila = parser.add_argument_group("Manila Options")
 
@@ -59,6 +61,8 @@ def init_parser(parser):
 
     add_cinder_arguments(cinder)
     add_cinder_backup_arguments(cinder_backup)
+
+    add_heat_arguments(heat)
 
     add_nova_compute_arguments(nova_compute)
 
@@ -192,6 +196,66 @@ def deploy(parser, args) -> None:
             else 5
         ) if manila_flag == "yes" else 0
 
+        # Heat
+        heat_flag = args.install_heat
+
+        heat_dashboard = "yes" if heat_flag == "yes" and args.heat_dashboard == "yes" else "no"
+
+        heat_api_port = 8004
+        heat_cfn_api_port = 8000
+        heat_engine_workers = 2
+
+        heat_stack_domain_name = "heat"
+        heat_stack_domain_admin = "heat_domain_admin"
+        heat_stack_domain_admin_password = None
+
+        heat_stack_owner_role = "heat_stack_owner"
+        heat_stack_user_role = "heat_stack_user"
+
+        if heat_flag == "yes":
+
+            heat_api_port = (
+                args.heat_api_port
+                if args.heat_api_port is not None
+                else 8004
+            )
+
+            heat_cfn_api_port = (
+                args.heat_cfn_api_port
+                if args.heat_cfn_api_port is not None
+                else 8000
+            )
+
+            heat_engine_workers = (
+                args.heat_engine_workers
+                if args.heat_engine_workers is not None
+                else 2
+            )
+
+            heat_stack_domain_name = (
+                args.heat_stack_domain_name
+                or "heat"
+            )
+
+            heat_stack_domain_admin = (
+                args.heat_stack_domain_admin
+                or "heat_domain_admin"
+            )
+
+            heat_stack_domain_admin_password = (
+                args.heat_stack_domain_admin_password
+            )
+
+            heat_stack_owner_role = (
+                args.heat_stack_owner_role
+                or "heat_stack_owner"
+            )
+
+            heat_stack_user_role = (
+                args.heat_stack_user_role
+                or "heat_stack_user"
+            )
+
         os_config = OpenStackConfig(
             config_file_path=config_file_path,
             install_horizon=parse_bool(horizon_flag),
@@ -223,6 +287,17 @@ def deploy(parser, args) -> None:
                 backend=manila_backend,
                 share_protocols=manila_share_protocols,
                 dhss_auth_type=manila_service_instance_auth_method,
+            ),
+            heat=HeatConfig(
+                install_dashboard=parse_bool(heat_dashboard),
+                api_port=heat_api_port,
+                cfn_api_port=heat_cfn_api_port,
+                engine_workers=heat_engine_workers,
+                stack_domain_name=heat_stack_domain_name,
+                stack_domain_admin=heat_stack_domain_admin,
+                stack_domain_admin_password=heat_stack_domain_admin_password,
+                stack_owner_role=heat_stack_owner_role,
+                stack_user_role=heat_stack_user_role,
             ),
             nova_compute=NovaComputeConfig(
                 nova_virt_type=args.virt_type,

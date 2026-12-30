@@ -102,9 +102,11 @@ def conf_neutron(config):
 
     print()
 
-    neutron_db_migration_cmd = [
-        "sudo", "-u", "neutron",
-        "neutron-db-manage", "--config-file", neutron_conf,  "--config-file", ml2_conf, "upgrade", "head"]
+    neutron_db_migration_cmd = ["sudo", "-u", "neutron",
+        "neutron-db-manage", 
+        "--config-file", neutron_conf,  
+        "--config-file", ml2_conf, 
+        "upgrade", "head"]
     
     if not run_command(neutron_db_migration_cmd, "Running Neutron DB Migrations...") : return False
 

@@ -545,6 +545,26 @@ def generate_openstack_config(config: OpenStackConfig):
     else:
         config_dict.pop("manila", None)
 
+    if config.install_heat:
+        config_dict.setdefault("heat", {})
+
+        config_dict["heat"]["INSTALL_DASHBOARD"] = (
+            "yes" if config.heat.install_dashboard else "no"
+        )
+
+        config_dict["heat"]["API_PORT"] = config.heat.api_port
+        config_dict["heat"]["CFN_API_PORT"] = config.heat.cfn_api_port
+        config_dict["heat"]["ENGINE_WORKERS"] = config.heat.engine_workers
+
+        config_dict["heat"]["STACK_DOMAIN_NAME"] = config.heat.stack_domain_name
+        config_dict["heat"]["STACK_DOMAIN_ADMIN"] = config.heat.stack_domain_admin
+        config_dict["heat"]["STACK_DOMAIN_ADMIN_PASSWORD"] = generate_password()
+
+        config_dict["heat"]["STACK_OWNER_ROLE"] = config.heat.stack_owner_role
+        config_dict["heat"]["STACK_USER_ROLE"] = config.heat.stack_user_role
+    else:
+        config_dict.pop("heat", None)
+
     # Compute
     config_dict.setdefault("compute", {})
     config_dict["compute"]["NOVA_COMPUTE_VIRT_TYPE"] = virt_type

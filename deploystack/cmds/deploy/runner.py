@@ -21,6 +21,7 @@ from ...deployment.services.nova import run_setup_nova
 from ...deployment.services.nova_compute import run_setup_nova_compute
 from ...deployment.services.neutron import run_setup_neutron
 from ...deployment.services.manila import run_setup_manila
+from ...deployment.services.heat import run_setup_heat
 from ...deployment.services.horizon import run_setup_horizon
 
 from ...deployment.utils import get_base_host
@@ -96,6 +97,7 @@ def deploy(config_file, config_generated: bool = False):
         return False 
     
     install_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA", False))
+    install_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT", False))
     install_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER", False))
     install_horizon = parse_bool(get(config, "optional_services.INSTALL_HORIZON", False))
 
@@ -122,6 +124,9 @@ def deploy(config_file, config_generated: bool = False):
 
     if install_manila:
         setup_steps.append(("Setting up Manila", run_setup_manila, (config, env)))
+
+    if install_heat:
+        setup_steps.append("Setting up Heat", run_setup_heat, (config))
 
     if install_horizon:
         setup_steps.append(("Setting up Horizon", run_setup_horizon, (config,)))

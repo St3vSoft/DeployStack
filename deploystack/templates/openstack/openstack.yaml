@@ -600,6 +600,29 @@ cinder:
     # Number of backup operations that can run concurrently.
     BACKUP_WORKERS: 1
 
+heat:
+  # Install the Horizon plugin (python3-heat-dashboard).
+  # Used only if INSTALL_HORIZON is "yes".
+  INSTALL_DASHBOARD: "yes"
+
+  API_PORT: 8004
+  CFN_API_PORT: 8000
+
+  # Number of heat-engine worker processes.
+  ENGINE_WORKERS: 2
+
+  # Keystone domain for users and projects created by stacks.
+  STACK_DOMAIN_NAME: "heat"
+  STACK_DOMAIN_ADMIN: "heat_domain_admin"
+
+  STACK_DOMAIN_ADMIN_PASSWORD: ""
+
+  # Role for users who manage stacks.
+  STACK_OWNER_ROLE: "heat_stack_owner"
+
+  # Role assigned to users created by Heat.
+  STACK_USER_ROLE: "heat_stack_user"
+
 compute:
   # Virtualization type used by Nova Compute.
   # kvm | qemu
@@ -636,9 +659,9 @@ optional_services:
   # yes | no
   INSTALL_HORIZON: "yes"
 
-  # Coming soon.
   # Install and configure Heat.
-  # INSTALL_HEAT: no
+  # yes | no
+  INSTALL_HEAT: no
 
   # Coming soon.
   # Install and configure Octavia (Load Balancer service).
