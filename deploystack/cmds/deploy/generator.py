@@ -200,6 +200,7 @@ def generate_openstack_config(config: OpenStackConfig):
 
     config_dict["optional_services"]["INSTALL_MANILA"] = "yes" if config.install_manila else "no"
     config_dict["optional_services"]["INSTALL_CINDER"] = "yes" if config.install_cinder else "no"
+    config_dict["optional_services"]["INSTALL_HEAT"] = "yes" if config.install_heat else "no"
     config_dict["optional_services"]["INSTALL_HORIZON"] = "yes" if  config.install_horizon else "no"
 
     if config.install_manila and config.install_cinder:
