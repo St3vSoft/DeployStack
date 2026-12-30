@@ -1669,7 +1669,7 @@ def validate_heat(config) -> bool:
     for field in fields:
         if get(config, field) is None:
             _err(f"'{field}' is not set")
-            ok = False
+            return False
 
     api_port = get(config, fields[1])
     cfn_api_port = get(config, fields[2])
