@@ -1,6 +1,7 @@
 from ...utils.apt.apt import apt_install, apt_update
 from ...utils.config.setter import set_conf_option
 from ...utils.config.parser import get
+from ...utils.core.system_utils import service_exists
 from ...utils.core import colors
 
 from ...utils.core.commands import run_command
@@ -86,7 +87,29 @@ def conf_heat(config):
 
 def finalize():
 
-    if not run_command(["systemctl", "restart", "apache2"], message="Restarting Apache2...") : return False
+    services_to_restart = []
+
+    if service_exists("heat-api.service"):
+        services_to_restart.append("heat-api")
+
+    if service_exists("heat-api-cfn.service"):
+        services_to_restart.append("heat-api-cfn")
+
+    if service_exists("heat-engine.service"):
+        services_to_restart.append("heat-engine")
+
+    if not run_command(
+        ["systemctl", "restart", "apache2"],
+        message="Restarting Apache2..."
+    ):
+        return False
+
+    if services_to_restart:
+        if not run_command(
+            ["systemctl", "restart"] + services_to_restart,
+            message="Restarting Heat Services..."
+        ):
+            return False
 
     return True
 
