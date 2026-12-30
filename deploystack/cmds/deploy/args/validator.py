@@ -114,7 +114,7 @@ def validate_manila_args(parser, args):
         )
     
 def validate_heat_args(parser, args):
-    # Heat
+
     heat_arguments = [
         args.heat_dashboard is not None,
         args.heat_api_port is not None,
@@ -132,47 +132,50 @@ def validate_heat_args(parser, args):
             "Heat options require --install-heat yes"
         )
 
-    if (
-        args.heat_dashboard == "yes"
-        and args.install_heat != "yes"
-    ):
+    if args.heat_dashboard == "yes" and args.install_heat != "yes":
         parser.error(
             "--heat-dashboard yes requires --install-heat yes"
         )
 
-    if (
-        args.heat_api_port <= 0
-        or args.heat_api_port > 65535
-    ):
-        parser.error(
-            "--heat-api-port must be between 1 and 65535"
-        )
+    # Validate ports only when Heat is enabled
+    if args.install_heat == "yes":
 
-    if (
-        args.heat_cfn_api_port <= 0
-        or args.heat_cfn_api_port > 65535
-    ):
-        parser.error(
-            "--heat-cfn-api-port must be between 1 and 65535"
-        )
+        if args.heat_api_port is not None:
+            if not 1 <= args.heat_api_port <= 65535:
+                parser.error(
+                    "--heat-api-port must be between 1 and 65535"
+                )
 
-    if args.heat_api_port == args.heat_cfn_api_port:
-        parser.error(
-            "--heat-api-port and --heat-cfn-api-port must be different"
-        )
+        if args.heat_cfn_api_port is not None:
+            if not 1 <= args.heat_cfn_api_port <= 65535:
+                parser.error(
+                    "--heat-cfn-api-port must be between 1 and 65535"
+                )
 
-    if args.heat_engine_workers <= 0:
-        parser.error(
-            "--heat-engine-workers must be greater than 0"
-        )
+        if (
+            args.heat_api_port is not None
+            and args.heat_cfn_api_port is not None
+            and args.heat_api_port == args.heat_cfn_api_port
+        ):
+            parser.error(
+                "--heat-api-port and --heat-cfn-api-port must be different"
+            )
 
-    if (
-        args.heat_stack_domain_admin_password is not None
-        and not args.heat_stack_domain_admin_password
-    ):
-        parser.error(
-            "--heat-stack-domain-admin-password cannot be empty"
-        )
+        if (
+            args.heat_engine_workers is not None
+            and args.heat_engine_workers <= 0
+        ):
+            parser.error(
+                "--heat-engine-workers must be greater than 0"
+            )
+
+        if (
+            args.heat_stack_domain_admin_password is not None
+            and not args.heat_stack_domain_admin_password
+        ):
+            parser.error(
+                "--heat-stack-domain-admin-password cannot be empty"
+            )
 
 def validate_deploy_args(parser, args):
     validate_general_args(parser, args)
