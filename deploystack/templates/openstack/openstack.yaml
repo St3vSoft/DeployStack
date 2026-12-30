@@ -661,7 +661,7 @@ optional_services:
 
   # Install and configure Heat.
   # yes | no
-  INSTALL_HEAT: no
+  INSTALL_HEAT: "no"
 
   # Coming soon.
   # Install and configure Octavia (Load Balancer service).
