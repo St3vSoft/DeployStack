@@ -56,15 +56,20 @@ def validate_pw(config, field: str) -> bool:
     return True
 
 def validate_positive_int(value, field):
+    if value is None:
+        return None
+
     try:
         value = int(value)
-        if value <= 0:
-            _err(f"{field} must be greater than zero")
-            return None
-        return value
-    except ValueError:
-        _err(f"{field} must be an integer")
+    except (ValueError, TypeError):
+        _err(f"'{field}' must be a valid integer")
         return None
+
+    if value <= 0:
+        _err(f"'{field}' must be greater than 0")
+        return None
+
+    return value
 
 # --- Passwords ---
 def validate_passwords(config) -> bool:
@@ -1669,7 +1674,7 @@ def validate_heat(config) -> bool:
     for field in fields:
         if get(config, field) is None:
             _err(f"'{field}' is not set")
-            return False
+            ok = False
 
     api_port = get(config, fields[1])
     cfn_api_port = get(config, fields[2])
@@ -1682,6 +1687,9 @@ def validate_heat(config) -> bool:
     if api_port_int is None: ok = False
     if cfn_api_port_int is None: ok = False
     if engine_workers_int is None: ok = False
+
+    if not ok:
+        return False
 
     if not validate_bool(config, field=fields[0]): ok = False
     if not validate_pw(config, field=fields[6]) : ok = False
