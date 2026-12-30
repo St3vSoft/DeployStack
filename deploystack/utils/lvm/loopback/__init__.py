@@ -44,7 +44,7 @@ def create_lvm_loopback_virtual_disk(image_path, image_size, lvm_dev, service_us
     if str(image_path) not in losetup_output:
         print()
         
-        if not run_command(["losetup", str(lvm_dev), str(image_path)], f"Associating {lvm_dev} to {image_path}..."): return False
+        if not run_command(["losetup", str(lvm_dev), str(image_path)], f"Attaching {image_path} image to {lvm_dev} ..."): return False
 
     return True
 
