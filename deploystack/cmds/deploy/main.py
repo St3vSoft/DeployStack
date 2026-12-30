@@ -261,6 +261,7 @@ def deploy(parser, args) -> None:
             install_horizon=parse_bool(horizon_flag),
             install_cinder=parse_bool(cinder_flag),
             install_manila=parse_bool(manila_flag),
+            install_heat=parse_bool(heat_flag),
 
             cinder=CinderConfig(
                 enabled_backends=cinder_enabled_backends,
