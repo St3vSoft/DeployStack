@@ -257,7 +257,7 @@ def run_setup_horizon(config):
 
     _write_resolv_conf(config)
 
-    if not install_pkgs():
+    if not install_pkgs(config):
         return False
 
     if not conf_horizon(config):

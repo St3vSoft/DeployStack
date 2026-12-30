@@ -87,6 +87,8 @@ def conf_heat(config):
 
 def finalize():
 
+    print()
+
     services_to_restart = []
 
     if service_exists("heat-api.service"):
