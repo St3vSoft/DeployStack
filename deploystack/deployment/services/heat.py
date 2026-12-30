@@ -10,7 +10,8 @@ heat_conf = "/etc/heat/heat.conf"
 def install_pkgs():
 
     if not apt_update() : return False
-    if not apt_install(["heat-api", "heat-api-cfn", "heat-engine"], "Installing Heat Packages ...") : return False
+    print()
+    if not apt_install(["heat-api", "heat-api-cfn", "heat-engine"], "Installing Heat Packages...") : return False
 
     return True
 
@@ -47,7 +48,7 @@ def conf_heat(config):
     set_conf_option(heat_conf, "DEFAULT", "stack_user_domain_name", stack_domain_name)
     set_conf_option(heat_conf, "DEFAULT", "deferred_auth_method", "trusts")
 
-    set_conf_option(heat_conf, "DEFAULT", "num_engine_workers", engine_workers)
+    set_conf_option(heat_conf, "DEFAULT", "num_engine_workers", str(engine_workers))
 
     set_conf_option(heat_conf, "keystone_authtoken", "www_authenticate_uri", f"http://{host_ip}:5000")
     set_conf_option(heat_conf, "keystone_authtoken", "region_name", os_region_name)
