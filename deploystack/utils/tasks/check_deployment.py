@@ -56,7 +56,6 @@ def _env_flag_enabled(var_name: str) -> bool:
     value = os.environ.get(var_name, "")
     return value.strip().lower() in ("1", "true", "yes", "on")
 
-
 def is_debug_enabled() -> bool:
     """Determine whether debugging is active for this module."""
     return _env_flag_enabled(DEBUG_ENV_VAR)
@@ -94,6 +93,7 @@ configure_logging()
 
 cinder_pkgs = ["cinder-api", "cinder-scheduler", "cinder-volume", "tgt"]
 manila_pkgs = ["manila-api", "manila-scheduler", "python3-manilaclient", "manila-share"]
+heat_pkgs = ["heat-api", "heat-api-cfn", "heat-engine"]
 
 class CheckCategory:
     SERVICES = "Services"
@@ -274,9 +274,7 @@ def check_deployment(include_endpoints: bool = True):
 
             if "cifs" in manila_protocols:
                 smb_conf = "/etc/samba/smb.conf"
-
                 samba_services = ["smbd.service"]
-
                 disable_netbios = get_conf_option(smb_conf, "global", "disable netbios")
                 
                 if service_exists("nmbd.service") and disable_netbios == "no":
@@ -285,9 +283,7 @@ def check_deployment(include_endpoints: bool = True):
                 add_packages_check(["samba", "samba-common-bin"])
                 add_config_files_check([smb_conf])
                 add_services_check(samba_services)
-
         if "nfs" in manila_protocols:
-
             add_packages_check(["nfs-kernel-server"])
 
             if service_exists("nfs-server.service"):
@@ -295,6 +291,26 @@ def check_deployment(include_endpoints: bool = True):
 
     if include_endpoints:
         add_endpoints_check(["identity", "compute", "image", "network"])
+
+    if any(is_package_installed(pkg) for pkg in heat_pkgs):
+        logger.debug("Heat detected: adding related checks")
+
+        add_packages_check(heat_pkgs)
+
+        heat_services = [
+            service for service in [
+                "heat-api",
+                "heat-api-cfn",
+                "heat-engine"
+            ]
+            if service_exists(f"{service}.service")
+        ]
+
+        add_services_check(heat_services)
+        add_config_files_check(["/etc/heat/heat.conf"])
+
+        if include_endpoints:
+            add_endpoints_check(["orchestration", "cloudformation"])
 
     for category, items, check_fn in checks:
         for item in items:
@@ -308,37 +324,30 @@ def check_deployment(include_endpoints: bool = True):
     return result
 
 def check_env_variables():
-
     missing = []
     empty = []
-
     for var in required_vars:
         value = os.environ.get(var)
         if value is None:
             missing.append(var)
         elif value.strip() == "":
             empty.append(var)
-
     if missing or empty:
         error_msg = []
-
         if missing:
             error_msg.append(f"Missing vars: {', '.join(missing)}")
         if empty:
             error_msg.append(f"Empty vars: {', '.join(empty)}")
-
         raise RuntimeError(" | ".join(error_msg))
 
 if __name__ == "__main__":
     import argparse
-
     parser = argparse.ArgumentParser(description="DeployStack deployment checks")
     parser.add_argument(
         "--debug",
         action="store_true",
         help=f"Enable debug logging (equivalent to setting {DEBUG_ENV_VAR}=1). "
-             "Do not use in production."
-    )
+             "Do not use in production.")
     args = parser.parse_args()
 
     if args.debug:
@@ -359,25 +368,19 @@ if __name__ == "__main__":
     endpoint_result = check_deployment(include_endpoints=True)
 
     print(endpoint_result)
-
     exit(0 if endpoint_result.ok else 1)
 
 def check_cinder_available() -> bool:
-
     if not all(is_package_installed(pkg) for pkg in cinder_pkgs): return False
-
     if not check_endpoint("volumev3"): return False
-
     if not all(check_service_active(service) for service in ["cinder-scheduler", "cinder-volume", "tgt"]) : return False
    
     return True
 
 def check_cinder_backup_available() -> bool:
-
     pkgs = cinder_pkgs + ["cinder-backup"]
 
     if not all(is_package_installed(pkg) for pkg in pkgs): return False
-
     if not all(check_service_active(service) for service in ["cinder-backup"]) : return False
 
     return True

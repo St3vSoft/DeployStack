@@ -5,7 +5,7 @@ import validators
 
 from ipaddress import ip_address, ip_network
 
-from .helpers import interface_exists, validate_ip, validate_cidr, is_loop_device, is_safe_lvm_device, validate_positive_int, is_valid_path, validate_port, is_valid_nfs_share, is_valid_nfs_options, ALLOWED_NFS_OPTIONS
+from .helpers import interface_exists, validate_ip, validate_cidr, is_loop_device, is_safe_lvm_device, is_valid_path, validate_port, is_valid_nfs_share, is_valid_nfs_options, ALLOWED_NFS_OPTIONS
 from ..core import colors
 from .parser import get
 
@@ -33,6 +33,9 @@ OPENSTACK_RESERVED_PORTS = {
 def _err(msg) -> None:
     print(f"{colors.RED}Error: {msg}{colors.RESET}")
 
+def _warn(msg) -> None:
+    print(f"{colors.YELLOW}Warning: {msg}{colors.RESET}")
+
 def validate_bool(config, field: str) -> bool:
     value = get(config, field, False)
     if isinstance(value, bool):
@@ -42,6 +45,30 @@ def validate_bool(config, field: str) -> bool:
     _err(f"'{value}' must be a boolean value (yes/no/True/False)")
     return False
 
+def validate_pw(config, field: str) -> bool:
+    password = get(config, field)
+    if not isinstance(password, str) or not password:
+        _err(f"'{field}' password is missing or invalid")
+        return False
+    if " " in password:
+        _err(f"'{field}' password invalid: contains spaces")
+        return False
+    if any(c in password for c in prohibited_pw_chars):
+        _err(f"'{field}' password invalid: contains illegal characters")
+        return False
+    return True
+
+def validate_positive_int(value, field):
+    try:
+        value = int(value)
+        if value <= 0:
+            _err(f"{field} must be greater than zero")
+            return None
+        return value
+    except ValueError:
+        _err(f"{field} must be an integer")
+        return None
+
 # --- Passwords ---
 def validate_passwords(config) -> bool:
     ok = True
@@ -49,16 +76,9 @@ def validate_passwords(config) -> bool:
     for key in required:
         value = get(config, f"passwords.{key}")
         if not value:
-            print(f"{colors.RED}Error: passwords.{key} is not set{colors.RESET}")
+            _err(f"passwords.{key} is not set")
             ok = False
-
-        if " " in value:
-            print(f"{colors.RED}Error: '{required}' password invalid: contains spaces{colors.RESET}")
-            ok = False
-        elif any(c in value for c in prohibited_pw_chars):
-            print(f"{colors.RED}Error: '{required}' password invalid: contains illegal characters{colors.RESET}")
-            ok = False
-
+        if not validate_pw(config, required) : ok = False
     return ok
 
 # --- Public network ---
@@ -71,40 +91,34 @@ def validate_host_network(config) -> bool:
     ]
 
     cidr_fields = ["network.HOST_IP_CIDR"]
-
     for field in cidr_fields:
         value = get(config, field)
         if not value:
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' is missing.{colors.RESET}")
+            _err(f"Field '{field}' is missing.")
         elif not validate_cidr(value, field):
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' has invalid CIDR: {value}{colors.RESET}")
-
+            _err(f"Field '{field}' has invalid CIDR: {value}")
     for field in host_network_fields:
         value = get(config, field)
         if not value:
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' is missing.{colors.RESET}")
+            _err(f"Field '{field}' is missing.")
         elif not validate_ip(value, field):
             ok = False
-
     dns_list = get(config, "network.HOST_DNS_SERVERS")
     if not dns_list:
         ok = False
-        print(f"{colors.RED}Error: Field 'network.HOST_DNS_SERVERS' is missing.{colors.RESET}")
+        _err(f"'network.HOST_DNS_SERVERS' is missing.")
     else:
         for dns in dns_list:
             if not validate_ip(dns, "network.HOST_DNS_SERVERS"):
                 ok = False
-
     host_domain = get(config, "network.HOST_DOMAIN") or ""
-
     if host_domain:
         if not validators.domain(host_domain) and not validators.hostname(host_domain):
-            print(f"{colors.RED}Error: Field 'network.HOST_DOMAIN' has invalid host/domain name{colors.RESET}")
+            _err(f"Field 'network.HOST_DOMAIN' has invalid host/domain name")
             ok = False
-
     return ok
 
 def validate_public_network(config) -> bool:
@@ -121,26 +135,23 @@ def validate_public_network(config) -> bool:
         value = get(config, field)
         if not value:
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' is missing.{colors.RESET}")
+            _err(f"Field '{field}' is missing.")
         elif not validate_cidr(value, field):
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' has invalid CIDR: {value}{colors.RESET}")
-
+            _err(f"Field '{field}' has invalid CIDR: {value}")
     for field in ip_fields:
         value = get(config, field)
         if not value:
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' is missing.{colors.RESET}")
+            _err(f"Field '{field}' is missing.")
         elif not validate_ip(value, field):
             ok = False
-            print(f"{colors.RED}Error: Field '{field}' has invalid IP: {value}{colors.RESET}")
-
+            _err(f"Field '{field}' has invalid IP: {value}")
     dns_servers = get(config, "neutron.public_network.PUBLIC_SUBNET_DNS_SERVERS", [])
     for i, dns in enumerate(dns_servers):
         if not validate_ip(dns, f"neutron.public_network.PUBLIC_SUBNET_DNS_SERVERS[{i}]"):
             ok = False
-            print(f"{colors.RED}Error: DNS server at index {i} is invalid: {dns}{colors.RESET}")
-
+            _err(f"DNS server at index {i} is invalid: {dns}")
     return ok
 
 def validate_bridges(config, bridges):
@@ -148,37 +159,26 @@ def validate_bridges(config, bridges):
     defined_bridges = set()
     defined_ports = set()
 
-    public_bridge_iface = (
-        get(config, "neutron.ovn.OVN_PUBLIC_BRIDGE_INTERFACE")
-        or get(config, "neutron.ovs.PUBLIC_BRIDGE_INTERFACE")
-    )
-
+    public_bridge_iface = (get(config, "neutron.ovn.OVN_PUBLIC_BRIDGE_INTERFACE") or get(config, "neutron.ovs.PUBLIC_BRIDGE_INTERFACE"))
     for i, bridge in enumerate(bridges):
         name = bridge.get("name")
         port = bridge.get("port")
-
         if not name:
-            print(f"{colors.RED}Error: bridge[{i}] missing 'name'{colors.RESET}")
+            _err(f"bridge[{i}] missing 'name'")
             ok = False
             continue
-
         if name in defined_bridges:
-            print(f"{colors.RED}Error: duplicate bridge '{name}'{colors.RESET}")
+            _err(f"duplicate bridge '{name}'")
             ok = False
-
         if port:
             if public_bridge_iface and port == public_bridge_iface:
-                print(f"{colors.RED}Error: public interface '{public_bridge_iface}' cannot be respecified.{colors.RESET}")
+                _err(f"public interface '{public_bridge_iface}' cannot be respecified.")
                 ok = False
-
             if port in defined_ports:
-                print(f"{colors.RED}Error: port '{port}' assigned more than once.{colors.RESET}")
+                _err(f"port '{port}' assigned more than once.")
                 ok = False
-
             defined_ports.add(port)
-
         defined_bridges.add(name)
-
     return ok, defined_bridges
 
 def validate_provider_networks(config, provider_networks, defined_bridges):
@@ -204,9 +204,8 @@ def validate_provider_networks(config, provider_networks, defined_bridges):
 
     for i, net in enumerate(provider_networks):
         net_name = net.get("name")
-
         if net_name in seen_names:
-            print(f"{colors.RED}Error: duplicate provider network name '{net_name}'{colors.RESET}")
+            _err(f"Error: duplicate provider network name '{net_name}'")
             ok = False
 
         seen_names.add(net_name)
@@ -214,68 +213,56 @@ def validate_provider_networks(config, provider_networks, defined_bridges):
         net_name = net.get("name")
         net_type = net.get("type")
         prefix = f"provider_networks[{i}] ('{net_name}')"
-
         subnet = net.get("subnet")
-
         bridge = net.get("bridge")
+
         if bridge and net_type == "flat":
             if bridge in seen_bridges:
-                print(f"{colors.YELLOW}Warning: bridge '{bridge}' is used by both '{seen_bridges[bridge]}' and '{net_name}' — this may cause conflicts{colors.RESET}")
+                _warn(f"bridge '{bridge}' is used by both '{seen_bridges[bridge]}' and '{net_name}' — this may cause conflicts")
             else:
                 seen_bridges[bridge] = net_name
-
         if not net_name:
-            print(f"{colors.RED}Error: missing network name at index {i}{colors.RESET}")
+            _err(f"missing network name at index {i}")
             ok = False
             continue
-
         if net_type != "local":
             if not net.get("bridge"):
-                print(f"{colors.RED}Error: {prefix} requires 'bridge' when type is '{net_type}'{colors.RESET}")
+                _err(f"{prefix} requires 'bridge' when type is '{net_type}'")
                 ok = False
-
         if net_type not in ["flat", "vlan", "local"]:
-            print(f"{colors.RED}Error: invalid type '{net_type}' in {prefix}{colors.RESET}")
+            _err(f"invalid type '{net_type}' in {prefix}")
             ok = False
             continue
-
         if net_type == "local" and net.get("bridge"):
-            print(f"{colors.YELLOW}Warning: {prefix} has 'bridge' set but type is 'local' — bridge will be ignored{colors.RESET}")
-
+            _warn(f"{prefix} has 'bridge' set but type is 'local' — bridge will be ignored")
         net_bridges = net.get("bridge", [])
         if isinstance(net_bridges, str):
             net_bridges = [net_bridges]
-
         bridge = net.get("bridge", "")
         if bridge.lower() in IGNORED_BRIDGES and subnet:
-            print(f"{colors.YELLOW}Warning: {prefix} is mapped to a default bridge ('{bridge}') and has a 'subnet' section — it will be ignored{colors.RESET}")
-
+            _warn(f"{prefix} is mapped to a default bridge ('{bridge}') and has a 'subnet' section — it will be ignored")
         for b in net_bridges:
             if b not in IGNORED_BRIDGES and b not in defined_bridges:
-                print(f"{colors.RED}Error: {prefix} references undefined bridge '{b}'{colors.RESET}")
+                _err(f"{prefix} references undefined bridge '{b}'")
                 ok = False       
-        
         if subnet:
             cidr = subnet.get("cidr")
-
             attach = subnet.get("attach_external_router") in (True, "yes", "true")
             is_ext = subnet.get("is_external") in (True, "yes", "true")
-
             if not cidr:
-                print(f"{colors.RED}Error: {prefix} subnet missing 'cidr'{colors.RESET}")
+                _err(f"{prefix} subnet missing 'cidr'")
                 ok = False
             else:
                 if not validate_cidr(cidr, f"{prefix} subnet.cidr"):
                     ok = False
                 else:
                     net_obj = ipaddress.ip_network(cidr, strict=False)
-
                     gateway = subnet.get("gateway")
                     if gateway:
                         if not validate_ip(gateway, f"{prefix} subnet.gateway"):
                             ok = False
                         elif ipaddress.ip_address(gateway) not in net_obj:
-                            print(f"{colors.RED}Error: {prefix} subnet.gateway '{gateway}' is not within '{cidr}'{colors.RESET}")
+                            _err(f"{prefix} subnet.gateway '{gateway}' is not within '{cidr}'")
                             ok = False
 
                     net_range = subnet.get("range", {})
@@ -283,43 +270,36 @@ def validate_provider_networks(config, provider_networks, defined_bridges):
                     end = net_range.get("end")
 
                     if bool(start) != bool(end):
-                        print(f"{colors.RED}Error: {prefix} subnet.range requires both 'start' and 'end'{colors.RESET}")
+                        _err(f"{prefix} subnet.range requires both 'start' and 'end'")
                         ok = False
-
                     if start:
                         if not validate_ip(start, f"{prefix} subnet.range.start"):
                             ok = False
                         elif ipaddress.ip_address(start) not in net_obj:
-                            print(f"{colors.RED}Error: {prefix} subnet.range.start '{start}' is not within '{cidr}'{colors.RESET}")
+                            _err(f"{prefix} subnet.range.start '{start}' is not within '{cidr}'")
                             ok = False
-
                     if end:
                         if not validate_ip(end, f"{prefix} subnet.range.end"):
                             ok = False
                         elif ipaddress.ip_address(end) not in net_obj:
-                            print(f"{colors.RED}Error: {prefix} subnet.range.end '{end}' is not within '{cidr}'{colors.RESET}")
+                            _err(f"{prefix} subnet.range.end '{end}' is not within '{cidr}'")
                             ok = False
-
                     if attach and not is_ext:
-                        print(f"{colors.RED}Error: {prefix} has 'attach_external_router: yes' but 'is_external' is not set{colors.RESET}")
+                        _err(f"{prefix} has 'attach_external_router: yes' but 'is_external' is not set")
                         ok = False
-
                     if start and end:
                         try:
                             if ipaddress.ip_address(start) >= ipaddress.ip_address(end):
-                                print(f"{colors.RED}Error: {prefix} subnet.range.start must be less than range.end{colors.RESET}")
+                                _err(f"{prefix} subnet.range.start must be less than range.end")
                                 ok = False
                         except ValueError:
                             pass
-
                     for j, dns in enumerate(subnet.get("dns", [])):
                         if not validate_ip(dns, f"{prefix} subnet.dns[{j}]"):
                             ok = False
-
     return ok
 
 def validate_default_security_group(config) -> bool:
-
     ok = True
 
     services_rules = get(config, "neutron.default_security_group.services", {})
@@ -331,7 +311,6 @@ def validate_default_security_group(config) -> bool:
         ok = False
         
     for name, rule in services_rules.items():
-
         if not rule.get("enabled"):
             continue
 
@@ -339,27 +318,22 @@ def validate_default_security_group(config) -> bool:
         port = rule.get("port")
 
         if protocol not in ALLOWED_PROTOCOLS:
-            print(f"{colors.RED}Error: Invalid protocol in {name}: {protocol}{colors.RESET}")
+            _err(f"Invalid protocol in {name}: {protocol}")
             ok = False
-
         if protocol == "icmp":
             if port is not None:
-                print(f"{colors.RED}Error: ICMP cannot have port: {name}{colors.RESET}")
+                _err(f"ICMP cannot have port: {name}")
                 ok = False
             continue
-
         if port is None:
-            print(f"[{colors.RED}Error: Missing port for {name}{colors.RESET}")
+            _err(f"Missing port for {name}")
             ok = False
-
         if not isinstance(port, int) or not (1 <= port <= 65535):
-            print(f"{colors.RED}Error: Invalid port in {name}: {port}{colors.RESET}")
+            _err(f"Invalid port in {name}: {port}")
             ok = False
-
         if not isinstance(rule.get("enabled"), bool):
-            print(f"{colors.RED}Error: enabled must be boolean in {name}{colors.RESET}")
+            _err(f"enabled must be boolean in {name}")
             ok = False
-
     return ok
 
 def parse_range(value, lo, hi, label):
@@ -574,7 +548,6 @@ def validate_tenant_networks(config, neutron_driver, tenant_types, defined_bridg
                 except:
                     _err(f"{label}.dns_servers contains an invalid IP '{d}'")
                     ok = False
-
         if "enable_dhcp" in net and not isinstance(net["enable_dhcp"], bool):
             _err(f"{label}.enable_dhcp must be true or false")
             ok = False
@@ -597,7 +570,6 @@ def validate_tenant_networks(config, neutron_driver, tenant_types, defined_bridg
     if net_type in ("flat", "vlan"):
         physnet = net.get("physnet")
         bridge = net.get("bridge")
-
         if not physnet:
             _err(f"{label}.physnet is required for {net_type} networks")
             ok = False
@@ -616,10 +588,7 @@ def validate_tenant_networks(config, neutron_driver, tenant_types, defined_bridg
             previous = physnet_bridges.get(physnet)
 
             if previous and previous != bridge:
-                _err(
-                    f"{label}: physnet '{physnet}' is already "
-                    f"mapped to bridge '{previous}'"
-                )
+                _err(f"{label}: physnet '{physnet}' is already mapped to bridge '{previous}'")
                 ok = False
             else:
                 physnet_bridges[physnet] = bridge
@@ -641,7 +610,6 @@ def validate_neutron(config) -> bool:
     neutron_driver = (get(config, "neutron.DRIVER") or "").lower()
 
     tenant_types = get(config, "neutron.tenant_network.TYPES") or []
-    ovs_create_bridges = get(config, "neutron.ovs.CREATE_BRIDGES")
     public_bridge_interface_ovs = get(config, "neutron.ovs.PUBLIC_BRIDGE_INTERFACE")
 
     provider_networks = get(config, "neutron.provider_networks", [])
@@ -649,20 +617,16 @@ def validate_neutron(config) -> bool:
 
     if isinstance(tenant_types, str):
         tenant_types = [tenant_types]
-
     tenant_types = [t.lower() for t in tenant_types]
-
     tenant_types = get(config, "neutron.tenant_network.TYPES")
     if not tenant_types:
         legacy = get(config, "neutron.tenant_network.TYPE")
         tenant_types = [legacy] if legacy else []
     if isinstance(tenant_types, str):
         tenant_types = [tenant_types]
-
     tenant_types = [str(t).lower() for t in tenant_types]
-
     if neutron_driver not in ("ovs", "ovn"):
-        print(f"{colors.RED}Error: neutron.DRIVER must be 'ovs' or 'ovn' (got '{neutron_driver}'){colors.RESET}")
+        _err(f"neutron.DRIVER must be 'ovs' or 'ovn' (got '{neutron_driver}')")
         ok = False
 
     # ==========================
@@ -672,27 +636,22 @@ def validate_neutron(config) -> bool:
         ovs_fields = [
             "neutron.ovs.PUBLIC_BRIDGE",
             "neutron.ovs.TENANT_BRIDGE",
-            "neutron.ovs.PUBLIC_BRIDGE_INTERFACE"
-        ]
+            "neutron.ovs.PUBLIC_BRIDGE_INTERFACE"]
         if "vxlan" in tenant_types:
             ovs_fields.append("neutron.ovs.TUNNEL_BRIDGE")
-
             vni_range = (get(config, "neutron.tenant_network.VNI_RANGE") or "").lower()
             if not vni_range:
-                print(f"{colors.RED}Error: VNI_RANGE must be set for VXLAN tenant networks{colors.RESET}")
+                _err(f"VNI_RANGE must be set for VXLAN tenant networks")
                 ok = False
-
         for field in ovs_fields:
             value = get(config, field)
             if not value:
-                print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                _err(f"'{field}' is not set")
                 ok = False
-
         if not validate_bool(config, field="neutron.ovs.CREATE_BRIDGES"):
             ok = False
-
         if public_bridge_interface_ovs and not interface_exists(public_bridge_interface_ovs):
-            print(f"{colors.RED}The interface '{public_bridge_interface_ovs}' specified in neutron.ovs.PUBLIC_BRIDGE_INTERFACE does not exist.{colors.RESET}")
+            _err(f"The interface '{public_bridge_interface_ovs}' specified in 'neutron.ovs.PUBLIC_BRIDGE_INTERFACE' does not exist.")
             ok = False
 
     # ==========================
@@ -703,57 +662,33 @@ def validate_neutron(config) -> bool:
             "neutron.ovn.OVN_PUBLIC_BRIDGE",
             "neutron.ovn.OVN_PUBLIC_BRIDGE_INTERFACE",
             "neutron.ovn.OVN_NB_PORT",
-            "neutron.ovn.OVN_SB_PORT",
-        ]
+            "neutron.ovn.OVN_SB_PORT",]
         for field in ovn_fields:
             value = get(config, field)
             if not value:
-                print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                _err(f"'{field}' is not set")
                 ok = False
-
         for tenant_type in tenant_types:
             if tenant_type not in VALID_TENANT_TYPES:
-                print(
-                    f"{colors.RED}Error: Invalid tenant network type "
-                    f"'{tenant_type}'{colors.RESET}"
-                )
+                _err(f"Invalid tenant network type '{tenant_type}'{colors.RESET}")
                 ok = False
-
         ovn_nb_port = validate_positive_int(get(config, ovn_fields[2]), ovn_fields[2])
         ovn_sb_port = validate_positive_int(get(config, ovn_fields[3]), ovn_fields[3])
-
         if ovn_nb_port is None:
             ok = False
-
         if ovn_sb_port is None:
             ok = False
-
         if ovn_nb_port is not None and not validate_port(ovn_nb_port):
-            print(
-                f"{colors.RED}Error: '{ovn_fields[2]}' contains an invalid port."
-                f"{colors.RESET}"
-            )
+            _err(f"'{ovn_fields[2]}' contains an invalid port.")
             ok = False
-
         if ovn_sb_port is not None and not validate_port(ovn_sb_port):
-            print(
-                f"{colors.RED}Error: '{ovn_fields[3]}' contains an invalid port."
-                f"{colors.RESET}"
-            )
+            _err(f"'{ovn_fields[3]}' contains an invalid port.")
             ok = False
-
         if ovn_nb_port in OPENSTACK_RESERVED_PORTS:
-            print(
-                f"{colors.RED}Error: '{ovn_fields[2]}' contains a reserved port."
-                f"{colors.RESET}"
-            )
+            _err(f"'{ovn_fields[2]}' contains a reserved port.")
             ok = False
-
         if ovn_sb_port in OPENSTACK_RESERVED_PORTS:
-            print(
-                f"{colors.RED}Error: '{ovn_fields[3]}' contains a reserved port."
-                f"{colors.RESET}"
-            )
+            _err(f"'{ovn_fields[3]}' contains a reserved port.")
             ok = False
 
     ok_bridges, defined_bridges = validate_bridges(config, bridges)
@@ -783,33 +718,25 @@ def validate_cinder_backup(config) -> bool:
 
     for field in cinder_backup_fields:
         if not get(config, field):
-            print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+            _err(f"'{field}' is not set")
             ok = False
     
     if backup_driver not in ("posix", "nfs"):
-        print(
-            f"{colors.RED}Error: Invalid value for 'cinder.backup.DRIVER' "
-            f"Allowed values are: ('posix', 'nfs').{colors.RESET}"
-        )
+        _err(f"Invalid value for 'cinder.backup.DRIVER' Allowed values are: ('posix', 'nfs').")
         ok = False
-
     if backup_driver == "posix":
         posix_backup = get(config, "cinder.backup.drivers.posix")
         posix_backup_path = get(config, "cinder.backup.drivers.posix.BACKUP_PATH")
-
         if not posix_backup:
-            print(f"{colors.RED}Error: 'cinder.backup.drivers.posix' section is missing{colors.RESET}")
+            _err(f"'cinder.backup.drivers.posix' section is missing")
             ok = False
-
         if not posix_backup_path:
-            print(f"{colors.RED}Error: 'cinder.backup.drivers.posix.BACKUP_PATH' is not set{colors.RESET}")
+            _err(f"'cinder.backup.drivers.posix.BACKUP_PATH' is not set")
             ok = False
-
         if not is_valid_path(posix_backup_path, "cinder.backup.drivers.posix.BACKUP_PATH"):
             ok = False
 
-    elif backup_driver == "nfs":
-        
+    elif backup_driver == "nfs":   
         nfs_backup = get(config, "cinder.backup.drivers.nfs")
         nfs_backup_fields = [
             "cinder.backup.drivers.nfs.NFS_SHARE",
@@ -825,26 +752,21 @@ def validate_cinder_backup(config) -> bool:
         nfs_extra_mount_options = get(config, "cinder.backup.drivers.nfs.MOUNT_OPTIONS")
 
         if not nfs_backup:
-            print(f"{colors.RED}Error: 'cinder.backup.drivers.nfs' section is missing{colors.RESET}")
+            _err(f"'cinder.backup.drivers.nfs' section is missing")
             ok = False
-
         for field in nfs_backup_fields:
             if not get(config, field):
-                print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                _err(f"'{field}' is not set")
                 ok = False
-
         if not is_valid_nfs_share(nfs_share):
-            print(f"{colors.RED}Error: '{nfs_backup_fields[0]}' is an invalid NFS Share syntax{colors.RESET}")
+            _err(f"'{nfs_backup_fields[0]}' is an invalid NFS Share syntax")
             ok = False
-
         if not is_valid_path(mount_point_base, nfs_backup_fields[1]):
             ok = False
-
         if nfs_extra_mount_options:
             if not is_valid_nfs_options(nfs_extra_mount_options):
-                print(f"{colors.RED}Error: 'cinder.backup.drivers.nfs.MOUNT_OPTIONS' contains invalid options\n\nThe valid options list are: {', '.join(ALLOWED_NFS_OPTIONS)}{colors.RESET}")
+                _err(f"'cinder.backup.drivers.nfs.MOUNT_OPTIONS' contains invalid options\n\nThe valid options list are: {', '.join(ALLOWED_NFS_OPTIONS)}")
                 ok = False
-
         if use_external_share:
             if not validate_bool(config, nfs_backup_fields[2]):
                 ok = False
@@ -857,10 +779,8 @@ def validate_cinder_backup(config) -> bool:
 
     for int_field in fields_to_validate_int:
         value = get(config, int_field)
-
         if validate_positive_int(value, int_field) is None:
             ok = False
-
     return ok
 
 # --- Cinder ---
@@ -868,10 +788,8 @@ def validate_cinder(config) -> bool:
     ok = True
 
     cinder_config = get(config, "cinder")
-
     enable_cinder_backup = get(config, "cinder.ENABLE_CINDER_BACKUP")
     enabled_backends = get(config, "cinder.ENABLED_BACKENDS", []) or []
-
     allowed_backends = {"lvm", "nfs"}
     volume_type_names = []
     backend_names = []
@@ -881,7 +799,7 @@ def validate_cinder(config) -> bool:
     OPENSTACK_RESERVED_PORTS.add(8776)
 
     if not cinder_config:
-        print(f"{colors.RED}Error: cinder section is missing{colors.RESET}")
+        _err(f"cinder section is missing")
         return False
 
     # ---------------------------------------------------------
@@ -889,49 +807,39 @@ def validate_cinder(config) -> bool:
     # ---------------------------------------------------------
 
     if not isinstance(enabled_backends, list):
-        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' must be a list{colors.RESET}")
+        _err("'cinder.ENABLED_BACKENDS' must be a list")
         ok = False
-
     if not enabled_backends:
-        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' must contain at least one backend{colors.RESET}")
+        _err(f"'cinder.ENABLED_BACKENDS' must contain at least one backend")
         ok = False
-
     if not all(isinstance(backend, str) and backend.strip() for backend in enabled_backends):
-        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' must contain non-empty strings{colors.RESET}")
+        _err(f"'cinder.ENABLED_BACKENDS' must contain non-empty strings")
         ok = False
-
     if len(enabled_backends) != len(set(enabled_backends)):
-        print(f"{colors.RED}Error: 'cinder.ENABLED_BACKENDS' contains duplicate backend names{colors.RESET}")
+        _err(f"'cinder.ENABLED_BACKENDS' contains duplicate backend names")
         ok = False
-
     if not default_volume_type:
-        print(f"{colors.RED}Error: 'cinder.DEFAULT_VOLUME_TYPE' is not set{colors.RESET}")
+        _err(f"'cinder.DEFAULT_VOLUME_TYPE' is not set")
         ok = False
-
     if not validate_bool(config, field="cinder.ENABLE_CINDER_BACKUP"):
         ok = False
 
     # ---------------------------------------------------------
     # Backend validation
     # ---------------------------------------------------------
-
     for backend in enabled_backends:
-
         backend = backend.strip()
         backend_prefix = f"cinder.backends.{backend}"
 
         driver = get(config, f"{backend_prefix}.DRIVER")
 
         if not driver:
-            print(f"{colors.RED}Error: '{backend_prefix}.DRIVER' is not set{colors.RESET}"
-            )
+            _err(f"'{backend_prefix}.DRIVER' is not set")
             ok = False
             continue
-
         driver = str(driver).strip().lower()
-
         if driver not in allowed_backends:
-            print(f"{colors.RED}Error: Unsupported Cinder driver '{driver}' for backend '{backend}'. Allowed drivers: lvm, nfs{colors.RESET}")
+            _err(f"Unsupported Cinder driver '{driver}' for backend '{backend}'. Allowed drivers: lvm, nfs")
             ok = False
             continue
 
@@ -940,39 +848,24 @@ def validate_cinder(config) -> bool:
         # -----------------------------------------------------
 
         backend_name = get(config, f"{backend_prefix}.BACKEND_NAME")
-
         volume_type_name = get(config, f"{backend_prefix}.VOLUME_TYPE_NAME")
 
         if not backend_name:
-            print(
-                f"{colors.RED}"
-                f"Error: '{backend_prefix}.BACKEND_NAME' is not set"
-                f"{colors.RESET}"
-            )
+            _err(f"'{backend_prefix}.BACKEND_NAME' is not set")
             ok = False
         else:
-            backend_names.append(
-                str(backend_name).strip()
-            )
-
+            backend_names.append(str(backend_name).strip())
         if not volume_type_name:
-            print(
-                f"{colors.RED}"
-                f"Error: '{backend_prefix}.VOLUME_TYPE_NAME' is not set"
-                f"{colors.RESET}"
-            )
+            _err(f"'{backend_prefix}.VOLUME_TYPE_NAME' is not set")
             ok = False
         else:
-            volume_type_names.append(
-                str(volume_type_name).strip()
-            )
+            volume_type_names.append(str(volume_type_name).strip())
 
         # -----------------------------------------------------
         # LVM backend
         # -----------------------------------------------------
 
         if driver == "lvm":
-
             required_fields = [
                 f"{backend_prefix}.BACKEND_NAME",
                 f"{backend_prefix}.VOLUME_TYPE_NAME",
@@ -984,11 +877,7 @@ def validate_cinder(config) -> bool:
 
             for field in required_fields:
                 if not get(config, field):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{field}' is not set"
-                        f"{colors.RESET}"
-                    )
+                    _err(f"'{field}' is not set {colors.RESET}")
                     ok = False
 
             # -------------------------------------------------
@@ -996,53 +885,20 @@ def validate_cinder(config) -> bool:
             # -------------------------------------------------
 
             physical_volume = (get(config, f"{backend_prefix}.storage.PHYSICAL_VOLUME") or "").strip()
-
             if physical_volume:
-
                 if not os.path.exists(physical_volume):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: PHYSICAL_VOLUME '{physical_volume}' "
-                        f"does not exist"
-                        f"{colors.RESET}"
-                    )
+                    _err(f"PHYSICAL_VOLUME '{physical_volume}' does not exist")
                     ok = False
-
-                elif (
-                    not physical_volume.startswith("/dev/")
-                    or physical_volume.startswith("/dev/loop")
-                    or is_loop_device(physical_volume)
-                ):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: loop devices are not allowed as "
-                        f"Physical Volume ({physical_volume})"
-                        f"{colors.RESET}"
-                    )
+                elif (not physical_volume.startswith("/dev/") or physical_volume.startswith("/dev/loop") or is_loop_device(physical_volume)):
+                    _err(f"loop devices are not allowed as Physical Volume ({physical_volume})")
                     ok = False
-
                 elif not is_safe_lvm_device(physical_volume):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: Unsafe LVM device blocked for security: "
-                        f"{physical_volume}"
-                        f"{colors.RESET}"
-                    )
+                    print(f"Unsafe LVM device blocked for security: {physical_volume}")
                     ok = False
-
             else:
-
-                image_path_field = (
-                    f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_IMAGE_FILE_PATH"
-                )
-
-                image_size_field = (
-                    f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_IMAGE_SIZE_IN_GB"
-                )
-
-                loop_path_field = (
-                    f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH"
-                )
+                image_path_field = (f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_IMAGE_FILE_PATH")
+                image_size_field = (f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_IMAGE_SIZE_IN_GB")
+                loop_path_field = (f"{backend_prefix}.storage.loopback.CINDER_VOLUME_LVM_PHYSICAL_PV_LOOP_PATH")
 
                 required_loopback_fields = [
                     image_path_field,
@@ -1052,18 +908,10 @@ def validate_cinder(config) -> bool:
 
                 for field in required_loopback_fields:
                     if not get(config, field):
-                        print(
-                            f"{colors.RED}"
-                            f"Error: '{field}' is not set"
-                            f"{colors.RESET}"
-                        )
+                        _err(f"'{field}' is not set")
                         ok = False
 
-                image_path = get(
-                    config,
-                    image_path_field
-                )
-
+                image_path = get(config, image_path_field)
                 loop_path = (get(config, loop_path_field) or "").strip().lower()
                 image_size_raw = get(config, image_size_field)
 
@@ -1075,64 +923,27 @@ def validate_cinder(config) -> bool:
                 if image_path:
                     if not is_valid_path(image_path, image_path_field):
                         ok = False
-
                     else:
                         directory = (os.path.dirname(image_path) or "/")
-
                         while not os.path.exists(directory):
                             parent = os.path.dirname(directory)
-
                             if parent == directory:
                                 directory = "/"
                                 break
-
                             directory = parent
-
                         try:
-                            _, _, free = shutil.disk_usage(
-                                directory
-                            )
-
+                            _, _, free = shutil.disk_usage(directory)
                             free_gb = free / (1024 ** 3)
-
-                            if ( image_size is not None and image_size > free_gb):
-                                print(
-                                    f"{colors.YELLOW}"
-                                    f"Warning: the requested Cinder LVM "
-                                    f"image size ({image_size} GB) exceeds "
-                                    f"the available disk space "
-                                    f"({free_gb:.2f} GB). The sparse file "
-                                    f"will be created successfully, but "
-                                    f"the volume group may run out of "
-                                    f"space as volumes are written."
-                                    f"{colors.RESET}"
-                                )
-
+                            if (image_size is not None and image_size > free_gb):
+                                _warn(f"the requested Cinder LVM image size ({image_size} GB) exceeds the available disk space ({free_gb:.2f} GB). The sparse file will be created successfully, but the volume group may run out of space as volumes are written.")
                         except FileNotFoundError:
-                            print(
-                                f"{colors.RED}"
-                                f"Error: cannot determine disk usage "
-                                f"for {directory}"
-                                f"{colors.RESET}"
-                            )
-
+                            _err(f"cannot determine disk usage for {directory}")
                             ok = False
-
                 if loop_path:
-
-                    if not is_valid_path(
-                        loop_path,
-                        loop_path_field
-                    ):
+                    if not is_valid_path(loop_path, loop_path_field):
                         ok = False
-
                     if not loop_path.startswith("/dev/loop"):
-                        print(
-                            f"{colors.RED}"
-                            f"Error: '{loop_path_field}' must be "
-                            f"a loop device, found '{loop_path}'"
-                            f"{colors.RESET}"
-                        )
+                        _err(f"'{loop_path_field}' must be a loop device, found '{loop_path}'")
                         ok = False
 
             # -------------------------------------------------
@@ -1143,22 +954,13 @@ def validate_cinder(config) -> bool:
 
             if isinstance(target_ip, dict):
                 pass
-
             elif (isinstance(target_ip, str) and "{network.HOST_IP}" in target_ip):
                 pass
-
             elif target_ip:
                 if not validate_ip(target_ip, f"{backend_prefix}.TARGET_IP_ADDRESS"):
                     ok = False
-
             else:
-                print(
-                    f"{colors.RED}"
-                    f"Error: '{backend_prefix}.TARGET_IP_ADDRESS' "
-                    f"is not set"
-                    f"{colors.RESET}"
-                )
-
+                _err(f"'{backend_prefix}.TARGET_IP_ADDRESS' is not set")
                 ok = False
 
             # -------------------------------------------------
@@ -1166,26 +968,11 @@ def validate_cinder(config) -> bool:
             # -------------------------------------------------
 
             volume_clear = (get(config, f"{backend_prefix}.VOLUME_CLEAR") or "").lower()
-
             if volume_clear not in ("zero", "shred", "none"):
-                print(
-                    f"{colors.RED}"
-                    f"Error: Invalid value for "
-                    f"'{backend_prefix}.VOLUME_CLEAR'. "
-                    f"Allowed values are: zero, shred, none."
-                    f"{colors.RESET}"
-                )
+                _err(f"Invalid value for '{backend_prefix}.VOLUME_CLEAR'. Allowed values are: zero, shred, none.")
                 ok = False
-
-            volume_clear_size = get(
-                config,
-                f"{backend_prefix}.VOLUME_CLEAR_SIZE"
-            )
-
-            if validate_positive_int(
-                volume_clear_size,
-                f"{backend_prefix}.VOLUME_CLEAR_SIZE"
-            ) is None:
+            volume_clear_size = get(config, f"{backend_prefix}.VOLUME_CLEAR_SIZE")
+            if validate_positive_int(volume_clear_size, f"{backend_prefix}.VOLUME_CLEAR_SIZE") is None:
                 ok = False
 
         # -----------------------------------------------------
@@ -1193,7 +980,6 @@ def validate_cinder(config) -> bool:
         # -----------------------------------------------------
 
         elif driver == "nfs":
-
             required_fields = [
                 f"{backend_prefix}.BACKEND_NAME",
                 f"{backend_prefix}.VOLUME_TYPE_NAME",
@@ -1202,90 +988,32 @@ def validate_cinder(config) -> bool:
             ]
 
             for field in required_fields:
-
                 if not get(config, field):
-
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{field}' is not set"
-                        f"{colors.RESET}"
-                    )
-
+                    _err(f"'{field}' is not set")
                     ok = False
 
-            nfs_share = get(
-                config,
-                f"{backend_prefix}.NFS_SHARE"
-            )
-
-            mount_point_base = get(
-                config,
-                f"{backend_prefix}.MOUNT_POINT_BASE"
-            )
-
-            mount_options = get(
-                config,
-                f"{backend_prefix}.MOUNT_OPTIONS"
-            )
-
-            sparsed_volumes = get(
-                config,
-                f"{backend_prefix}.NFS_SPARSED_VOLUMES"
-            )
-
-            enabled_snapshots = get(
-                config,
-                f"{backend_prefix}.ENABLE_SNAPSHOTS"
-            )
-
-            use_external_share = get(
-                config,
-                f"{backend_prefix}.USE_EXTERNAL_SHARE"
-            )
+            nfs_share = get(config, f"{backend_prefix}.NFS_SHARE")
+            mount_point_base = get( config, f"{backend_prefix}.MOUNT_POINT_BASE")
+            mount_options = get( config, f"{backend_prefix}.MOUNT_OPTIONS")
+            sparsed_volumes = get(config, f"{backend_prefix}.NFS_SPARSED_VOLUMES")
+            enabled_snapshots = get(config, f"{backend_prefix}.ENABLE_SNAPSHOTS")
+            use_external_share = get(config, f"{backend_prefix}.USE_EXTERNAL_SHARE")
 
             if nfs_share and not is_valid_nfs_share(nfs_share):
-                print(
-                    f"{colors.RED}"
-                    f"Error: '{backend_prefix}.NFS_SHARE' "
-                    f"is an invalid NFS Share syntax"
-                    f"{colors.RESET}"
-                )
+                _err(f"'{backend_prefix}.NFS_SHARE' is an invalid NFS Share syntax")
                 ok = False
-
             if mount_point_base and not is_valid_path(mount_point_base, f"{backend_prefix}.MOUNT_POINT_BASE"):
                 ok = False
-
             if mount_options:
-
-                if not is_valid_nfs_options(
-                    mount_options
-                ):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: '{backend_prefix}.MOUNT_OPTIONS' "
-                        f"contains invalid options.\n\n"
-                        f"The valid options list are: "
-                        f"{', '.join(ALLOWED_NFS_OPTIONS)}"
-                        f"{colors.RESET}"
-                    )
+                if not is_valid_nfs_options(mount_options):
+                    _err(f"'{backend_prefix}.MOUNT_OPTIONS' contains invalid options.\n\nThe valid options list are: {', '.join(ALLOWED_NFS_OPTIONS)}")
                     ok = False
-
             if sparsed_volumes:
-
                 sparsed_volumes = str(sparsed_volumes).lower()
-
                 if sparsed_volumes not in ("sparse", "thick"):
-                    print(
-                        f"{colors.RED}"
-                        f"Error: Invalid value for "
-                        f"'{backend_prefix}.NFS_SPARSED_VOLUMES'. "
-                        f"Allowed values are: sparse, thick."
-                        f"{colors.RESET}"
-                    )
+                    _err(f"Invalid value for '{backend_prefix}.NFS_SPARSED_VOLUMES'. Allowed values are: sparse, thick.")
                     ok = False
-
             if use_external_share:
-
                 use_external_share = str(use_external_share).lower()
                 if not validate_bool(config, field=f"{backend_prefix}.USE_EXTERNAL_SHARE"):
                     ok = False
@@ -1296,27 +1024,17 @@ def validate_cinder(config) -> bool:
             ]
 
             for ratio_field in ratios_fields:
-
-                ratio = get(
-                    config,
-                    ratio_field,
-                    None
-                )
-
+                ratio = get(config, ratio_field, None)
                 if ratio is None:
                     continue
-
                 try:
                     float_val = float(ratio)
-
                     if not 0 <= float_val <= 1:
                         _err(f"{ratio_field}' must be between 0 and 1, found: {ratio}")
                         ok = False
-
                 except (TypeError, ValueError):
                     _err(f"{ratio_field}' must be a decimal number, found: {ratio}")
                     ok = False
-
             if enabled_snapshots:
                 enabled_snapshots = str(enabled_snapshots).lower()
                 if not validate_bool(config, field=f"{backend_prefix}.ENABLE_SNAPSHOTS"):
@@ -1327,38 +1045,14 @@ def validate_cinder(config) -> bool:
     # ---------------------------------------------------------
 
     if len(backend_names) != len(set(backend_names)):
-
-        print(
-            f"{colors.RED}"
-            f"Error: Cinder BACKEND_NAME values must be unique"
-            f"{colors.RESET}"
-        )
-
+        print("Cinder BACKEND_NAME values must be unique")
         ok = False
-
     if len(volume_type_names) != len(set(volume_type_names)):
-
-        print(
-            f"{colors.RED}"
-            f"Error: Cinder VOLUME_TYPE_NAME values must be unique"
-            f"{colors.RESET}"
-        )
-
+        _err("Cinder VOLUME_TYPE_NAME values must be unique")
         ok = False
-
     if default_volume_type:
-
         if default_volume_type not in volume_type_names:
-
-            print(
-                f"{colors.RED}"
-                f"Error: default volume type "
-                f"'{default_volume_type}' is not configured. "
-                f"Available types: "
-                f"{', '.join(volume_type_names)}"
-                f"{colors.RESET}"
-            )
-
+            _err(f"default volume type '{default_volume_type}' is not configured. Available types: {', '.join(volume_type_names)}")
             ok = False
 
     # ---------------------------------------------------------
@@ -1368,7 +1062,6 @@ def validate_cinder(config) -> bool:
     if enable_cinder_backup == "yes":
         if not validate_cinder_backup(config):
             ok = False
-    
     return ok
 
 # --- Manila ---
@@ -1376,19 +1069,18 @@ def validate_manila(config) -> bool:
     ok = True
 
     valid_backends = [
-            "lvm",
-            "generic"
-        ]
+        "lvm",
+        "generic"]
     
     valid_protocols = [
-            "NFS",
-            "CIFS"
-        ]
+        "NFS",
+        "CIFS"
+    ]
     
     valid_helpers = {
-            "NFS": "manila.share.drivers.helpers.NFSHelper",
-            "CIFS": "manila.share.drivers.helpers.NASHelper",
-        }
+        "NFS": "manila.share.drivers.helpers.NFSHelper",
+        "CIFS": "manila.share.drivers.helpers.NASHelper",
+    }
 
     manila_config = get(config, "manila")
 
@@ -1409,80 +1101,58 @@ def validate_manila(config) -> bool:
 
     if isinstance(share_protocols, str):
         share_protocols = [share_protocols]
-
     if isinstance(share_helpers, dict):
         share_helpers = [share_helpers]
 
     share_protocols = [p.upper() for p in share_protocols]
 
     if not manila_config:
-        print(f"{colors.RED}Error: manila section is missing{colors.RESET}")
+        _err(f"manila section is missing")
         return False
-
     if not validate_bool(config, field="manila.CREATE_SHARES"):
         ok = False
-
     if not enabled_backend:
-        print(f"{colors.RED}Error: manila.backend is missing{colors.RESET}")
+        _err(f"manila.backend is missing")
         ok = False
-
     if not create_shares:
-        print(f"{colors.RED}Error: manila.CREATE_SHARES is missing{colors.RESET}")
+        _err(f"manila.CREATE_SHARES is missing")
         ok = False
-
     if not share_protocols:
-        print(f"{colors.RED}Error: manila.SHARE_PROTOCOLS is empty{colors.RESET}")
+        _err(f"manila.SHARE_PROTOCOLS is empty")
         ok = False
-
     if not share_helpers:
-        print(f"{colors.RED}Error: manila.SHARE_HELPERS is empty{colors.RESET}")
+        _err(f"manila.SHARE_HELPERS is empty")
         ok = False
-
     if enabled_backend not in valid_backends:
-        print(f"{colors.RED}Error: manila.backend '{enabled_backend}' "
-        f"is not a valid backend{colors.RESET}"
-    )
+        _err(f"manila.backend '{enabled_backend}' is not a valid backend")
         ok = False
-
     for protocol in share_protocols:
         if protocol not in valid_protocols:
-            print(f"{colors.RED}Error: manila.SHARE_PROTOCOLS.{protocol} "
-                f"is not a valid protocol type{colors.RESET}"
-            )
+            _err(f"manila.SHARE_PROTOCOLS.{protocol} is not a valid protocol type")
             ok = False
 
     for helper in share_helpers:
         if not isinstance(helper, dict):
-            print(f"{colors.RED}Error: invalid format for manila.SHARE_HELPERS entry '{helper}'{colors.RESET}")
+            _err(f"invalid format for manila.SHARE_HELPERS entry '{helper}'")
             ok = False
             continue
-
         for helper_type, helper_config in helper.items():
             helper_type = helper_type.upper()
             helper_name = (helper_config or {}).get("name")
-
             if not helper_name:
-                print(f"{colors.RED}Error: manila.SHARE_HELPERS.{helper_type}.name is missing{colors.RESET}")
+                _err(f"manila.SHARE_HELPERS.{helper_type}.name is missing")
                 ok = False
                 continue
-
             expected = valid_helpers.get(helper_type)
-
             if expected is None:
-                print(f"{colors.RED}Error: manila.SHARE_HELPERS.{helper_type} "
-                      f"is not a valid protocol type{colors.RESET}")
-                
+                _err(f"manila.SHARE_HELPERS.{helper_type} is not a valid protocol type")        
                 ok = False
                 continue
-
             if helper_name != expected:
-                print(f"{colors.RED}Error: invalid helper for {helper_type}: "
-                    f"expected '{expected}', got '{helper_name}'{colors.RESET}"
-                )
+                _err(f"invalid helper for {helper_type}: expected '{expected}', got '{helper_name}'")
                 ok = False
 
     if enabled_backend == "lvm":
-
         size = None
 
         lvm_config = get(config, "manila.backends.lvm")
@@ -1505,129 +1175,84 @@ def validate_manila(config) -> bool:
             "manila.backends.lvm.SHARE_EXPORT_IP",
             "manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS"
         ]
-
         for protocol in share_protocols:
             if "CIFS" in protocol:
                 samba_fields = [
                     "manila.backends.lvm.samba.SAMBA_SERVER_USER",
-                    "manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD",
-                ]
-
+                    "manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD"]
                 for field in samba_fields:
                     if not get(config, field) :
-                        print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                        _err(f"'{field}' is not set")
                         ok = False
-
-                samba_password = get(config, "manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD")
-
-                if " " in samba_password:
-                    print(f"{colors.RED}Error: 'manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD' password invalid: contains spaces{colors.RESET}")
-                    ok = False
-                elif any(c in samba_password for c in prohibited_pw_chars):
-                    print(f"{colors.RED}Error: 'manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD' password invalid: contains illegal characters{colors.RESET}")
-                    ok = False
-
+                if not validate_pw(config, field="manila.backends.lvm.samba.SAMBA_SERVER_USER_PASSWORD") : ok = False
         if not lvm_config:
-            print(f"{colors.RED}Error: manila.backends.lvm section is missing{colors.RESET}")
+            _err(f"manila.backends.lvm section is missing")
             return False
-
         for field in lvm_backend_fields:
             if not get(config, field) :
-                print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                _err(f"'{field}' is not set")
                 ok = False
-
         if lvm_physical_volume:
             if not os.path.exists(lvm_physical_volume):
-                print(f"{colors.RED}Error: PHYSICAL_VOLUME '{lvm_physical_volume}' does not exist{colors.RESET}")
+                _err(f"PHYSICAL_VOLUME '{lvm_physical_volume}' does not exist")
                 ok = False
             else:
-                if (
-                    not lvm_physical_volume.startswith("/dev/")
-                    or lvm_physical_volume.startswith("/dev/loop")
-                    or is_loop_device(lvm_physical_volume)
-                ):
-                    print(f"{colors.RED}Error: loop devices are not allowed as Physical Volume "
-                        f"({lvm_physical_volume}){colors.RESET}")
+                if (not lvm_physical_volume.startswith("/dev/") or lvm_physical_volume.startswith("/dev/loop") \
+                    or is_loop_device(lvm_physical_volume)):
+                    _err(f"loop devices are not allowed as Physical Volume ({lvm_physical_volume})")
                     ok = False
                 elif not is_safe_lvm_device(lvm_physical_volume):
-                    print(f"{colors.RED}Error: Unsafe LVM device blocked for security: "
-                        f"{lvm_physical_volume}{colors.RESET}")
+                    _err(f"Unsafe LVM device blocked for security: {lvm_physical_volume}")
                     ok = False
         else:
             if lvm_backend_size_raw:
-
                 loopback_lvm_size = validate_positive_int(lvm_backend_size_raw, "manila.backends.lvm.storage.loopback.MANILA_LVM_IMAGE_SIZE_IN_GB")
-
                 if loopback_lvm_size is None:
                     ok = False
                 else:
                     size = loopback_lvm_size
-
             required_lvm_loopback_fields = [
                 "manila.backends.lvm.storage.loopback.MANILA_LVM_IMAGE_FILE_PATH",
                 "manila.backends.lvm.storage.loopback.MANILA_LVM_IMAGE_SIZE_IN_GB",
                 "manila.backends.lvm.storage.loopback.MANILA_LVM_LOOP_PATH",
             ]
-
             for field in required_lvm_loopback_fields:
                 if not get(config, field) :
-                    print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                    _err(f"'{field}' is not set")
                     ok = False
 
             lvm_loop_image_path = (get(config, "manila.backends.lvm.storage.loopback.MANILA_LVM_IMAGE_FILE_PATH") or "").lower()
             lvm_loop_path = (get(config, "manila.backends.lvm.storage.loopback.MANILA_LVM_LOOP_PATH") or "").lower()
-
             if not is_valid_path(lvm_loop_image_path, required_lvm_loopback_fields[0]):
                 ok = False
-
             if not is_valid_path(lvm_loop_path, required_lvm_loopback_fields[2]):
                 ok = False
-
             if lvm_loop_path and not lvm_loop_path.startswith("/dev/loop"):
-                print(f"{colors.RED}Error: MANILA_LVM_LOOP_PATH must be a loop device, "
-                    f"found '{lvm_loop_path}'{colors.RESET}")
+                _err(f"'MANILA_LVM_LOOP_PATH' must be a loop device, found '{lvm_loop_path}'")
                 ok = False
-
             if lvm_backend_path:
                 directory = os.path.dirname(lvm_backend_path) or "/"
-    
                 while not os.path.exists(directory):
                     parent = os.path.dirname(directory)
                     if parent == directory:
                         directory = "/"
                         break
                     directory = parent
-    
                 try:
                     _, _, free = shutil.disk_usage(directory)
                     free_gb = free / (1024**3)
-    
                     if size is not None and size > free_gb:
-                        print(
-                            f"{colors.YELLOW}Warning: the requested Manila LVM image size ({size} GB) exceeds "
-                            f"the available disk space ({free_gb:.2f} GB). "
-                            f"The sparse file will be created successfully, but the volume group may run out "
-                            f"of space as volumes are written.{colors.RESET}"
-                        )
-    
+                        _warn(f"the requested Manila LVM image size ({size} GB) exceeds the available disk space ({free_gb:.2f} GB). The sparse file will be created successfully, but the volume group may run out of space as volumes are written.")
                 except FileNotFoundError:
-                    print(f"{colors.RED}Error: cannot determine disk usage for {directory}{colors.RESET}")
+                    _err(f"cannot determine disk usage for {directory}")
                     ok = False
-    
         if lvm_share_driver != "manila.share.drivers.lvm.LVMShareDriver":
-            print(f"{colors.RED}Error: invalid LVM share driver '{lvm_share_driver}'. "
-                f"Expected 'manila.share.drivers.lvm.LVMShareDriver'{colors.RESET}")
+            _err(f"invalid LVM share driver '{lvm_share_driver}'. Expected 'manila.share.drivers.lvm.LVMShareDriver'{colors.RESET}")
             ok = False
-
         if validate_ip(lvm_share_export_ip, "manila.backends.lvm.SHARE_EXPORT_IP"):
             share_export_ip = ipaddress.ip_address(lvm_share_export_ip)
-
             if not share_export_ip.is_private:
-                print(
-                    f"{colors.RED}Error: IP address '{share_export_ip}' "
-                    f"in manila.backends.lvm.SHARE_EXPORT_IP is not a private address. "
-                    f"A private IP address is required{colors.RESET}"
-                )
+                _err(f"IP address '{share_export_ip}' in manila.backends.lvm.SHARE_EXPORT_IP is not a private address. A private IP address is required")
                 ok = False
         else:
             ok = False
@@ -1642,7 +1267,6 @@ def validate_manila(config) -> bool:
         generic_service_flavor_ram = (get(config, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.RAM") or "")
         generic_service_flavor_vcpus = (get(config, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.VCPUS") or "")
         generic_service_flavor_disk = (get(config, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.DISK") or "")
-
         
         provider_networks = get(config, "neutron.provider_networks") or []
 
@@ -1661,130 +1285,99 @@ def validate_manila(config) -> bool:
         ]
 
         if not generic_config:
-            print(f"{colors.RED}Error: manila.backends.generic section is missing{colors.RESET}")
+            _err("'manila.backends.generic' section is missing")
             ok = False
-
         for field in generic_backend_fields:
             if not get(config, field) :
-                print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+                _err(f"'{field}' is not set")
                 ok = False
-
         if not include_cinder:
-            print(f"{colors.RED}Error: Manila Generic backend requires Cinder service to be enabled{colors.RESET}")
+            _err("Manila Generic backend requires Cinder service to be enabled")
             return False
-
         if not validate_bool(config, field="manila.backends.generic.CONNECT_SHARE_SERVER_TO_TENANT_NETWORK"):
             ok = False
-
         if not isinstance(service_networks, list):
-            print(f"{colors.RED}Error: manila.backends.generic.service_networks must be a list{colors.RESET}")
+            _err(f"Error: manila.backends.generic.service_networks must be a list")
             ok = False
-
         if not service_networks:
-            print(f"{colors.RED}Error: manila.backends.generic.service_networks is empty{colors.RESET}")
+            _err(f"Error: manila.backends.generic.service_networks is empty")
             ok = False
-
         provider_network_names = set()
         tenant_network_names = set()
 
         tenant_network = get(config, "neutron.tenant_network", [])
         tenant_networks = get(config, "neutron.tenant_network.networks", [])
-
         if not isinstance(tenant_networks, list):
-            print(f"{colors.RED}Error: neutron.tenant_network.networks must be a list{colors.RESET}")
+            _err(f"'neutron.tenant_network.networks' must be a list")
             ok = False
         else:
             for tenant in tenant_networks:
                 if not isinstance(tenant, dict):
-                    print(f"{colors.RED}Error: invalid neutron.tenant_network.networks entry '{tenant}'{colors.RESET}")
+                    _err(f"invalid neutron.tenant_network.networks entry '{tenant}'")
                     ok = False
                     continue
-
                 name = tenant.get("name")
-
                 if not name:
-                    print(f"{colors.RED}Error: neutron.tenant_network.networks.name is missing{colors.RESET}")
+                    _err(f"neutron.tenant_network.networks.name is missing")
                     ok = False
                     continue
-
                 name = name.lower()
-
                 if name in tenant_network_names:
-                    print(f"{colors.RED}Error: duplicate neutron.tenant_network.networks.name '{name}'{colors.RESET}")
+                    _err(f"duplicate neutron.tenant_network.networks.name '{name}'")
                     ok = False
-
                 tenant_network_names.add(name)
-
         allowed_neutron_networks = set(tenant_network_names)
-
         if not isinstance(provider_networks, list):
-            print(f"{colors.RED}Error: neutron.provider_networks must be a list{colors.RESET}")
+            _err(f"neutron.provider_networks must be a list")
             ok = False
         else:
             for provider in provider_networks:
                 if not isinstance(provider, dict):
-                    print(f"{colors.RED}Error: invalid neutron.provider_networks entry '{provider}'{colors.RESET}")
+                    _err(f"invalid neutron.provider_networks entry '{provider}'")
                     ok = False
                     continue
-
                 name = provider.get("name")
-
                 if not name:
-                    print(f"{colors.RED}Error: neutron.provider_networks.name is missing{colors.RESET}")
+                    _err(f"neutron.provider_networks.name is missing")
                     ok = False
                     continue
-
                 name = name.lower()
-
                 if name in provider_network_names:
-                    print(f"{colors.RED}Error: duplicate neutron.provider_networks.name '{name}'{colors.RESET}")
+                    _err(f"duplicate neutron.provider_networks.name '{name}'")
                     ok = False
-
                 provider_network_names.add(name)
 
             allowed_neutron_networks |= provider_network_names
-
         service_network_names = set()
-
         for network in service_networks:
             if not isinstance(network, dict):
-                print(f"{colors.RED}Error: invalid service_networks entry '{network}'{colors.RESET}")
+                _err(f"invalid service_networks entry '{network}'")
                 ok = False
                 continue
 
             name = network.get("name")
             neutron_network = network.get("neutron_network")
-
             if not name:
-                print(f"{colors.RED}Error: service_networks.name is missing{colors.RESET}")
+                _err("service_networks.name is missing")
                 ok = False
                 continue
-
             name = name.lower()
-
             if name in service_network_names:
-                print(f"{colors.RED}Error: duplicate service_networks.name '{name}'{colors.RESET}")
+                _err(f"duplicate service_networks.name '{name}'")
                 ok = False
-
             service_network_names.add(name)
-
             if not neutron_network:
-                print(f"{colors.RED}Error: service_networks.neutron_network is missing{colors.RESET}")
+                _err(f"service_networks.neutron_network is missing")
                 ok = False
                 continue
-
             neutron_network = neutron_network.lower()
-
             overlap = tenant_network_names & provider_network_names
             if overlap:
-                print(f"{colors.RED}Error: names used both in tenant_network and provider_networks: {sorted(overlap)}{colors.RESET}")
+                _err(f"names used both in tenant_network and provider_networks: {sorted(overlap)}")
                 ok = False
-
             if neutron_network not in allowed_neutron_networks:
-                print(f"{colors.RED}Error: invalid neutron_network '{neutron_network}'. "
-                    f"Available neutron networks: {list(allowed_neutron_networks)}{colors.RESET}")
+                _err(f"invalid neutron_network '{neutron_network}'. Available neutron networks: {list(allowed_neutron_networks)}")
                 ok = False
-
         flavor_id = validate_positive_int(generic_service_flavor_id, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.ID")
         flavor_ram = validate_positive_int(generic_service_flavor_ram, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.RAM")
         flavor_vcpus = validate_positive_int(generic_service_flavor_vcpus, "manila.backends.generic.SERVICE_INSTANCE_FLAVOR.VCPUS")
@@ -1792,16 +1385,14 @@ def validate_manila(config) -> bool:
 
         if None in (flavor_id, flavor_ram, flavor_vcpus, flavor_disk):
             ok = False
-
         if 1 <= flavor_id <= 5:
             _err(f"Flavor ID in 'manila.backends.generic.SERVICE_INSTANCE_FLAVOR.ID' {str(flavor_id)} is reserved for Nova's default flavors; please choose a different ID greater than 5.")
 
     if not isinstance(share_types, list):
-        print(f"{colors.RED}Error: manila.share_types must be a list{colors.RESET}")
+        _err(f"'manila.share_types' must be a list")
         ok = False
     else:
         share_type_names = set()
-
         valid_extra_specs = {
             "driver_handles_share_servers",
             "snapshot_support",
@@ -1812,80 +1403,62 @@ def validate_manila(config) -> bool:
 
         for share_type in share_types:
             if not isinstance(share_type, dict):
-                print(f"{colors.RED}Error: invalid share_types entry '{share_type}'{colors.RESET}")
+                _err(f"invalid share_types entry '{share_type}'")
                 ok = False,
                 continue
-
             name = share_type.get("name")
             is_public = share_type.get("is_public")
             extra_specs = share_type.get("extra_specs") or []
 
             if not name:
-                print(f"{colors.RED}Error: share_types.name is missing{colors.RESET}")
+                _err(f"share_types.name is missing")
                 ok = False
                 continue
-
             name = name.lower()
-
             if name in share_type_names:
-                print(f"{colors.RED}Error: duplicate share_types.name '{name}'{colors.RESET}")
+                _err(f"duplicate share_types.name '{name}'")
                 ok = False
 
             share_type_names.add(name)
 
             if is_public is None:
-                print(f"{colors.RED}Error: share_types.{name}.is_public is missing{colors.RESET}")
+                _err(f"share_types.{name}.is_public is missing")
                 ok = False
             elif str(is_public).lower() not in ("yes", "no", "true", "false"):
-                print(f"{colors.RED}Error: invalid share_types.{name}.is_public '{is_public}' "
-                f"must be yes/no{colors.RESET}")
+                _err(f"invalid share_types.{name}.is_public '{is_public}' must be yes/no")
                 ok = False
-
             if not isinstance(extra_specs, list):
-                print(f"{colors.RED}Error: share_types.{name}.extra_specs must be a list{colors.RESET}")
+                _err(f"'share_types.{name}.extra_specs' must be a list")
                 ok = False
                 continue
-
             is_dhss_enabled = None
-
             for spec in extra_specs:
                 if not isinstance(spec, dict):
-                    print(f"{colors.RED}Error: invalid extra_specs entry '{spec}' "
-                    f"in share_type '{name}'{colors.RESET}")
+                    _err(f"invalid extra_specs entry '{spec}' in share_type '{name}'")
                     ok = False
                     continue
-
                 for key, value in spec.items():
                     if key not in valid_extra_specs:
-                        print(f"{colors.RED}Error: invalid extra_spec '{key}' in share_type '{name}'. Allowed values: {list(valid_extra_specs)}{colors.RESET}")
+                        _err(f"invalid extra_spec '{key}' in share_type '{name}'. Allowed values: {list(valid_extra_specs)}")
                         ok = False
-
                     if str(value).lower() not in ("yes", "no", "true", "false"):
-                        print(f"{colors.RED}Error: invalid value '{value}' "
-                        f"for extra_spec '{key}' in share_type '{name}'{colors.RESET}")
+                        _err(f"invalid value '{value}' for extra_spec '{key}' in share_type '{name}'")
                         ok = False
-
                     if key == "driver_handles_share_servers":
                         is_dhss_enabled = value
-
             if is_dhss_enabled is None:
-                print(f"{colors.RED}Error: extra_specs.driver_handles_share_servers is missing{colors.RESET}")
+                _err(f"'extra_specs.driver_handles_share_servers' is missing")
                 ok = False
             else:
                 is_dhss_enabled = parse_bool(is_dhss_enabled, False)
-
                 if is_dhss_enabled and enabled_backend == "lvm":
-                    print(f"{colors.RED}Error: driver_handles_share_servers=yes "
-                        f"is not supported with LVM backend{colors.RESET}")
+                    _err(f"'driver_handles_share_servers=yes' is not supported with LVM backend")
                     ok = False
-
                 elif enabled_backend == "generic" and not is_dhss_enabled:
-                    print(f"{colors.RED}Error: generic backend requires "
-                        f"driver_handles_share_servers=yes{colors.RESET}")
+                    _err(f"generic backend requires 'driver_handles_share_servers=yes'")
                     ok = False
-
     if not isinstance(shares, list):
-        print(f"{colors.RED}Error: manila.shares must be a list{colors.RESET}")
+        _err("manila.shares must be a list")
         ok = False
     else:
         share_names = set()
@@ -1905,7 +1478,7 @@ def validate_manila(config) -> bool:
                 export_ip = ip_address(lvm_share_export_ip)
                 network = ip_network(f"{export_ip}/24", strict=False)
             except ValueError:
-                print(f"{colors.RED}Error: lvm_share_export_ip must be a valid IP address{colors.RESET}")
+                _err(f"lvm_share_export_ip must be a valid IP address")
                 ok = False
 
             try:
@@ -1922,11 +1495,11 @@ def validate_manila(config) -> bool:
                     try:
                         tenant_network_cidrs.append(ip_network(cidr, strict=False))
                     except ValueError:
-                        print(f"{colors.RED}Error: Invalid tenant network CIDR: '{cidr}'{colors.RESET}")
+                        _err(f"Invalid tenant network CIDR: '{cidr}'")
                         ok = False
 
             except (TypeError, AttributeError):
-                print(f"{colors.RED}Error: 'manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS' must be a valid list, dictionary or IP network{colors.RESET}")
+                _err(f"'manila.backends.lvm.SHARE_TENANT_NETWORK_CIDRS' must be a valid list, dictionary or IP network")
                 ok = False
 
             tenant_cidr_found = False
@@ -1946,7 +1519,7 @@ def validate_manila(config) -> bool:
                 except ValueError:
                     invalid_cidrs.append(cidr)
             if not tenant_cidr_found:
-                print(f"{colors.RED}Error: No valid CIDR found in 'neutron.tenant_network.networks'. Invalid CIDRs: {invalid_cidrs}{colors.RESET}")
+                _err(f"No valid CIDR found in 'neutron.tenant_network.networks'. Invalid CIDRs: {invalid_cidrs}")
                 ok = False
 
             lvm_export_ip_found = False
@@ -1975,20 +1548,13 @@ def validate_manila(config) -> bool:
 
                 if lvm_export_ip_found and found_tenant_networks == tenant_networks:
                     break
-
             missing_networks = tenant_networks - found_tenant_networks
-
             if missing_networks:
-                print(
-                    f"{colors.RED}Error: the following tenant network CIDRs "
-                    f"are missing from LVM share access_rules: "
-                    f"{sorted(str(net) for net in missing_networks)}"
-                    f"{colors.RESET}"
-                )
+                _err(f"the following tenant network CIDRs are missing from LVM share access_rules: {sorted(str(net) for net in missing_networks)}")
                 ok = False
         for share in shares:
             if not isinstance(share, dict):
-                print(f"{colors.RED}Error: invalid shares entry '{share}'{colors.RESET}")
+                _err(f"Error: invalid shares entry '{share}'")
                 ok = False
                 continue
 
@@ -2001,32 +1567,30 @@ def validate_manila(config) -> bool:
             access_rules = share.get("access_rules") or []
 
             if not name:
-                print(f"{colors.RED}Error: shares.name is missing{colors.RESET}")
+                _err("shares.name is missing")
                 ok = False
                 continue
 
             name = name.lower()
 
             if name in share_names:
-                print(f"{colors.RED}Error: duplicate shares.name '{name}'{colors.RESET}")
+                _err(f"duplicate shares.name '{name}'")
                 ok = False
 
             share_names.add(name)
 
             if not share_type:
-                print(f"{colors.RED}Error: shares.{name}.share_type is missing{colors.RESET}")
+                _err(f"shares.{name}.share_type is missing")
                 ok = False
             elif share_type.lower() not in share_type_names:
-                print(f"{colors.RED}Error: invalid share_type '{share_type}'. "
-                f"Available: {list(share_type_names)}{colors.RESET}")
+                _err(f"invalid share_type '{share_type}'. Available: {list(share_type_names)}")
                 ok = False
 
             if not share_protocol:
-                print(f"{colors.RED}Error: shares.{name}.share_protocol is missing{colors.RESET}")
+                _err(f"shares.{name}.share_protocol is missing")
                 ok = False
             elif share_protocol.upper() not in share_protocols:
-                print(f"{colors.RED}Error: invalid share_protocol '{share_protocol}'. "
-                    f"Available: {share_protocols}{colors.RESET}")
+                _err(f"Error: invalid share_protocol '{share_protocol}'. Available: {share_protocols}")
                 ok = False
 
             size = validate_positive_int(share_size, f"manila.shares.{name}.share_size")
@@ -2034,30 +1598,25 @@ def validate_manila(config) -> bool:
             if size is None: ok = False
 
             if is_public is None:
-                print(f"{colors.RED}Error: shares.{name}.is_public is missing{colors.RESET}")
+                _err(f"{colors.RED}Error: shares.{name}.is_public is missing{colors.RESET}")
                 ok = False
             elif str(is_public).lower() not in ("yes", "no", "true", "false"):
-                print(f"{colors.RED}Error: invalid shares.{name}.is_public "
+                _err(f"{colors.RED}Error: invalid shares.{name}.is_public "
                 f"'{is_public}'{colors.RESET}")
                 ok = False
-
             if not share_network and enabled_backend == "generic":
-                print(f"{colors.RED}Error: shares.{name}.share_network is missing{colors.RESET}")
+                _err(f"{colors.RED}Error: shares.{name}.share_network is missing{colors.RESET}")
                 ok = False
-
             if share_network and enabled_backend == "lvm":
-                print(f"{colors.RED}Shares with the LVM backend do not support the 'share_network' option.{colors.RESET}")
+                _err(f"{colors.RED}Shares with the LVM backend do not support the 'share_network' option.{colors.RESET}")
                 ok = False
-
             if not isinstance(access_rules, list):
-                print(f"{colors.RED}Error: shares.{name}.access_rules must be a list{colors.RESET}")
+                _err(f"{colors.RED}Error: shares.{name}.access_rules must be a list{colors.RESET}")
                 ok = False
                 continue
-
             for idx, rule in enumerate(access_rules):
                 if not isinstance(rule, dict):
-                    print(f"{colors.RED}Error: shares.{name}.access_rules[{idx}] "
-                    f"must be a dictionary{colors.RESET}")
+                    _err(f"shares.{name}.access_rules[{idx}] must be a dictionary")
                     ok = False
                     continue
 
@@ -2066,29 +1625,22 @@ def validate_manila(config) -> bool:
                 level = rule.get("level")
 
                 if not rule_type:
-                    print(f"{colors.RED}Error: shares.{name}.access_rules[{idx}].type is missing{colors.RESET}")
+                    _err(f"shares.{name}.access_rules[{idx}].type is missing")
                     ok = False
-
                 if not access:
-                    print(f"{colors.RED}Error: shares.{name}.access_rules[{idx}].access is missing{colors.RESET}")
+                    _err(f"shares.{name}.access_rules[{idx}].access is missing")
                     ok = False
-
                 if rule_type not in ("ip", "user", "cert"):
-                    print(f"{colors.RED}Error: invalid access rule type '{rule_type}' in shares.{name}{colors.RESET}")
+                    _err(f"Error: invalid access rule type '{rule_type}' in shares.{name}")
                     ok = False
-
                 if rule_type == "ip" and not validate_ip(access, field_name=None, error_message=False):
                     try:
                         ip_network(access, strict=True)
                     except ValueError:
-                        print(f"{colors.RED}Error: shares.{name}.access_rules[{idx}].access is an invalid CIDR{colors.RESET}")
+                        _err(f"Error: shares.{name}.access_rules[{idx}].access is an invalid CIDR")
                         ok = False
-
                 if level not in valid_access_levels:
-                    print(f"{colors.RED}Error: invalid access level '{level}' "
-                    f"in shares.{name}.access_rules[{idx}] "
-                    f"(allowed: rw, ro){colors.RESET}"
-                    )
+                    _err(f"invalid access level '{level}' in shares.{name}.access_rules[{idx}] (allowed: rw, ro)")
                     ok = False
 
                 protocol = (share_protocol or "").upper()
@@ -2097,14 +1649,66 @@ def validate_manila(config) -> bool:
                     allowed_access_types = {"user"}
                 else:
                     allowed_access_types = {"ip", "user", "cert"}
-
                 if rule_type not in allowed_access_types:
-                    print(f"{colors.RED}Error: invalid access rule type '{rule_type}' "
-                        f"for shares.{name}. "
-                        f"Allowed values: {allowed_access_types}"
-                        f"{colors.RESET}")
+                    _err(f"invalid access rule type '{rule_type}' for shares.{name}. Allowed values: {allowed_access_types}{colors.RESET}")
                     ok = False
-   
+    return ok
+
+def validate_heat(config) -> bool:
+    ok = True
+
+    fields = [
+        "heat.INSTALL_DASHBOARD",
+        "heat.API_PORT",
+        "heat.CFN_API_PORT",
+        "heat.ENGINE_WORKERS",
+        "heat.STACK_DOMAIN_NAME",
+        "heat.STACK_DOMAIN_ADMIN",
+        "heat.STACK_DOMAIN_ADMIN_PASSWORD",
+        "heat.STACK_OWNER_ROLE",
+        "heat.STACK_USER_ROLE",
+    ]
+
+    for field in fields:
+        if get(config, field) is None:
+            _err(f"'{field}' is not set")
+            ok = False
+
+    api_port = get(config, fields[1])
+    cfn_api_port = get(config, fields[2])
+    engine_workers = get(config, fields[3])
+
+    api_port_int = validate_positive_int(api_port, fields[1])
+    cfn_api_port_int = validate_positive_int(cfn_api_port, fields[2])
+    engine_workers_int = validate_positive_int(engine_workers, fields[3])
+    
+    if api_port_int is None: ok = False
+    if cfn_api_port_int is None: ok = False
+    if engine_workers_int is None: ok = False
+
+    if not validate_bool(config, field=fields[0]): ok = False
+    if not validate_pw(config, field=fields[6]) : ok = False
+
+    if type(api_port_int) is int and not 1 <= api_port_int <= 65535:
+        _err(f"'{fields[1]}' must be between 1 and 65535")
+        ok = False
+    if type(cfn_api_port_int) is int and not 1 <= cfn_api_port_int <= 65535:
+        _err(f"'{fields[2]}' must be between 1 and 65535")
+        ok = False
+    if type(api_port_int) is int and type(cfn_api_port_int) is int:
+        if api_port_int == cfn_api_port_int:
+            _err(f"'{fields[1]}' and '{fields[2]}' must be different")
+            ok = False
+        if api_port_int in OPENSTACK_RESERVED_PORTS:
+            _err(f"'{fields[1]}' contains a reserved port.")
+            ok = False
+        if cfn_api_port_int in OPENSTACK_RESERVED_PORTS:
+            _err(f"'{fields[2]}' contains a reserved port.")
+            ok = False
+
+    OPENSTACK_RESERVED_PORTS.add(api_port_int)
+    OPENSTACK_RESERVED_PORTS.add(cfn_api_port_int)
+
     return ok
 
 # --- Compute ---
@@ -2136,32 +1740,25 @@ def validate_compute(config) -> bool:
     for field in compute_fields:
         value = get(config, field)
         if value is None:
-            print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+            _err(f"'{field}' is not set")
             ok = False
-
     if nova_compute_virt_type not in ("kvm", "qemu"):
-        print(
-            f"{colors.RED}Error: unsupported virt_type '{nova_compute_virt_type}'. "
-            f"Allowed values are 'kvm' and 'qemu'.{colors.RESET}"
-        )
+        _err(f"unsupported virt_type '{nova_compute_virt_type}'. Allowed values are 'kvm' and 'qemu'.")
         ok = False
-
     for key, min_value in ratios.items():
         value = get(config, key)
         try:
             float_val = float(value)
             if float_val < min_value:
-                print(f"{colors.RED}Error: {key} must be >= {min_value}, found: {float_val}{colors.RESET}")
+                _err(f"{key} must be >= {min_value}, found: {float_val}")
                 ok = False
             elif float_val > max_warn_ratios[key]:
                 warnings.append(f"{key} is unusually high ({float_val})")
         except (TypeError, ValueError):
-            print(f"{colors.RED}Error: {key} must be a decimal number, found: {value}{colors.RESET}")
+            _err(f"{key} must be a decimal number, found: {value}")
             ok = False
-
     for w in warnings:
-        print(f"{colors.YELLOW}Warning: {w}{colors.RESET}")
-
+        _warn(w)
     return ok
 
 # --- Optional services ---
@@ -2173,6 +1770,7 @@ def validate_optional_services(config) -> bool:
         "optional_services.INSTALL_CINDER",
         "optional_services.INSTALL_MANILA",
         "optional_services.INSTALL_HORIZON",
+        "optional_services.INSTALL_HEAT",
     ]
 
     for field in services:
@@ -2188,13 +1786,14 @@ def validate_openstack(config) -> bool:
     for field in fields:
         value = get(config, field)
         if not value:
-            print(f"{colors.RED}Error: '{field}' is not set{colors.RESET}")
+            _err(f"'{field}' is not set")
             ok = False
     return ok
 
 def validate_all(config) -> bool:
     include_cinder = parse_bool(get(config, "optional_services.INSTALL_CINDER", False))
     include_manila = parse_bool(get(config, "optional_services.INSTALL_MANILA", False))
+    include_heat = parse_bool(get(config, "optional_services.INSTALL_HEAT", False))
 
     ok = True
     ok &= validate_passwords(config)
@@ -2207,6 +1806,9 @@ def validate_all(config) -> bool:
 
     if include_manila:
         ok &= validate_manila(config)
+
+    if include_heat:
+        ok &= validate_heat(config)
 
     ok &= validate_compute(config)
     ok &= validate_optional_services(config)
